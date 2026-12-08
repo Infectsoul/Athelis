@@ -59,7 +59,7 @@ function lines(cx,fg,alpha){if(S.mvis&&S.mvis.J===0)return;const L=S.map.J||[];l
   if(!any){cx.save();cx.lineCap='round';cx.lineJoin='round';any=true}
   cx.globalAlpha=c.al*alpha;cx.strokeStyle='#'+c.col;cx.lineWidth=c.w;cx.beginPath();pl.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke()}
  if(any)cx.restore()}
-function one(cx,z,j,on){const at=j.at,e=ends(j);if(!e)return;const A=e[0],B=e[1],col=COL[j.tag]||'#fff',lw=(on?2.5:1.5)/z,r=(on?5.5:4)/z;
+function one(cx,z,j,on,fa){const at=j.at,e=ends(j);if(!e)return;const A=e[0],B=e[1],col=COL[j.tag]||'#fff',lw=(on?2.5:1.5)/z,r=(on?5.5:4)/z;
  cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=lw;cx.setLineDash([]);
  const dot=(p,sq)=>{cx.beginPath();if(sq)cx.rect(p[0]-r,p[1]-r,2*r,2*r);else cx.arc(p[0],p[1],r,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1/z;cx.stroke();cx.strokeStyle=col;cx.lineWidth=lw};
  const arrow=(p,dx,dy,len)=>{const l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,s=7/z;cx.beginPath();cx.moveTo(p[0]+ux*len,p[1]+uy*len);cx.lineTo(p[0]+ux*len-ux*s-uy*s*.5,p[1]+uy*len-uy*s+ux*s*.5);cx.lineTo(p[0]+ux*len-ux*s+uy*s*.5,p[1]+uy*len-uy*s-ux*s*.5);cx.closePath();cx.fill()};
@@ -67,7 +67,7 @@ function one(cx,z,j,on){const at=j.at,e=ends(j);if(!e)return;const A=e[0],B=e[1]
   cx.save();cx.setLineDash([3/z,3/z]);q.forEach(p=>{cx.beginPath();cx.arc(p[0],p[1],r*2,0,7);cx.stroke()});cx.restore();dot(A,false);dot(B,false);dot(q[0],true);dot(q[1],true);
   if(on){cx.font=(11/z)+'px system-ui,sans-serif';cx.fillText('P3',q[0][0]+8/z,q[0][1]-6/z);cx.fillText('P4',q[1][0]+8/z,q[1][1]-6/z)}}
  else if(j.tag==='JR'){const c=rcenter(j),g=gnd(zOf(at,1))||c;if(!c)return;const rad=Math.hypot(g[0]-c[0],g[1]-c[1]),R=Math.max(rad,10/z);
-  cx.save();cx.setLineDash([5/z,4/z]);cx.lineDashOffset=flow(j,z);cx.globalAlpha=.9;cx.lineWidth=2/z;cx.fillStyle=col+'30';cx.beginPath();cx.arc(c[0],c[1],R,0,7);cx.fill();cx.stroke();cx.restore();
+  cx.save();cx.setLineDash([5/z,4/z]);cx.lineDashOffset=flow(j,z);cx.globalAlpha=.9;cx.lineWidth=2/z;cx.fillStyle=col+Math.round(255*.15*(fa===undefined?1:fa)*(on?.6:1)).toString(16).padStart(2,'0');cx.beginPath();cx.arc(c[0],c[1],R,0,7);cx.fill();cx.stroke();cx.restore();
   if(rad>0){cx.save();cx.globalAlpha=.7;cx.setLineDash([6/z,4/z]);cx.beginPath();cx.moveTo(c[0],c[1]);cx.lineTo(g[0],g[1]);cx.stroke();cx.restore();cx.beginPath();cx.arc(g[0],g[1],3/z,0,7);cx.fill()}
   if(('LIM1' in at||'LIM2' in at)&&rad>0){const th=Math.atan2(g[1]-c[1],g[0]-c[0]),l1=Math.abs(num(at.LIM1)),l2=Math.abs(num(at.LIM2));cx.save();cx.lineWidth=4/z;cx.globalAlpha=.85;cx.beginPath();cx.arc(c[0],c[1],R,th-l2,th+l1,false);cx.stroke();cx.restore()}
   dot(c,false)}
@@ -77,7 +77,8 @@ function one(cx,z,j,on){const at=j.at,e=ends(j);if(!e)return;const A=e[0],B=e[1]
   dot(A,false);dot(B,false)}
  if(on){cx.font='600 '+(11/z)+'px system-ui,sans-serif';cx.shadowColor='#000';cx.shadowBlur=3;cx.fillText(j.tag,A[0]+8/z,A[1]-8/z)}}
 function draw(cx,z,sel){const L=S.map.J||[];if(!L.length||(S.mvis&&S.mvis.J===0))return;cx.save();cx.lineCap='round';cx.lineJoin='round';
- L.forEach((j,i)=>one(cx,z,j,!!sel&&sel.kind==='J'&&sel.i===i));cx.restore()}
+ const jr=[];L.forEach((j,i)=>{if(j.tag!=='JR')return;const c=rcenter(j);if(!c)return;const g=gnd(zOf(j.at,1))||c;jr[i]={c,R:Math.max(Math.hypot(g[0]-c[0],g[1]-c[1]),10/z)}});
+ L.forEach((j,i)=>{let fa=1;const q=jr[i];if(q){let n=0;jr.forEach((o,k)=>{if(k!==i&&Math.hypot(o.c[0]-q.c[0],o.c[1]-q.c[1])<Math.max(o.R,q.R))n++});fa=Math.max(.12,1/(1+.7*n))}one(cx,z,j,!!sel&&sel.kind==='J'&&sel.i===i,fa)});cx.restore()}
 function ghost(cx,z,P,cur){cx.save();const g=groundAt(cur);
  if(g>=0){const b=MR.bounds('S',S.map.S[g],g);if(b){cx.translate(b.x,b.y);cx.rotate((b.ang||0)*Math.PI/180);cx.strokeStyle='#00e5ff';cx.lineWidth=2/z;cx.setLineDash([5/z,3/z]);if(b.circ){cx.beginPath();cx.arc(0,0,b.w,0,7);cx.stroke()}else cx.strokeRect(b.ox,b.oy,b.w,b.h)}}
  cx.restore();cx.save();const col=COL[P.v]||'#fff';cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=2/z;
@@ -87,7 +88,8 @@ function xml(j,dec){const at=j.at,done=new Set();let s='<'+j.tag;const skip=k=>{
  KEYS.forEach(k=>{if(skip(k)){done.add(k);return}if(at[k]!==undefined&&at[k]!==''){s+=' '+k+'="'+esc(val(k,at[k]))+'"';done.add(k)}});
  Object.keys(at).forEach(k=>{if(!done.has(k)&&at[k]!==undefined&&!skip(k))s+=' '+k+'="'+esc(at[k])+'"'});return s+' />'}
 const isDraw=el=>el.tagName==='JD'&&el.hasAttribute('c')&&el.hasAttribute('P1')&&el.hasAttribute('P2')&&!el.hasAttribute('HZ')&&!el.hasAttribute('AMP');
-function fromXML(el){const at={};[...el.attributes].forEach(a=>at[a.name]=a.value);return{tag:el.tagName,at}}
+const normAxis=v=>{const q=String(v).split(','),f=x=>{const n=parseFloat(x);return isNaN(n)?0:n};return fnum(f(q[0]),6)+','+fnum(f(q[1]),6)};
+function fromXML(el){const at={};[...el.attributes].forEach(a=>at[a.name]=a.value);if(el.tagName==='JP'&&at.AXIS!==undefined&&String(at.AXIS).trim()!=='')at.AXIS=normAxis(at.AXIS);return{tag:el.tagName,at}}
 function fix(fn){(S.map.J||[]).forEach(j=>['M1','M2'].forEach(k=>{if(j.at[k]===undefined)return;const v=fn(parseInt(j.at[k],10)||0);if(v===undefined||v===0||v===null)delete j.at[k];else j.at[k]=String(v)}))}
 const onRemoveS=d=>fix(v=>v===d?undefined:v>d?v-1:v);
 const onMoveS=(a,b)=>fix(v=>v===a?b:(a<b&&v>a&&v<=b)?v-1:(a>b&&v>=b&&v<a)?v+1:v);
@@ -122,4 +124,4 @@ function fields(it,H){const at=it.at,t=it.tag,N=(S.map.S||[]).length;
   H.n('Aparência','Largura','minus',()=>cOf(at).w,v=>{const o=cOf(at);o.w=Math.max(1,Math.round(+v||1));set(o)},{step:1,min:1});
   H.n('Aparência','Transparência (0 a 1)','ghost',()=>cOf(at).al,v=>{const o=cOf(at);o.al=Math.max(0,Math.min(1,+v||0));set(o)},{step:.05,min:0});
   H.b('Aparência','Na frente','layers',()=>cOf(at).fg===1,v=>{const o=cOf(at);o.fg=v?1:0;set(o)})}}
-return{TYPES,COL,TIP,ICN,live,setM,setMode:v=>{MODE=v?1:0},getMode:()=>MODE,bind:o=>{S=o.S;MR=o.MR;gname=o.gname||gname},make,place,groundAt,hit,draw,ghost,lines,drag,snapshot,move,box,label,sub,icon,xml,isDraw,fromXML,fields,onRemoveS,onMoveS,anchor}})();
+return{TYPES,COL,TIP,ICN,live,setM,setMode:v=>{MODE=v?1:0},getMode:()=>MODE,bind:o=>{S=o.S;MR=o.MR;gname=o.gname||gname},make,place,groundAt,hit,draw,ghost,lines,drag,snapshot,move,box,label,sub,icon,xml,isDraw,fromXML,normAxis,fields,onRemoveS,onMoveS,anchor}})();

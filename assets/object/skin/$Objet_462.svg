@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:ffdec="https://www.free-decompiler.com/flash" xmlns:xlink="http://www.w3.org/1999/xlink" ffdec:objectType="frame" height="22.4px" width="228.0px" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(1.0, 0.0, 0.0, 1.0, 109.95, 15.2)">
+    <use ffdec:characterId="6055" height="12.9" id="Couleur5_CE61BF" transform="matrix(1.0, 0.0, 0.0, 1.0, -16.75, -8.55)" width="163.35" xlink:href="#sprite0"/>
+    <use ffdec:characterId="6057" height="15.8" id="Couleur3_005A91" transform="matrix(1.0, 0.0, 0.0, 1.0, -1.05, -8.6)" width="202.4" xlink:href="#sprite1"/>
+    <use ffdec:characterId="6059" height="15.55" id="Couleur2_603E84" transform="matrix(1.0, 0.0, 0.0, 1.0, -13.35, -9.2)" width="171.05" xlink:href="#sprite2"/>
+    <use ffdec:characterId="6061" height="16.85" id="Couleur9_A90354" transform="matrix(1.0, 0.0, 0.0, 1.0, 108.9, -11.9)" width="16.05" xlink:href="#sprite3"/>
+    <use ffdec:characterId="6063" height="19.3" id="Couleur9_A90354" transform="matrix(1.0, 0.0, 0.0, 1.0, 109.1, -12.95)" width="17.9" xlink:href="#sprite4"/>
+    <use ffdec:characterId="6065" height="5.7" id="Couleur9_A90354" transform="matrix(1.0, 0.0, 0.0, 1.0, 110.55, -7.25)" width="3.2" xlink:href="#sprite5"/>
+    <use ffdec:characterId="6067" height="13.25" id="Couleur4_1095B6" transform="matrix(1.0, 0.0, 0.0, 1.0, -1.65, -6.95)" width="199.05" xlink:href="#sprite6"/>
+    <use ffdec:characterId="6068" height="16.4" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="202.4" xlink:href="#shape7"/>
+    <use ffdec:characterId="6070" height="7.5" id="Couleur5_CE61BF" transform="matrix(1.0, 0.0, 0.0, 1.0, -59.55, -7.4)" width="73.2" xlink:href="#sprite7"/>
+    <use ffdec:characterId="6072" height="9.15" id="Couleur0_489B7F" transform="matrix(1.0, 0.0, 0.0, 1.0, -79.7, -14.85)" width="26.35" xlink:href="#sprite8"/>
+    <use ffdec:characterId="6074" height="9.9" id="Couleur1_2B735A" transform="matrix(1.0, 0.0, 0.0, 1.0, -79.7, -15.2)" width="27.8" xlink:href="#sprite9"/>
+    <use ffdec:characterId="6076" height="3.9" id="Couleur8_FF2673" transform="matrix(1.0, 0.0, 0.0, 1.0, -104.5, -0.9)" width="10.9" xlink:href="#sprite10"/>
+    <use ffdec:characterId="6078" height="6.4" id="Couleur4_1095B6" transform="matrix(1.0, 0.0, 0.0, 1.0, -89.55, -1.35)" width="10.55" xlink:href="#sprite11"/>
+    <use ffdec:characterId="6080" height="6.55" id="Couleur6_27133F" transform="matrix(1.0, 0.0, 0.0, 1.0, -94.25, -5.45)" width="4.55" xlink:href="#sprite12"/>
+    <use ffdec:characterId="6082" height="3.9" id="Couleur7_671C50" transform="matrix(1.0, 0.0, 0.0, 1.0, -95.4, -3.3)" width="1.65" xlink:href="#sprite13"/>
+  </g>
+  <defs>
+    <g id="sprite0">
+      <use ffdec:characterId="6054" height="12.9" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="163.35" xlink:href="#shape0"/>
+    </g>
+    <g id="shape0">
+      <path d="M64.1 9.05 Q63.2 10.7 57.05 8.2 50.95 5.65 44.75 8.75 38.55 11.85 35.65 7.65 34.65 7.05 33.45 9.5 32.2 11.95 25.0 11.75 17.8 11.5 17.8 8.7 L30.55 7.1 47.75 4.3 Q60.25 2.3 81.65 7.35 72.95 10.55 70.4 8.4 68.7 6.25 66.95 7.45 64.7 6.55 64.1 9.05" fill="url(#gradient0)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-18.25 6.75 Q-21.45 6.9 -23.15 8.85 -24.9 10.75 -29.4 9.25 -33.9 7.75 -42.5 11.0 -52.9 15.25 -55.95 9.95 -57.6 7.55 -61.4 8.4 -65.25 9.2 -66.9 7.0 -69.0 2.75 -70.75 5.2 -72.5 7.6 -76.2 3.3 -80.65 5.65 -81.7 1.65 -79.55 -0.05 -74.2 0.0 -68.9 0.0 -67.1 2.35 -65.35 4.7 -65.75 4.9 -44.6 9.1 -29.05 5.65 -13.5 2.2 -2.25 6.15 L10.4 8.4 Q7.45 13.05 -2.55 8.95 -10.85 11.85 -12.95 9.2 -15.1 6.55 -18.25 6.75" fill="url(#gradient1)" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <linearGradient gradientTransform="matrix(0.0376, 0.0, 0.0, 0.004, 62.8, 4.2)" gradientUnits="userSpaceOnUse" id="gradient0" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="0.12941176470588237" stop-color="#808080"/>
+      <stop offset="0.24705882352941178" stop-color="#665a5a"/>
+      <stop offset="0.3843137254901961" stop-color="#968989"/>
+      <stop offset="0.5843137254901961" stop-color="#808080"/>
+      <stop offset="0.6980392156862745" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#968989"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0365, 0.0, 0.0, 0.0072, -35.85, -0.05)" gradientUnits="userSpaceOnUse" id="gradient1" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.00392156862745098" stop-color="#808080"/>
+      <stop offset="0.12941176470588237" stop-color="#808080"/>
+      <stop offset="0.24705882352941178" stop-color="#808080"/>
+      <stop offset="0.3843137254901961" stop-color="#665a5a"/>
+      <stop offset="0.596078431372549" stop-color="#808080"/>
+      <stop offset="0.6980392156862745" stop-color="#808080"/>
+      <stop offset="0.9921568627450981" stop-color="#968989"/>
+    </linearGradient>
+    <g id="sprite1">
+      <use ffdec:characterId="6056" height="15.8" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="202.4" xlink:href="#shape1"/>
+    </g>
+    <g id="shape1">
+      <path d="M68.55 13.25 L72.2 13.5 Q85.9 14.0 98.8 6.3 82.8 14.15 73.2 11.3 L68.9 11.15 68.9 7.5 73.2 8.05 Q78.3 8.75 89.1 7.1 98.55 5.6 101.2 4.45 98.45 9.1 89.1 12.5 81.55 15.65 72.2 15.25 L68.55 14.95 68.55 14.4 68.55 13.25" fill="url(#gradient2)" fill-rule="evenodd" stroke="none"/>
+      <path d="M68.55 14.4 Q50.2 9.95 33.9 10.55 L33.9 11.05 Q27.7 11.45 13.1 13.95 -1.6 16.4 -18.35 13.3 -35.2 10.15 -50.55 13.75 -65.95 17.3 -75.85 13.55 L-80.7 11.85 Q-84.25 16.05 -89.9 15.8 -101.25 15.8 -101.2 7.1 -101.1 2.75 -97.85 0.85 -97.0 0.35 -95.9 0.0 L-95.35 0.8 -96.15 1.1 -97.05 1.55 -97.25 1.65 Q-100.0 3.35 -100.15 6.75 -100.3 10.85 -98.3 12.7 -96.15 14.7 -91.0 14.9 -84.65 15.1 -81.1 10.85 L-80.3 9.8 -80.15 11.2 Q-71.6 13.7 -65.1 13.75 -58.6 13.8 -45.35 11.2 -32.1 8.6 -18.25 11.1 -4.4 13.55 2.45 13.65 9.25 13.7 17.45 12.2 L33.9 9.5 Q51.85 8.5 68.55 13.25 L68.55 14.4" fill="url(#gradient3)" fill-rule="evenodd" stroke="none"/>
+      <path d="M2.2 8.7 L-6.35 8.4 -6.6 8.4 -6.75 7.45 2.75 7.7 2.75 8.7 2.2 8.7" fill="#605555" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <linearGradient gradientTransform="matrix(0.0197, 0.0, 0.0, 0.0066, 84.2, 9.65)" gradientUnits="userSpaceOnUse" id="gradient2" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#605757"/>
+      <stop offset="1.0" stop-color="#564c4c"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(-0.0429, -0.0111, 0.0025, -0.0093, -80.55, 22.45)" gradientUnits="userSpaceOnUse" id="gradient3" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.00392156862745098" stop-color="#5b5151"/>
+      <stop offset="0.9725490196078431" stop-color="#808080"/>
+    </linearGradient>
+    <g id="sprite2">
+      <use ffdec:characterId="6058" height="15.55" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="171.05" xlink:href="#shape2"/>
+    </g>
+    <g id="shape2">
+      <path d="M81.2 8.1 L85.5 8.65 85.35 9.75 80.8 9.05 81.2 8.1" fill="url(#gradient4)" fill-rule="evenodd" stroke="none"/>
+      <path d="M69.1 12.95 Q58.0 11.25 46.2 11.65 L45.4 10.8 Q62.65 9.7 78.4 14.0 79.6 14.25 80.85 13.05 L80.85 15.55 75.65 14.35 Q72.1 13.4 69.1 12.95" fill="#646275" fill-rule="evenodd" stroke="none"/>
+      <path d="M80.8 9.05 L76.25 7.9 Q56.95 2.5 35.25 6.55 L30.6 7.55 Q22.7 9.1 15.05 9.3 L15.05 8.3 Q21.25 8.0 28.0 6.7 46.6 2.65 66.4 4.85 L81.2 8.1 80.8 9.05" fill="url(#gradient5)" fill-rule="evenodd" stroke="none"/>
+      <path d="M15.05 9.3 L14.5 9.3 5.95 9.0 5.7 9.0 5.55 8.05 15.05 8.3 15.05 9.3" fill="url(#gradient6)" fill-rule="evenodd" stroke="none"/>
+      <path d="M5.7 9.0 Q-0.35 8.45 -6.1 7.05 -19.9 3.0 -30.7 6.45 -43.45 10.65 -68.35 6.05 -68.1 7.0 -68.1 8.1 L-69.25 5.9 -69.65 4.9 Q-71.75 1.15 -78.25 0.7 L-80.8 0.9 -83.05 1.4 -83.6 0.6 -80.8 0.1 -78.65 0.0 Q-70.15 0.0 -68.5 5.45 L-51.45 7.4 Q-43.45 8.25 -34.0 6.2 -20.15 1.7 -2.7 6.7 L5.55 8.05 5.7 9.0" fill="url(#gradient7)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-83.05 1.4 L-83.85 1.7 -84.75 2.15 -85.55 1.45 -83.6 0.6 -83.05 1.4" fill="url(#gradient8)" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <linearGradient gradientTransform="matrix(-0.0028, -7.0E-4, 0.0017, -0.0064, 83.75, 7.4)" gradientUnits="userSpaceOnUse" id="gradient4" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#484854" stop-opacity="0.0"/>
+      <stop offset="0.7176470588235294" stop-color="#484854" stop-opacity="0.0"/>
+      <stop offset="1.0" stop-color="#484854"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0403, 0.0, 0.0, 0.0032, 47.95, 6.7)" gradientUnits="userSpaceOnUse" id="gradient5" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.00392156862745098" stop-color="#635a5a"/>
+      <stop offset="0.9882352941176471" stop-color="#484854"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0058, 0.0, 0.0, 8.0E-4, 9.85, 8.65)" gradientUnits="userSpaceOnUse" id="gradient6" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="0.49411764705882355" stop-color="#635a5a" stop-opacity="0.0"/>
+      <stop offset="1.0" stop-color="#635a5a"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0544, 0.0, 0.0, 0.0055, -39.05, 4.5)" gradientUnits="userSpaceOnUse" id="gradient7" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#807e96"/>
+      <stop offset="0.0" stop-color="#807e96"/>
+      <stop offset="1.0" stop-color="#808080"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0014, -4.0E-4, 2.0E-4, 9.0E-4, -84.25, 2.0)" gradientUnits="userSpaceOnUse" id="gradient8" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080" stop-opacity="0.0"/>
+      <stop offset="0.9921568627450981" stop-color="#808080"/>
+    </linearGradient>
+    <g id="sprite3">
+      <use ffdec:characterId="6060" height="16.85" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="16.05" xlink:href="#shape3"/>
+    </g>
+    <g id="shape3">
+      <path d="M4.8 4.9 L8.35 7.95 4.05 12.4 Q1.95 10.75 1.5 11.95 -1.0 11.3 -3.3 13.2 L-7.7 8.0 -6.85 7.0 Q-0.75 13.0 4.8 4.9" fill="url(#gradient9)" fill-rule="evenodd" stroke="none"/>
+      <path d="M4.05 12.4 L-0.2 16.85 -3.3 13.2 Q-1.0 11.3 1.5 11.95 1.95 10.75 4.05 12.4" fill="#856969" fill-rule="evenodd" stroke="none"/>
+      <path d="M-6.85 7.0 Q-3.95 3.6 -0.15 0.0 L4.8 4.9 Q-0.75 13.0 -6.85 7.0" fill="url(#gradient10)" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <radialGradient cx="0" cy="0" gradientTransform="matrix(0.0093, 0.0, 0.0, 0.0093, 1.0, 16.75)" gradientUnits="userSpaceOnUse" id="gradient9" r="819.2" spreadMethod="pad">
+      <stop offset="0.00392156862745098" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#777777"/>
+    </radialGradient>
+    <radialGradient cx="0" cy="0" gradientTransform="matrix(0.0105, 0.0, 0.0, 0.0105, -1.65, 3.0)" gradientUnits="userSpaceOnUse" id="gradient10" r="819.2" spreadMethod="pad">
+      <stop offset="0.0" stop-color="#bc9d9d"/>
+      <stop offset="0.9921568627450981" stop-color="#aa8f8f"/>
+    </radialGradient>
+    <g id="sprite4">
+      <use ffdec:characterId="6062" height="19.3" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="17.9" xlink:href="#shape4"/>
+    </g>
+    <g id="shape4">
+      <path d="M8.95 9.5 L0.0 19.3 -8.95 9.35 -0.2 0.0 8.95 9.5 M0.25 17.15 L7.15 9.35 -0.15 1.95 -7.25 9.45 0.25 17.15" fill="url(#gradient11)" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <linearGradient gradientTransform="matrix(0.0, 0.0109, -0.0118, 0.0, 0.0, 9.65)" gradientUnits="userSpaceOnUse" id="gradient11" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#4b4141"/>
+      <stop offset="0.47058823529411764" stop-color="#8c7878"/>
+      <stop offset="0.9921568627450981" stop-color="#4b4141"/>
+    </linearGradient>
+    <g id="sprite5">
+      <use ffdec:characterId="6064" height="5.7" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="3.2" xlink:href="#shape5"/>
+    </g>
+    <g id="shape5">
+      <path d="M1.6 3.15 Q1.7 5.4 0.4 5.65 -1.15 6.0 -0.85 2.8 -0.8 1.9 -1.1 1.05 L-1.6 0.0 -1.1 0.15 Q1.55 0.85 1.6 3.15" fill="#ffffff" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <g id="sprite6">
+      <use ffdec:characterId="6066" height="13.25" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="199.05" xlink:href="#shape6"/>
+    </g>
+    <g id="shape6">
+      <path d="M82.25 7.75 Q90.4 7.35 99.5 4.65 86.65 12.7 74.2 12.55 79.1 10.85 82.25 7.75" fill="url(#gradient12)" fill-rule="evenodd" stroke="none"/>
+      <path d="M82.25 7.75 Q79.1 10.85 74.2 12.55 L73.65 12.55 66.7 11.75 Q62.0 10.45 57.15 9.65 67.55 11.15 69.15 6.8 75.35 8.05 82.25 7.75" fill="url(#gradient13)" fill-rule="evenodd" stroke="none"/>
+      <path d="M57.15 9.65 L56.85 9.6 Q49.1 8.35 41.0 8.3 30.05 8.25 18.5 10.5 9.8 12.1 3.05 12.35 L-12.15 11.45 Q-32.15 6.75 -50.35 11.15 -57.95 13.25 -64.7 12.8 -71.3 12.35 -80.5 9.2 -84.0 13.45 -90.35 13.25 -95.5 13.05 -97.7 11.05 -99.7 9.2 -99.55 5.1 -99.4 1.7 -96.65 0.0 -95.6 3.4 -91.15 1.65 -88.45 4.9 -85.7 2.55 -84.25 0.65 -81.85 5.35 -80.2 7.55 -75.85 5.8 -72.6 5.3 -70.9 8.3 -69.45 11.65 -57.45 9.35 -48.85 6.1 -45.05 7.45 -39.95 9.05 -38.75 7.45 -37.0 4.9 -33.3 4.65 -29.7 4.5 -27.4 7.3 -25.8 9.25 -17.5 7.3 -6.85 10.6 -5.7 6.75 L2.85 7.05 Q2.85 9.85 12.0 8.95 15.55 8.7 18.0 6.4 19.7 5.05 20.7 6.0 24.1 8.45 32.35 5.35 36.6 3.65 41.35 5.85 L48.4 6.1 Q49.0 4.25 52.0 4.35 53.75 4.6 55.45 6.75 58.0 8.9 64.6 5.65 L65.55 5.95 69.15 6.8 Q67.55 11.15 57.15 9.65" fill="url(#gradient14)" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <linearGradient gradientTransform="matrix(0.0042, 0.0024, -0.0041, 0.007, 40.4, 82.6)" gradientUnits="userSpaceOnUse" id="gradient12" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#665656"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0042, 0.0024, -0.0041, 0.007, 40.3, 66.35)" gradientUnits="userSpaceOnUse" id="gradient13" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#848484"/>
+      <stop offset="1.0" stop-color="#808080"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, 0.0075, -0.0082, 0.0, 4.35, 4.45)" gradientUnits="userSpaceOnUse" id="gradient14" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#8e8282"/>
+      <stop offset="0.984313725490196" stop-color="#808080"/>
+    </linearGradient>
+    <g id="shape7">
+      <path d="M88.05 3.9 Q80.5 7.05 71.15 6.65 L67.5 6.35 62.3 5.15 55.75 3.75 Q44.65 2.05 32.85 2.45 26.65 2.85 12.05 5.35 -2.65 7.8 -19.4 4.7 -36.25 1.55 -51.6 5.15 -67.0 8.7 -76.9 4.95 L-81.75 3.25 Q-85.3 7.45 -90.95 7.2 -102.3 7.2 -102.25 -1.5 -102.15 -5.85 -98.9 -7.75 L-96.95 -8.6 -94.15 -9.1 -92.0 -9.2 Q-83.5 -9.2 -81.85 -3.75 L-64.8 -1.8 Q-56.8 -0.95 -47.35 -3.0 -33.5 -7.5 -16.05 -2.5 L-7.8 -1.15 1.7 -0.9 Q7.9 -1.2 14.65 -2.5 33.25 -6.55 53.05 -4.35 L67.85 -1.1 72.15 -0.55 Q77.25 0.15 88.05 -1.5 97.5 -3.0 100.15 -4.15 97.4 0.5 88.05 3.9 Z" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.22745098" stroke-width="1.0" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g id="sprite7">
+      <use ffdec:characterId="6069" height="7.5" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="73.2" xlink:href="#shape8"/>
+    </g>
+    <g id="shape8">
+      <path d="M-33.75 2.4 L-35.75 2.05 Q-36.6 1.7 -36.6 1.2 -36.6 0.7 -35.75 0.35 L-33.75 0.0 -31.75 0.35 Q-30.9 0.7 -30.9 1.2 -30.9 1.7 -31.75 2.05 L-33.75 2.4" fill="#baa7a7" fill-rule="evenodd" stroke="none"/>
+      <path d="M34.0 6.65 Q34.0 5.9 35.3 5.85 36.65 5.75 36.6 6.65 36.55 7.55 35.3 7.5 34.0 7.4 34.0 6.65" fill="#baa7a7" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <g id="sprite8">
+      <use ffdec:characterId="6071" height="9.15" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="26.35" xlink:href="#shape9"/>
+    </g>
+    <g id="shape9">
+      <path d="M-13.2 6.8 Q-12.0 2.0 -4.9 0.55 2.15 -0.95 13.15 1.55 9.1 4.8 4.7 6.65 6.6 2.55 4.5 1.55 -1.25 0.25 -6.0 2.0 -9.8 3.4 -13.2 6.8" fill="url(#gradient15)" fill-rule="evenodd" stroke="none"/>
+      <path d="M4.7 6.65 Q2.2 8.15 -1.2 8.6 -2.0 4.15 -5.45 2.3 -1.05 0.8 4.5 1.55 6.6 2.55 4.7 6.65" fill="url(#gradient16)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-1.2 8.6 Q-9.65 10.1 -13.05 7.45 -9.5 3.7 -5.45 2.3 -2.0 4.15 -1.2 8.6" fill="url(#gradient17)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-13.05 7.45 Q-12.7 6.85 -13.2 6.8 -9.8 3.4 -6.0 2.0 -1.25 0.25 4.5 1.55 -1.05 0.8 -5.45 2.3 -9.5 3.7 -13.05 7.45" fill="#595050" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <linearGradient gradientTransform="matrix(0.0049, -0.0028, 0.0019, 0.0034, 10.75, 14.65)" gradientUnits="userSpaceOnUse" id="gradient15" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.396078431372549" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#a89393"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0067, -0.0017, 0.0011, 0.0045, 7.05, 4.2)" gradientUnits="userSpaceOnUse" id="gradient16" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.39215686274509803" stop-color="#807575"/>
+      <stop offset="1.0" stop-color="#a08c8c"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0068, -0.0017, 0.001, 0.0042, -6.65, 5.35)" gradientUnits="userSpaceOnUse" id="gradient17" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.2784313725490196" stop-color="#636d6c"/>
+      <stop offset="1.0" stop-color="#807575"/>
+    </linearGradient>
+    <g id="sprite9">
+      <use ffdec:characterId="6073" height="9.9" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="27.8" xlink:href="#shape10"/>
+    </g>
+    <g id="shape10">
+      <path d="M4.7 7.0 Q8.75 5.15 12.45 2.2 1.75 -0.3 -5.0 1.0 -12.0 2.35 -12.9 7.0 L-12.5 7.35 Q-8.85 10.3 -1.2 8.95 1.85 8.25 4.7 7.0 M-13.9 6.55 Q-10.95 0.0 -0.1 0.0 8.5 0.0 13.9 1.8 7.15 7.5 -0.45 9.45 -9.5 10.85 -13.25 7.85 L-13.85 7.0 -13.9 6.55" fill="url(#gradient18)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-13.9 6.55 Q-10.95 0.0 -0.1 0.0 8.5 0.0 13.9 1.8 7.15 7.5 -0.45 9.45 -9.5 10.85 -13.25 7.85 L-13.85 7.0 -13.9 6.55 Z" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.22745098" stroke-width="1.0" vector-effect="non-scaling-stroke"/>
+    </g>
+    <linearGradient gradientTransform="matrix(3.0E-4, 0.0024, -0.0062, 0.001, -1.15, 4.25)" gradientUnits="userSpaceOnUse" id="gradient18" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#443838"/>
+    </linearGradient>
+    <g id="sprite10">
+      <use ffdec:characterId="6075" height="3.9" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="10.9" xlink:href="#shape11"/>
+    </g>
+    <g id="shape11">
+      <path d="M-5.05 0.0 L-3.25 1.65 -4.65 3.1" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.8" fill="none" stroke="url(#gradient19)" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="1.0"/>
+      <path d="M-3.25 1.65 L5.05 1.65" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.8" fill="none" stroke="url(#gradient20)" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="1.0"/>
+    </g>
+    <linearGradient gradientTransform="matrix(0.0067, 0.0, 0.0, 0.0024, 0.0, 1.55)" gradientUnits="userSpaceOnUse" id="gradient19" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#a88989"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0067, 0.0, 0.0, 0.0024, 0.0, 1.55)" gradientUnits="userSpaceOnUse" id="gradient20" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#a89c89"/>
+    </linearGradient>
+    <g id="sprite11">
+      <use ffdec:characterId="6077" height="6.4" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="10.55" xlink:href="#shape12"/>
+    </g>
+    <g id="shape12">
+      <path d="M4.6 3.75 Q2.5 6.9 -1.35 6.3 -5.45 5.65 -5.3 3.1 -5.5 -0.2 -2.85 1.7 -0.2 3.4 1.3 1.7 1.95 -0.75 3.95 0.3 6.15 1.3 4.6 3.75" fill="#776d6d" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <g id="sprite12">
+      <use ffdec:characterId="6079" height="6.55" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="4.55" xlink:href="#shape13"/>
+    </g>
+    <g id="shape13">
+      <path d="M-1.8 2.7 L-2.15 2.25 Q-2.3 2.0 -0.6 1.1 L1.8 0.0 Q2.55 -0.15 2.0 0.8 -1.65 3.6 -1.8 2.7" fill="#808080" fill-rule="evenodd" stroke="none"/>
+      <path d="M-2.0 1.85 Q-1.65 1.55 -1.2 1.55 L-1.15 1.55 Q-0.65 1.55 -0.35 1.85 -0.05 2.15 -0.05 2.6 L-0.05 5.5 Q-0.05 5.95 -0.35 6.25 L-1.15 6.55 -1.2 6.55 -2.0 6.25 -2.3 5.5 -2.3 2.6 -2.0 1.85 M-1.7 2.4 L-2.0 2.95 -2.0 5.25 -1.7 5.8 -1.2 6.05 -1.15 6.05 -0.6 5.8 -0.35 5.25 -0.35 2.95 Q-0.35 2.6 -0.6 2.4 -0.8 2.15 -1.15 2.15 L-1.2 2.15 Q-1.5 2.15 -1.7 2.4" fill="#808080" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <g id="sprite13">
+      <use ffdec:characterId="6081" height="3.9" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="1.65" xlink:href="#shape14"/>
+    </g>
+    <g id="shape14">
+      <path d="M0.8 2.55 L0.8 3.1 0.55 3.65 0.0 3.9 -0.05 3.9 Q-0.05 2.55 0.8 2.55" fill="#a37a9e" fill-rule="evenodd" stroke="none"/>
+      <path d="M0.0 0.0 Q0.35 0.0 0.55 0.25 L0.8 0.8 0.8 2.55 Q-0.05 2.55 -0.05 3.9 L-0.55 3.65 -0.85 3.1 -0.85 1.95 Q0.35 1.85 0.0 0.0" fill="#808080" fill-rule="evenodd" stroke="none"/>
+      <path d="M-0.85 1.95 L-0.85 0.8 Q-0.85 0.45 -0.55 0.25 L-0.05 0.0 0.0 0.0 Q0.35 1.85 -0.85 1.95" fill="#afafaf" fill-rule="evenodd" stroke="none"/>
+    </g>
+  </defs>
+</svg>

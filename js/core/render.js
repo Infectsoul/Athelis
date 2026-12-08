@@ -17,7 +17,7 @@ function build(a,cols,r){const d=new DOMParser().parseFromString(a.txt,'image/sv
 function get(path,cols){const a=info(path);if(a.st!==1)return null;const k=(cols||[]).join(',');let r=a.R[k];if(!r){r=a.R[k]={ok:0,img:null};build(a,cols||[],r)}return r.ok===1?{a,img:r.img}:null}
 let miss=false;
 let CTX={dodue:false,theme:'',defilante:false};
-const setMap=at=>{at=at||{};CTX={dodue:'dodue' in at,theme:at.theme||'',defilante:'defilante' in at}};
+const setMap=at=>{at=at||{};CTX={dodue:'dodue' in at,theme:String(at.theme||'').toLowerCase(),defilante:'defilante' in at}};
 const DEFIMG={6:'https://www.transformice.com/images/defilante_plus.png',15:'https://www.transformice.com/images/defilante_mort.png',16:'https://www.transformice.com/images/defilante_saut.png',32:'https://www.transformice.com/images/defilante_vitesse.png'};
 const DI={};function defI(u){let i=DI[u];if(!i){i=DI[u]=new Image();i.onload=()=>{ver++;onLoad()};i.src=u}return i}
 const defUrl=it=>CTX.defilante?DEFIMG[num(it.at.C)|0]||null:null;
@@ -77,7 +77,9 @@ const CACHE=new WeakMap();
 function parts(kind,it,i){ 
  const a=it.at,sig=[a.T,a.L,a.H,a.o,a.tint,'m' in a,'N' in a,a.i,(a.P||'').split(',')[0],i].join('|'),c=CACHE.get(it);const vk=String(cullFor(it.at)||'')+'|'+(FAST?VIEWZ:'');if(c&&c.sig===sig&&(!c.miss||c.ver===ver)&&(!c.fast||(FAST&&c.vk===vk)))return c;const r=groundParts(it.at,seedOf('S',i));const n={sig,miss:r.miss,ver,fast:FAST,vk,parts:r.parts};CACHE.set(it,n);return n}
 function decoPath(it){const t=it.tag;if(t==='P')return`assets/decoration/P_${num(it.at.T)|0}.svg`;if(t==='F')return CTX.dodue?(CTX.theme==='halloween'?'assets/other/$FromageDoduehalloween.svg':'assets/other/$FromageDodue.svg'):'assets/other/$Fromage.svg';if(t==='T')return'assets/other/$Trou_Souris.svg';if(t==='DS')return'assets/other/DS.svg';if(t==='DC2')return'assets/other/DC2.svg';return'assets/other/DC.svg'}
-const objPath=(it,i)=>{let t=num(it.at.C)|0;if(t===28)t=28+Math.floor(seedOf('O',i))%4;return`assets/object/$Objet_${t}.svg`};
+const SKINR=[[101,199,1],[20100,20199,1],[201,299,2],[30100,30199,2],[301,399,3],[401,499,4],[1701,1799,17],[2801,2899,28],[1001,1099,10],[601,699,6],[701,799,7]];
+const canon=id=>{id=num(id)|0;for(const r of SKINR)if(id>=r[0]&&id<=r[1])return r[2];return id};
+const objPath=(it,i)=>{if(it.glace)return'assets/object/$GlaconChamane.svg';let t=num(it.at.C)|0;if(canon(t)!==t)return`assets/object/skin/$Objet_${t}.svg`;if(t===28)t=28+Math.floor(seedOf('O',i))%4;return`assets/object/$Objet_${t}.svg`};
 function colorsOf(at){return at.C?at.C.split(',').map(c=>c===''?'':hex6(c)):[]}
 const decoFg=it=>it.tag==='P'?(it.at.P||'').split(',')[0]==='1':'D' in it.at;
 function placeholder(c,txt,col){c.fillStyle=col;c.globalAlpha=.8;c.fillRect(-9,-9,18,18);c.globalAlpha=1;c.fillStyle='#000';c.font='bold 8px sans-serif';c.textAlign='center';c.fillText(txt,0,3)}
@@ -91,7 +93,7 @@ function drawDeco(c,it,i,ed){const p=decoPath(it),a=info(p),x=num(it.at.X),y=num
 const GH=new WeakMap();
 function ghostOf(img,w,h){let c=GH.get(img);if(c)return c;const k=2;c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);
  try{const d=x.getImageData(0,0,c.width,c.height),p=d.data,f=.15;for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;p[i]=Math.min(255,p[i]*(1-f)+128*f);p[i+1]=Math.min(255,p[i+1]*(1-f)+255*f);p[i+2]=Math.min(255,p[i+2]*(1-f)+128*f)}x.putImageData(d,0,0)}catch(e){}GH.set(img,c);return c}
-function drawObj(c,it,i){const du=defUrl(it),P=(it.at.P||'').split(/[,%]/),ang=num(P[0]),ghost=P[1]==='1';c.save();c.translate(num(it.at.X),num(it.at.Y));c.rotate(ang*Math.PI/180);if(ghost)c.globalAlpha*=.5;
+function drawObj(c,it,i){const du=defUrl(it),P=(it.at.P||'').split(/[,%]/),ang=num(P[0]),ghost=P[1]==='1';c.save();c.translate(num(it.at.X),num(it.at.Y));c.rotate(ang*Math.PI/180);if(it.flip)c.scale(-1,1);if(ghost)c.globalAlpha*=.5;
  if(du){const im=defOk(du);if(im){if(ghost)c.drawImage(ghostOf(im,im.naturalWidth,im.naturalHeight),-im.naturalWidth/2,-im.naturalHeight/2,im.naturalWidth,im.naturalHeight);else c.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2)}else placeholder(c,'O'+it.at.C,'#6fcf97');c.restore();return}
  const p=objPath(it,i),a=info(p);
  if(a.st===-1)placeholder(c,'O'+it.at.C,'#6fcf97');else{const g=get(p);if(g){if(ghost)c.drawImage(ghostOf(g.img,g.a.w,g.a.h),-g.a.e,-g.a.f,g.a.w,g.a.h);else c.drawImage(g.img,-g.a.e,-g.a.f,g.a.w,g.a.h)}}c.restore()}
@@ -104,18 +106,19 @@ const outside=(v,x,y,r)=>v&&(x+r<v[0]||x-r>v[2]||y+r<v[1]||y-r>v[3]);
 function drawOne(c,kind,it,i,alpha){c.save();c.globalAlpha=alpha;if(kind==='S'){const r=parts('S',it,i),rot=(num(it.at.T)|0)===9?0:num((it.at.P||'').split(',')[4]);r.parts.forEach(p=>{if(!p.cv)return;c.save();c.translate(num(it.at.X),num(it.at.Y));c.rotate(rot*Math.PI/180);c.globalAlpha*=p.a;c.drawImage(p.cv,-p.w/2,-p.h/2,p.w,p.h);c.restore()})}else if(kind==='O')drawObj(c,it,i);else if(kind==='I')drawMapImg(c,it);else drawDeco(c,it,i);c.restore()}
 function isInvisGround(at){const t=num(at.T)|0,color='o' in at?at.o:'',hc=t===12||t===13;return 'm' in at||t===14||(hc&&(color===''||/^f{8,}$/i.test(color)))}
 const PROF={};
+const bgSize=(a,map)=>{const W=Math.max(map.w||800,800,a.w),H=Math.max(map.h||400,400,a.h);return[W,H,W/a.w,H/a.h]};
 function bgProfile(map,rbg,show,alpha,vis){const BASE=[0x6a,0x74,0x95],N=48;let bgF=-1;if(show&&(!vis||vis.bg)){bgF=map.at&&map.at.F!==undefined&&map.at.F!==''?num(map.at.F,-1):-1;if(bgF===-2)bgF=rbg===undefined?0:rbg}
  const bl=(0.2126*BASE[0]+0.7152*BASE[1]+0.0722*BASE[2])/255;if(bgF<0)return{n:1,l:[bl]};
  const g=get(`assets/background/$F_${bgF}.svg`);if(!g)return{n:1,l:[bl],wait:1};const mh=Math.max(1,map.h||400),mw=Math.max(1,map.w||800),k=bgF+'|'+alpha.toFixed(2)+'|'+mw+'x'+mh;if(PROF[k])return PROF[k];
- let l=[];try{const W=24,cv=document.createElement('canvas');cv.width=W;cv.height=N;const x=cv.getContext('2d',{willReadFrequently:true}),sc=(g.img.naturalWidth||g.a.w)/g.a.w;
-  x.drawImage(g.img,g.a.e*sc,g.a.f*sc,mw*sc,mh*sc,0,0,W,N);const d=x.getImageData(0,0,W,N).data;
+ let l=[];try{const W=24,cv=document.createElement('canvas');cv.width=W;cv.height=N;const x=cv.getContext('2d',{willReadFrequently:true}),sc=(g.img.naturalWidth||g.a.w)/g.a.w,z=bgSize(g.a,map);
+  x.drawImage(g.img,g.a.e*sc,g.a.f*sc,Math.min(mw/z[2],g.a.w)*sc,Math.min(mh/z[3],g.a.h)*sc,0,0,W,N);const d=x.getImageData(0,0,W,N).data;
   for(let r=0;r<N;r++){let sr=0,sg=0,sb=0,sa=0;for(let c2=0;c2<W;c2++){const i=(r*W+c2)*4,a=d[i+3]/255;sr+=d[i]*a;sg+=d[i+1]*a;sb+=d[i+2]*a;sa+=a}
    const A=Math.min(1,alpha*(sa/W)),R=(sa?sr/sa:BASE[0])*A+BASE[0]*(1-A),G=(sa?sg/sa:BASE[1])*A+BASE[1]*(1-A),B=(sa?sb/sa:BASE[2])*A+BASE[2]*(1-A);l.push((0.2126*R+0.7152*G+0.0722*B)/255)}}catch(e){return{n:1,l:[bl],wait:1}}
  return PROF[k]={n:N,l}}
 function render(c,map,o){VIEW=o.view||null;VIEWZ=o.z||1;try{return render0(c,map,o)}finally{VIEW=null}}
 function render0(c,map,o){setMap(map.at);const sl=Array.from({length:11},()=>[]);const show=o.show;
  if(!show&&o.afterBg)o.afterBg();
- if(show){const V=o.vis||{bg:1,D:1,S:1,O:1};let bgF=V.bg?map.at&&map.at.F!==undefined&&map.at.F!==''?num(map.at.F,-1):-1:-1;if(bgF===-2)bgF=o.rbg===undefined?0:o.rbg;if(bgF>=0){c.save();c.globalAlpha=o.alpha;const g=get(`assets/background/$F_${bgF}.svg`);if(g)c.drawImage(g.img,-g.a.e,-g.a.f,g.a.w,g.a.h);c.restore()}
+ if(show){const V=o.vis||{bg:1,D:1,S:1,O:1};let bgF=V.bg?map.at&&map.at.F!==undefined&&map.at.F!==''?num(map.at.F,-1):-1:-1;if(bgF===-2)bgF=o.rbg===undefined?0:o.rbg;if(bgF>=0){c.save();c.globalAlpha=o.alpha;const g=get(`assets/background/$F_${bgF}.svg`);if(g){const z=bgSize(g.a,map);c.drawImage(g.img,-g.a.e*z[2],-g.a.f*z[3],z[0],z[1])}c.restore()}
   if(o.afterBg)o.afterBg();
   if(V.I===undefined?V.D:V.I)(map.I||[]).forEach(it=>{const x=num(it.at.X),y=num(it.at.Y);if(o.view){const m=mImg(it),w=m?m.naturalWidth:48,h=m?m.naturalHeight:48;if(x+w<o.view[0]||x>o.view[2]||y+h<o.view[1]||y>o.view[3])return}sl[it.at.F==='1'?8:0].push(()=>drawMapImg(c,it))});
   (V.D?map.D:[]).forEach((it,i)=>{const mouse=it.tag==='DS'||it.tag==='DC'||it.tag==='DC2';if(o.view){const a=info(decoPath(it));if(a.st===1&&outside(o.view,num(it.at.X),num(it.at.Y),Math.hypot(Math.max(Math.abs(a.e),Math.abs(a.w-a.e)),Math.max(Math.abs(a.f),Math.abs(a.h-a.f)))+14))return}sl[mouse?5:decoFg(it)?9:1].push(()=>drawDeco(c,it,i))});
@@ -129,4 +132,4 @@ function bounds(kind,it,i){if(!it)return null;const x=num(it.at.X),y=num(it.at.Y
  if(kind==='O'){const du=defUrl(it);if(du){const im=defOk(du),ang0=num((it.at.P||'').split(/[,%]/)[0]);return im?{x,y,w:im.naturalWidth,h:im.naturalHeight,ox:-im.naturalWidth/2,oy:-im.naturalHeight/2,ang:ang0}:{x,y,w:24,h:24,ox:-12,oy:-12,ang:ang0}}}
  const p=kind==='O'?objPath(it,i):decoPath(it),a=info(p),ang=kind==='O'?num((it.at.P||'').split(/[,%]/)[0]):0;return a.st===1?{x,y,w:a.w,h:a.h,ox:-a.e,oy:-a.f,ang}:{x,y,w:20,h:20,ox:-10,oy:-10,ang}}
 function hit(kind,it,i,wx,wy){const b=bounds(kind,it,i);if(!b)return false;const a=-(b.ang||0)*Math.PI/180,dx=wx-b.x,dy=wy-b.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);return b.circ?lx*lx+ly*ly<=b.w*b.w:(lx>=b.ox&&lx<=b.ox+b.w&&ly>=b.oy&&ly<=b.oy+b.h)}
-return{imgUrl,bgProfile,isInvisGround,setFast:v=>{FAST=!!v},setMap,defUrl,render,drawOne,hit,bounds,info,get,slotsOf:p=>{const a=info(p);return a.st===1?a.slots:null},decoPath,objPath,colorsOf,set onload(f){onLoad=f},get ver(){return ver}}})();
+return{imgUrl,bgProfile,isInvisGround,setFast:v=>{FAST=!!v},setMap,defUrl,render,drawOne,hit,bounds,info,get,slotsOf:p=>{const a=info(p);return a.st===1?a.slots:null},decoPath,objPath,canon,colorsOf,set onload(f){onLoad=f},get ver(){return ver}}})();

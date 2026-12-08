@@ -2,21 +2,22 @@
 (()=>{
 const TTL=14*24*60*60*1000;
 const MANIFEST=[
-['js/i18n/i18n-data.js',1],['js/i18n/i18n.js',0],
+['js/i18n/i18n-data.js',1],['js/i18n/i18n-play.js',0],['js/i18n/i18n.js',0],
 ['js/ui/icons.js',1],['js/ui/stepper.js',0],
 ['js/core/render.js',0],['js/core/geom.js',0],
 ['js/text/lfonts.js',1],['js/text/text.js',0],
 ['js/tools/img2lines.js',0],['js/tools/smart.js',0],
 ['js/ui/wm.js',0],['js/core/boolean.js',0],
 ['js/tools/tools2.js',0],['js/tools/colors.js',0],['js/tools/optimize.js',0],
-['js/map/joints.js',0],['js/app/app.js',0],
+['js/map/joints.js',0],['js/app/app.js',0],['js/play/play.js',0],
 ['js/shapes/shapelib.js',1],['js/shapes/shapedefs.js',1],
 ['js/emojis/emojis.js',1],['js/emojis/emojis2.js',1],['js/emojis/emojis3.js',1],['js/emojis/emojis4.js',1],['js/emojis/emojis5.js',1],['js/emojis/emojis6.js',1],['js/emojis/emojisT.js',1],
 ['js/shapes/shapes.js',1],['js/ui/palettes.js',0],['js/core/paths.js',0],['js/ui/keys.js',0],['js/ui/numfmt.js',0]
 ];
-const CV='r5',q=new URLSearchParams(location.search);
+const CV='r6',RESET='r6',q=new URLSearchParams(location.search);
 async function texts(){
  const out={},A=window.Athelis;
+ try{if(localStorage.athelis_reset!==RESET){await A.clear('scripts');await A.clear('assets');localStorage.athelis_reset=RESET}}catch(e){}
  if(q.has('nocache'))await A.clear('scripts');
  await Promise.all(MANIFEST.filter(m=>m[1]).map(async([p])=>{
   let r=await A.get('scripts',p+'#'+CV);

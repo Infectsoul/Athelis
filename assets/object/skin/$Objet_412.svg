@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:ffdec="https://www.free-decompiler.com/flash" xmlns:xlink="http://www.w3.org/1999/xlink" ffdec:objectType="frame" height="10.6px" width="200.5px" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(1.0, 0.0, 0.0, 1.0, 100.25, 5.35)">
+    <use ffdec:characterId="1671" height="10.0" id="Couleur0_514B42" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="200.0" xlink:href="#sprite0"/>
+    <use ffdec:characterId="1673" height="10.0" id="Couleur1_FF6600" transform="matrix(1.0, 0.0, 0.0, 1.0, 8.4, 0.0)" width="183.15" xlink:href="#sprite1"/>
+    <use ffdec:characterId="1674" height="10.6" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="200.5" xlink:href="#shape2"/>
+    <use ffdec:characterId="1676" height="9.75" id="Couleur1_FF6600" transform="matrix(1.0, 0.0, 0.0, 1.0, 2.2, 0.05)" width="193.7" xlink:href="#sprite2"/>
+    <use ffdec:characterId="445" height="100.2" style="mix-blend-mode: overlay" transform="matrix(1.9994, 0.0, 0.0, 0.0969, -100.1, -4.8)" width="99.8" xlink:href="#sprite3"/>
+  </g>
+  <defs>
+    <g id="sprite0">
+      <use ffdec:characterId="1670" height="10.0" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="200.0" xlink:href="#shape0"/>
+    </g>
+    <g id="shape0">
+      <path d="M-7.75 2.45 L-7.95 0.15 0.2 -5.0 14.45 -5.0 15.45 -1.7 9.5 2.45 -7.75 2.45 M20.6 2.45 L20.4 0.55 17.9 -5.0 36.05 -5.0 35.7 2.2 35.55 2.45 20.6 2.45 M38.7 2.45 L38.6 1.2 41.1 -5.0 98.0 -5.0 Q99.75 -4.85 100.0 -3.85 L100.0 -1.2 93.25 0.35 82.75 -4.25 76.55 -2.05 61.05 -1.55 62.25 -4.25 61.65 -4.85 57.55 -0.8 47.55 1.55 47.25 2.45 38.7 2.45 M-100.0 2.45 L-100.0 -3.7 Q-100.1 -4.75 -98.65 -5.0 L-68.3 -5.0 -68.55 -3.3 -76.2 0.8 -81.95 2.2 -82.05 2.45 -100.0 2.45 M-52.25 2.45 L-56.75 -0.3 -58.55 -2.2 -54.3 -2.3 -50.55 -5.0 -9.2 -5.0 -12.55 2.45 -24.75 2.45 -34.5 -0.25 -37.2 2.45 -52.25 2.45 M-64.75 -3.15 L-65.25 -5.0 -57.3 -5.0 -57.85 -3.75 -62.3 -2.55 -64.75 -3.15 M-69.2 2.45 L-65.05 0.2 -59.4 2.45 -69.2 2.45 M96.95 2.45 L100.0 1.65 100.0 2.45 96.95 2.45 M76.0 2.45 L83.15 -1.35 88.5 2.45 76.0 2.45 M19.05 4.05 L19.05 5.0 13.7 5.0 13.7 4.05 16.25 3.2 18.7 3.65 19.05 4.05" fill="#808080" fill-rule="evenodd" stroke="none"/>
+      <path d="M9.5 2.45 L5.8 5.0 -7.75 5.0 -9.2 4.05 -7.7 2.9 -7.75 2.45 9.5 2.45 M35.55 2.45 L33.95 5.0 22.85 5.0 20.6 2.55 20.6 2.45 35.55 2.45 M38.7 2.45 L47.25 2.45 46.3 5.0 38.85 5.0 38.7 2.45 M-82.05 2.45 L-83.15 5.0 -98.65 5.0 Q-99.9 4.9 -100.0 4.0 L-100.0 2.45 -82.05 2.45 M-52.25 2.45 L-37.2 2.45 -39.35 4.6 -38.9 5.0 -48.1 5.0 -52.25 2.45 M-24.75 2.45 L-12.55 2.45 -12.7 2.7 -15.5 5.0 -23.3 5.0 -24.2 2.6 -24.75 2.45 M-59.4 2.45 L-56.3 3.7 -55.8 5.0 -71.95 5.0 -71.7 3.8 -69.2 2.45 -59.4 2.45 M100.0 2.45 L100.0 3.65 Q99.8 4.8 97.7 5.0 L91.35 5.0 92.7 3.55 96.95 2.45 100.0 2.45 M88.5 2.45 L89.65 3.25 89.75 4.05 89.5 5.0 53.25 5.0 53.2 4.8 64.85 3.05 74.85 3.05 76.0 2.45 88.5 2.45 M19.05 5.0 L19.05 4.05 19.85 5.0 19.05 5.0 M13.7 4.05 L13.7 5.0 11.8 5.0 13.7 4.05" fill="#595959" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <g id="sprite1">
+      <use ffdec:characterId="1672" height="10.0" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="183.15" xlink:href="#shape1"/>
+    </g>
+    <g id="shape1">
+      <path d="M0.0 4.05 L-2.0 5.0 -2.2 4.75 7.05 -1.7 6.05 -5.0 6.65 -5.0 7.2 -3.85 8.95 -0.25 8.8 -0.2 0.0 4.05 M27.15 4.05 L26.6 5.0 25.55 5.0 27.3 2.2 27.65 -5.0 29.0 -5.0 29.05 -3.85 28.95 1.05 27.15 4.05 M39.2 4.05 L38.7 5.0 37.9 5.0 39.15 1.55 49.15 -0.8 53.25 -4.85 53.85 -4.25 53.5 -3.85 50.05 0.4 41.1 2.2 40.25 2.35 40.2 2.45 39.2 4.05 M52.65 -1.55 L68.15 -2.05 74.35 -4.25 84.85 0.35 91.6 -1.2 91.6 0.4 90.3 0.65 84.05 1.9 74.1 -3.3 67.05 -0.95 51.8 0.4 52.65 -1.55 M74.75 -1.35 L66.45 3.05 56.45 3.05 44.8 4.8 44.65 4.05 56.4 2.15 64.55 2.4 73.65 -2.1 74.75 -1.35 M-89.35 4.0 L-90.55 5.0 -91.55 5.0 -90.35 2.2 -84.6 0.8 -76.95 -3.3 -76.7 -5.0 -75.95 -5.0 -75.85 -3.95 -75.8 -2.5 -82.55 1.55 -87.45 2.3 -89.35 4.0 M-66.95 -2.2 L-65.15 -0.3 -56.5 5.0 -58.45 5.0 -60.0 4.05 -67.55 -0.55 -68.1 -2.2 -66.95 -2.2 M-62.3 4.05 L-61.15 5.0 -64.2 5.0 -64.7 3.7 -73.45 0.2 -80.1 3.8 -80.35 5.0 -82.8 5.0 -82.15 4.05 -81.2 2.55 -80.05 2.0 -73.85 -0.9 -65.05 2.7 -62.8 3.65 -62.3 4.05 M-21.35 4.05 L-22.75 5.0 -23.9 5.0 -21.1 2.7 -17.6 -5.0 -16.35 -5.0 -16.7 -3.85 -18.6 2.15 -21.35 4.05 M-45.7 3.9 L-47.3 5.0 -47.75 4.6 -42.9 -0.25 -32.6 2.6 -31.7 5.0 -32.0 5.0 -33.1 3.9 -42.4 1.7 -45.7 3.9" fill="#4c2d2d" fill-rule="evenodd" stroke="none"/>
+      <path d="M8.8 -0.2 L8.95 -0.25 7.2 -3.85 8.3 -3.85 11.3 1.45 11.1 4.05 10.65 4.05 10.3 3.65 7.85 3.2 5.3 4.05 4.8 4.05 8.8 -0.2 M44.65 4.05 L39.2 4.05 40.2 2.45 40.25 2.35 41.1 2.2 66.8 -0.6 44.65 4.05 M-74.95 -3.95 L-73.35 -3.95 -73.15 -3.15 -70.7 -2.55 -66.8 -3.6 -69.45 -1.7 -65.05 2.7 -73.85 -0.9 -80.05 2.0 -75.4 -1.6 -74.95 -3.95" fill="#998d65" fill-rule="evenodd" stroke="none"/>
+      <path d="M0.0 4.05 L8.8 -0.2 4.8 4.05 0.0 4.05 M8.3 -3.85 L10.05 -3.85 12.0 0.55 12.2 2.45 12.2 2.55 13.6 4.05 11.1 4.05 11.3 1.45 8.3 -3.85" fill="url(#gradient0)" fill-rule="evenodd" stroke="none"/>
+      <path d="M29.05 -3.85 L32.25 -3.85 30.2 1.2 30.4 4.05 27.15 4.05 28.95 1.05 29.05 -3.85" fill="url(#gradient1)" fill-rule="evenodd" stroke="none"/>
+      <path d="M53.5 -3.85 L53.65 -3.85 52.65 -1.55 51.8 0.4 67.05 -0.95 74.1 -3.3 84.05 1.9 90.3 0.65 90.4 2.0 84.3 3.55 83.85 4.05 81.35 4.05 81.25 3.25 74.75 -1.35 73.65 -2.1 64.55 2.4 56.4 2.15 44.65 4.05 66.8 -0.6 41.1 2.2 50.05 0.4 53.5 -3.85" fill="url(#gradient2)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-89.35 4.0 L-87.45 2.3 -82.55 1.55 -75.8 -2.5 -75.85 -3.95 -74.95 -3.95 -75.4 -1.6 -80.05 2.0 -81.2 2.55 -82.15 4.05 -89.35 4.0 M-66.8 -3.6 L-66.25 -3.75 -66.15 -3.95 -60.4 -3.95 -62.7 -2.3 -66.95 -2.2 -68.1 -2.2 -67.55 -0.55 -60.0 4.05 -62.3 4.05 -62.8 3.65 -65.05 2.7 -69.45 -1.7 -66.8 -3.6" fill="url(#gradient3)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-16.7 -3.85 L-10.05 -3.85 -16.35 0.15 -16.1 2.9 -17.6 4.05 -21.35 4.05 -18.6 2.15 -16.7 -3.85" fill="url(#gradient4)" fill-rule="evenodd" stroke="none"/>
+      <path d="M-33.1 3.9 L-45.7 3.9 -42.4 1.7 -33.1 3.9" fill="url(#gradient5)" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <linearGradient gradientTransform="matrix(0.0043, -0.0071, 0.0041, 0.0025, 8.8, -3.65)" gradientUnits="userSpaceOnUse" id="gradient0" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#7f3f3f"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0021, -0.0023, 0.0036, 0.0032, 29.7, 0.1)" gradientUnits="userSpaceOnUse" id="gradient1" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#7f3f3f"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0143, 0.0019, -7.0E-4, 0.0048, 63.55, 1.9)" gradientUnits="userSpaceOnUse" id="gradient2" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#7f3f3f"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(-0.0174, -0.004, 0.0011, -0.0047, -74.7, 0.05)" gradientUnits="userSpaceOnUse" id="gradient3" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#7f3f3f"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(-0.0034, 0.0014, -0.0018, -0.0045, -15.7, 0.1)" gradientUnits="userSpaceOnUse" id="gradient4" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#7f3f3f"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0077, 0.0, 0.0, 0.0013, -39.4, 2.8)" gradientUnits="userSpaceOnUse" id="gradient5" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#808080"/>
+      <stop offset="1.0" stop-color="#7f3f3f"/>
+    </linearGradient>
+    <g id="shape2">
+      <path d="M35.55 4.05 L35.0 5.0 22.85 5.0 20.6 2.55 20.6 2.45 20.4 0.55 17.9 -5.0 37.4 -5.0 37.45 -3.85 M8.4 4.05 L6.4 5.0 5.8 5.0 -7.75 5.0 -9.2 4.05 -7.7 2.9 -7.95 0.15 0.2 -5.0 15.05 -5.0 15.6 -3.85 M60.2 0.4 L62.05 -3.85 61.9 -3.85 62.25 -4.25 62.05 -3.85 M47.6 4.05 L47.1 5.0 38.85 5.0 38.6 1.2 41.1 -5.0 98.0 -5.0 Q99.75 -4.85 100.0 -3.85 L100.0 0.4 98.7 0.65 M82.05 -2.1 L89.65 3.25 89.75 4.05 89.5 5.0 53.25 5.0 53.05 4.05 M100.0 3.65 Q99.8 4.8 97.7 5.0 L91.35 5.0 92.7 3.55 100.0 1.65 100.0 3.65 M19.85 5.0 L18.7 3.65 16.25 3.2 13.7 4.05 11.8 5.0 19.85 5.0 M6.2 4.75 L5.8 5.0 M-80.95 4.0 L-82.15 5.0 -98.65 5.0 Q-99.9 4.9 -100.0 4.0 L-100.0 -3.7 Q-100.1 -4.75 -98.65 -5.0 L-67.55 -5.0 -67.45 -3.95 M-64.75 -3.15 L-65.25 -5.0 -57.3 -5.0 -57.85 -3.75 -62.3 -2.55 -64.75 -3.15 M-59.7 -2.2 L-54.3 -2.3 -50.55 -5.0 -7.95 -5.0 -8.3 -3.85 M-12.95 4.05 L-14.35 5.0 -23.6 5.0 -24.7 3.9 M-37.3 3.9 L-38.9 5.0 -50.05 5.0 -51.6 4.05 M-53.9 4.05 L-52.75 5.0 -74.4 5.0 -73.75 4.05" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.5" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="miter-clip" stroke-miterlimit="5.0" stroke-opacity="0.5019608" stroke-width="1.0"/>
+    </g>
+    <g id="sprite2">
+      <use ffdec:characterId="1675" height="9.75" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="193.7" xlink:href="#shape3"/>
+    </g>
+    <g id="shape3">
+      <path d="M13.4 -3.9 L16.25 -3.9 M35.25 -3.9 L38.45 -3.9 M90.05 4.0 L87.55 4.0 M96.5 0.6 L96.6 1.95 M50.75 4.0 L45.4 4.0 M19.8 4.0 L16.85 4.0 M11.5 4.0 L6.2 4.0 M36.6 4.0 L33.35 4.0 M25.9 -4.6 L27.15 0.4 M-96.6 4.65 L-93.85 -1.1 -88.35 -1.1 M-59.95 -4.0 L-54.2 -4.0 M-69.65 -4.0 L-67.15 -4.0 M-10.5 -3.9 L-3.85 -3.9 M-26.9 3.85 L-39.5 3.85 M-11.4 4.0 L-15.15 4.0 M-53.8 4.0 L-56.1 4.0 M-75.95 4.0 L-83.15 3.95" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.5" fill="none" stroke="#808080" stroke-linecap="round" stroke-linejoin="miter-clip" stroke-miterlimit="5.0" stroke-opacity="0.5019608" stroke-width="1.0"/>
+    </g>
+    <g id="sprite3">
+      <use ffdec:characterId="413" height="100.2" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="99.8" xlink:href="#shape4"/>
+    </g>
+    <g id="shape4">
+      <path d="M0.2 0.2 L99.7 0.15 99.9 100.05 0.1 100.35 0.2 0.2" fill="url(#gradient6)" fill-rule="evenodd" stroke="none"/>
+    </g>
+    <radialGradient cx="0" cy="0" gradientTransform="matrix(0.0823, 0.0, 0.0, 0.0823, 34.65, 21.9)" gradientUnits="userSpaceOnUse" id="gradient6" r="819.2" spreadMethod="pad">
+      <stop offset="0.0" stop-color="#ffffff"/>
+      <stop offset="1.0" stop-color="#000000"/>
+    </radialGradient>
+  </defs>
+</svg>

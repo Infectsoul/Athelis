@@ -184,5 +184,10 @@ Object.assign(LUCIDE,{
 'po-frac':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 9 6 2 3-4 5 5 4 1M12 7l-1-4M9 11l1 7M17 12l-2 9"/>',
 'po-flat':'<rect x="4" y="9" width="16" height="6" rx="2"/><path d="M12 3v3m0 12v3M9 4.5l3 3 3-3M9 19.5l3-3 3 3"/>',
 'po-mask':'<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="5"/><path d="M9.5 12.2l1.7 1.7 3.3-3.6"/>',
-'tl-knife':'<path d="m8 14-6 6h9v-3"/><path d="M18.37 3.63 8 14l3 3L21.37 6.63a2.12 2.12 0 1 0-3-3Z"/>'
+'tl-knife':'<path d="m8 14-6 6h9v-3"/><path d="M18.37 3.63 8 14l3 3L21.37 6.63a2.12 2.12 0 1 0-3-3Z"/>',
+'trophy':'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-1.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98 1.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+'hourglass':'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+'log-out':'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+'bird':'<path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/>',
+'rat':'<ellipse cx="11" cy="14" rx="7" ry="5"/><circle cx="17.5" cy="7.5" r="2.5"/><circle cx="12.5" cy="6.5" r="2"/><path d="M4 14c-2 0-3 1-3 3s1.5 3 3 3"/><path d="M16 13h.01"/>'
 });
