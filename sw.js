@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='athelis-static-v29',DB_NAME='athelis',DB_VERSION=1,STORES=['k','assets','scripts'];
+const CACHE='athelis-static-v30',DB_NAME='athelis',DB_VERSION=1,STORES=['k','assets','scripts'];
 function openDB(){return new Promise(res=>{try{const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;STORES.forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
 async function idbGet(key){const d=await openDB();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('assets').objectStore('assets').get(key);q.onsuccess=()=>{d.close();res(q.result||null)};q.onerror=()=>{d.close();res(null)}}catch(e){res(null)}})}
 async function idbPut(key,val){const d=await openDB();if(!d)return;return new Promise(res=>{try{const t=d.transaction('assets','readwrite');t.objectStore('assets').put(val,key);t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();res()}}catch(e){res()}})}

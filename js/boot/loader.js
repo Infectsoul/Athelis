@@ -14,10 +14,9 @@ const MANIFEST=[
 ['js/emojis/emojis.js',1],['js/emojis/emojis2.js',1],['js/emojis/emojis3.js',1],['js/emojis/emojis4.js',1],['js/emojis/emojis5.js',1],['js/emojis/emojis6.js',1],['js/emojis/emojisT.js',1],
 ['js/shapes/shapes.js',1],['js/ui/palettes.js',0],['js/core/paths.js',0],['js/ui/keys.js',0],['js/ui/numfmt.js',0]
 ];
-const CV='r6',RESET='r6',q=new URLSearchParams(location.search);
+const CV='r7',q=new URLSearchParams(location.search);
 async function texts(){
  const out={},A=window.Athelis;
- try{if(localStorage.athelis_reset!==RESET){await A.clear('scripts');await A.clear('assets');localStorage.athelis_reset=RESET}}catch(e){}
  if(q.has('nocache'))await A.clear('scripts');
  await Promise.all(MANIFEST.filter(m=>m[1]).map(async([p])=>{
   let r=await A.get('scripts',p+'#'+CV);
@@ -31,6 +30,7 @@ function inject(p,text){return new Promise(res=>{
  if(text!==undefined){s.textContent=text+'\n//# sourceURL='+p;document.body.appendChild(s);res()}
  else{s.src=p;s.onload=s.onerror=()=>res();document.body.appendChild(s)}})}
 async function boot(){
+ await window.__reset;
  const T=await texts();
  for(const[p]of MANIFEST)await inject(p,T[p]);
  registerSW()}

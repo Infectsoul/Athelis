@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Athelis</title><link rel="icon" type="image/x-icon" href="assets/favicon.ico"><link rel="shortcut icon" href="assets/favicon.ico"><link rel="stylesheet" href="css/athelis.css"></head><body>
+<title>Athelis</title><link rel="icon" type="image/x-icon" href="assets/favicon.ico"><link rel="shortcut icon" href="assets/favicon.ico"><link rel="stylesheet" href="css/athelis.css?v=r7"><script>window.__reset=(async()=>{try{if(localStorage.athelis_reset==='r7')return;localStorage.athelis_reset='r7';if(navigator.serviceWorker){for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}if(window.caches){for(const k of await caches.keys())await caches.delete(k)}await new Promise(res=>{try{const q=indexedDB.open('athelis');q.onsuccess=()=>{const d=q.result;try{const n=['assets','scripts'].filter(x=>d.objectStoreNames.contains(x));if(!n.length){d.close();res();return}const t=d.transaction(n,'readwrite');n.forEach(x=>t.objectStore(x).clear());t.oncomplete=t.onerror=t.onabort=()=>{d.close();res()}}catch(e){d.close();res()}};q.onerror=q.onblocked=()=>res()}catch(e){res()}});document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(n)document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'});location.reload();await new Promise(()=>{})}catch(e){}})();</script></head><body>
 <header>
 <div class="hg"><b class="logo">Athelis</b></div><i class="vs"></i>
 <div class="hg"><div class="seg" id="modes"><button data-m="draw" class="on" data-ic="pencil">Desenhar</button><button data-m="map" data-ic="map">Mapa</button></div></div><i class="vs"></i>
@@ -237,4 +237,4 @@
 </div>
 <div id="modal" hidden><div class="mbox"><div class="mh"><b id="mt"></b><button id="mx" data-ic="x"></button></div><div id="mb"></div></div></div>
 <input type="file" id="fpick" hidden>
-<script src="js/boot/storage.js"></script><script src="js/boot/loader.js"></script></body></html>
+<script src="js/boot/storage.js?v=r7"></script><script src="js/boot/loader.js?v=r7"></script></body></html>
