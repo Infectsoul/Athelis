@@ -258,7 +258,7 @@ function setMC(m,on){
  P.W.w.Refilter(m.fix.s)}
 function newMouse(sp,kmap){
  const b=mkBody(true,sp[0]/PPM,sp[1]/PPM,0,{fixedRot:true});
- const m={dd:0,f10:0,body:b,face:1,ground:false,gf:.3,cj:true,jt:0,air:false,still:4,cw:0,sv:-1,sa:0,dl:false,dr:false,dh:false,jreq:false,zone:false,ducking:false,duckAct:false,rel:false,duckF:0,jf:0,dead:false,invoc:0,at:0,fr:['ms',0],fk:'',moving:false,hn:null,hnT:false,tp:null,bu:0,ld:0,ad:0,pb:-1,pbT:0,ag:false,pk:null,jpt:-1e9,chz:false,cnn:0,won:false,jg:true,kmap};
+ const m={dd:0,f10:0,body:b,face:1,ground:false,gf:.3,cj:true,jt:0,air:false,still:4,cw:0,sv:-1,sa:0,dl:false,dr:false,dh:false,jreq:false,zone:false,ducking:false,duckAct:false,rel:false,dk:false,hf:0,duckF:0,jf:0,dead:false,invoc:0,at:0,fr:['ms',0],fk:'',moving:false,hn:null,hnT:false,tp:null,bu:0,ld:0,ad:0,pb:-1,pbT:0,ag:false,pk:null,jpt:-1e9,chz:false,cnn:0,won:false,jg:true,kmap};
  const mcOn='C' in S.map.at;
  m.mc=mcOn;m.cf=false;m.ct=0;
  m.fix=mkFix(b,cirShape(COLR/PPM,0,-3/PPM),{d:2,f:.2,r:.2,cat:mcOn?F2[0]:F1[0],mask:mcOn?F2[1]:F1[1]},{k:'m'});
@@ -277,7 +277,7 @@ function buildMouse(){
 const mains=()=>P.mice.filter(q=>!q.extra);
 function applyKeys(){
  const a=cfg.rsplit===1?KEYS1:cfg.rsplit===2?KEYS2:KEYS,b=cfg.rsplit===1?KEYS2:cfg.rsplit===2?KEYS1:KEYS;
- P.mice.forEach(q=>{if(q.extra)q.kmap=P.soul?KEYS:b;else if(!P.soul)q.kmap=a;q.dl=false;q.dr=false;q.dh=false})}
+ P.mice.forEach(q=>{if(q.extra)q.kmap=P.soul?KEYS:b;else if(!P.soul)q.kmap=a;q.dl=false;q.dr=false;q.dh=false;q.dk=false})}
 function spawnRat(x,y,ch){
  if(!P||P.state!=='run'||!cfg.rats)return;
  const m=newMouse([x,y],KEYS);
@@ -626,7 +626,7 @@ function toCheckpoint(){
   useM(m);
   m.body.SetTransform(vec(q.x,q.y),0);m.body.SetLinearVelocity(vec(0,0));m.body.SetAngularVelocity(0);m.body.SetAwake(true);
   clearZone(m);
-  m.dead=false;m.won=false;m.cj=true;m.jg=true;m.air=false;m.hn=null;m.hnT=false;aieReset(m);m.zone=false;m.sv=-1;m.dl=false;m.dr=false;m.dh=false;m.jreq=false;
+  m.dead=false;m.won=false;m.cj=true;m.jg=true;m.air=false;m.hn=null;m.hnT=false;aieReset(m);m.zone=false;m.sv=-1;m.dl=false;m.dr=false;m.dh=false;if(m.dk){m.dk=false;m.duckAct=false;m.rel=false;m.duckF=0;m.hf=0}m.jreq=false;
   P.hasCheese=q.ch;P.cn=q.cn||0;saveM(m)});
  useM(P.mice[0]);
  P.cheese.forEach((q,i)=>{q.gm=(c.got[i]||[]).slice()});
@@ -641,7 +641,7 @@ function teleport(x,y,i){
  m.body.SetTransform(vec(x/PPM,y/PPM),0);m.body.SetLinearVelocity(vec(0,0));m.body.SetAngularVelocity(0);m.body.SetAwake(true);
  clearZone(m);
  aieReset(m);
- m.sv=-1;m.cj=true;m.jg=true;m.air=false;m.dl=false;m.dr=false;m.dh=false;m.jreq=false;m.zone=false;m.hn=null;m.hnT=false;aieReset(m);saveM(m);useM(P.mice[0])}
+ m.sv=-1;m.cj=true;m.jg=true;m.air=false;m.dl=false;m.dr=false;m.dh=false;if(m.dk){m.dk=false;m.duckAct=false;m.rel=false;m.duckF=0;m.hf=0}m.jreq=false;m.zone=false;m.hn=null;m.hnT=false;aieReset(m);saveM(m);useM(P.mice[0])}
 function aieImpulse(m,av0,ov,dt){
  const w=m.body.GetLinearVelocity(),g=P.grav*dt;
  m.imp=m.body.GetMass()*Math.hypot(w.get_x()-av0[0],w.get_y()-av0[1]-g);
@@ -666,7 +666,7 @@ function clearZone(m){
 function cancelSummon(){
  const m=P.mice[0];
  P.summon=null;m.invoc=0;m.fk='';
- if(!cfg.mvs){m.dl=false;m.dr=false;m.dh=false;m.jreq=false}}
+ if(!cfg.mvs){m.dl=false;m.dr=false;m.dh=false;if(m.dk){m.dk=false;m.duckAct=false;m.rel=false;m.duckF=0;m.hf=0}m.jreq=false}}
 function takeBonus(q){
  const m=P.mouse,v=m.body.GetLinearVelocity();
  aieReset(m);
@@ -710,8 +710,11 @@ function ctrlKey1(c,down){
  const m=P.mouse,k=m.kmap,L=k.left.includes(c),R=k.right.includes(c),U=k.up.includes(c),D=k.down.includes(c);
  if(down){
   if(P.summon&&m===P.mice[0]&&!cfg.mvs)return;
-  if(L||R){if(L&&!m.dl)m.hreq=-1;else if(R&&!m.dr)m.hreq=1;m.dl=L;m.dr=R;m.dh=false}
-  else if(D){m.dl=false;m.dr=false;m.dh=true;m.dd=0;m.f10=0}
+  if(L||R){const fresh=(L&&!m.dl)||(R&&!m.dr);if(L&&!m.dl)m.hreq=-1;else if(R&&!m.dr)m.hreq=1;m.dl=L;m.dr=R;
+   if(m.air&&!m.zone&&(m.duckAct&&!m.rel||m.f10>0||(m.dh&&!m.duckAct))){if(m.duckAct&&!m.rel)m.dk=true;else{m.duckAct=true;m.rel=false;m.hf=SH.md[2]-1;m.duckF=m.hf;m.dk=true;m.f10=0;m.dh=false}}
+   else if(m.dk){if(fresh){m.dk=false;m.dh=false;m.duckAct=false;m.rel=false;m.duckF=0;m.hf=0}}
+   else m.dh=false}
+  else if(D){if(m.dk&&!m.dh){m.dk=false;m.dl=false;m.dr=false;m.rel=true}else{m.dl=false;m.dr=false;m.dh=true;m.dd=0;m.f10=0}}
   else if(U){m.jreq=true;m.jpt=performance.now()}}
  else{
   if(L)m.dl=false;
@@ -731,8 +734,8 @@ function ctrl(dt){
  const v=b.GetLinearVelocity();let vx=v.get_x(),vy=v.get_y();
  const wantDuck=!sm&&m.dh&&(m.ground||m.zone||m.dd>=DUCKAIR);
  if(wantDuck&&!m.duckAct){m.duckAct=true;m.rel=false;m.duckF=1}
- if(m.duckAct&&!m.dh)m.rel=true;
- m.ducking=!!(m.duckAct&&!m.rel&&m.dh&&(m.ground||m.zone));
+ if(m.duckAct&&!m.dh&&!m.dk)m.rel=true;
+ m.ducking=!!(m.duckAct&&!m.rel&&(m.dh||m.dk)&&(m.ground||m.zone));
  if(m.jreq){
   m.jreq=false;
   if(m.cj&&m.jg&&!m.zone&&now-m.jt>=45+cw*45){
@@ -936,8 +939,8 @@ function animate(dt){P.mice.forEach((m,i)=>animateOne(m,i===0,dt))}
 function animateOne(m,first,dt){
  const sh=first&&P.role==='shaman',pre=sh?'s':'m';
  if(m.duckAct){
-  if(!m.rel)m.duckF=Math.min(m.duckF+dt*SH.md[3]*(m.air?DUCKAIN:DUCKIN),7);
-  else{m.duckF+=dt*SH.md[3]*(m.air?DUCKAOUT:DUCKOUT);if(m.duckF>=SH.md[2]-.001){m.duckAct=false;m.rel=false;m.duckF=0}}}
+  if(!m.rel)m.duckF=Math.min(m.duckF+dt*SH.md[3]*(m.air?DUCKAIN:DUCKIN),m.hf||7);
+  else{m.duckF+=dt*SH.md[3]*(m.air?DUCKAOUT:DUCKOUT);if(m.duckF>=SH.md[2]-.001){m.duckAct=false;m.rel=false;m.duckF=0;m.hf=0}}}
  let k;
  if(P.summon&&first&&!(cfg.mvs&&m.moving))k='si';
  else if(m.duckAct)k=pre+'d';
@@ -1331,7 +1334,7 @@ function place(wx,wy){
  const pn=previewNail(P.sel.id);
  const bal=pn&&P.nail.id===66;
  P.summon={t:0,id:P.sel.id,sk:P.sel.sk||P.sel.id,x:wx,y:bal?wy-50:wy,nx:wx,ny:wy,rot:P.rot,ghost:P.ghost,nail:pn?{id:P.nail.id,m:P.nail.m}:null};
- if(!cfg.mvs){m.dl=false;m.dr=false;m.dh=false;m.jreq=false}
+ if(!cfg.mvs){m.dl=false;m.dr=false;m.dh=false;if(m.dk){m.dk=false;m.duckAct=false;m.rel=false;m.duckF=0;m.hf=0}m.jreq=false}
  m.at=0;m.fk='';
  if(P.sel.id===0||cfg.sumT<=0)finishSummon()}
 
@@ -1406,7 +1409,7 @@ function onWheel(e){
  if(P.role!=='shaman')return;
  e.preventDefault();
  rotate((e.ctrlKey?2:15)*(e.deltaY>0?1:-1))}
-function onBlur(){if(P){P.fsp=false;P.fpan=null;P.mdown=false;if(P.summon)cancelSummon();P.keys.clear();P.mice.forEach(q=>{q.dl=false;q.dr=false;q.dh=false})}}
+function onBlur(){if(P){P.fsp=false;P.fpan=null;P.mdown=false;if(P.summon)cancelSummon();P.keys.clear();P.mice.forEach(q=>{q.dl=false;q.dr=false;q.dh=false;q.dk=false})}}
 
 function frame(t){
  if(!isOpen)return;
