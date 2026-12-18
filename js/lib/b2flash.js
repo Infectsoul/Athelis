@@ -9730,7 +9730,7 @@ const __post=[
 ()=>{b2Settings.b2_linearSlop = 0.005;},
 ()=>{b2Settings.b2_angularSlop = 2.0 / 180.0 * b2Settings.b2_pi;},
 ()=>{b2Settings.b2_toiSlop = 8.0 * b2Settings.b2_linearSlop;},
-()=>{b2Settings.b2_maxTOIContactsPerIsland = 32;},
+()=>{b2Settings.b2_maxTOIContactsPerIsland = 4;},
 ()=>{b2Settings.b2_velocityThreshold = 1.0;},
 ()=>{b2Settings.b2_maxLinearCorrection = 0.2;},
 ()=>{b2Settings.b2_maxAngularCorrection = 8.0 / 180.0 * b2Settings.b2_pi;},
@@ -9858,8 +9858,8 @@ class WM{constructor(){this.n=new b2Vec2(0,0);this.p=[new b2Vec2(0,0),new b2Vec2
 class JFilter{constructor(){this.ShouldCollide=null}}
 class JointW{constructor(j,rope){this.j=j;this.rope=!!rope;this.id=nid++}}
 class World{
- constructor(g){
-  const a=new b2AABB();a.lowerBound.Set(-500,-500);a.upperBound.Set(500,500);
+ constructor(g,bb){
+  const a=new b2AABB();bb=bb||[-500,-500,500,500];a.lowerBound.Set(bb[0],bb[1]);a.upperBound.Set(bb[2],bb[3]);
   this.w=new b2World(a,new b2Vec2(g.x,g.y),true);
   this.joints=[];this.w.__w=this
  }
@@ -9901,8 +9901,8 @@ class World{
    jd.length=o.len!==undefined?o.len:Math.hypot(wa.x-wb.x,wa.y-wb.y);jd.frequencyHz=o.hz||0;jd.dampingRatio=o.dr||0;rope=!!o.rope}
   else{
    jd=new b2PulleyJointDef();
-   jd.Initialize(A,Bb,V(o.g1[0],o.g1[1]),V(o.g2[0],o.g2[1]),wa,wb,o.ratio||1)}
-  jd.collideConnected=false;
+   jd.Initialize(A,Bb,V(o.g1[0],o.g1[1]),V(o.g2[0],o.g2[1]),wa,wb,o.ratio===undefined?1:o.ratio)}
+  jd.collideConnected=!!o.cc;
   const j=this.w.CreateJoint(jd);
   if(rope){j.m_rope=true}
   const jw=new JointW(j,rope);this.joints.push(jw);return jw}

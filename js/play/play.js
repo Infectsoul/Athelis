@@ -22,6 +22,7 @@ const SHK=Object.keys(SH);
 let BEST=null;
 const IMG={};
 const num=(v,d=0)=>{v=parseFloat(v);return isNaN(v)?d:v};
+const asN=v=>v===undefined||v===null?NaN:Number(v),asN0=v=>{const n=asN(v);return isNaN(n)?0:n},asI=v=>{const n=asN(v);return isNaN(n)?0:n|0};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const big=(v,m)=>Math.min(m,Math.max(-m,v));
 const DRIVE=6,FREE=new Set([0,24,54,88]),INV=new Set([32,62,80]),PCD=1000,PBOX=26,APPLE_R=50,NAIL_R=2.5,CONJ=10,CONJ_LIFE=10,CONJ_COL='#324650';
@@ -83,11 +84,10 @@ function addJ(o){
  else if(o.t==='pri'){sp.ax=o.ax;sp.ref=o.ref===undefined?o.ref:o.ref+groundAng(Bd)-groundAng(A);sp.lim=o.lim;sp.lo=o.lo;sp.hi=o.hi;sp.mot=o.mot;sp.spd=o.spd;sp.mf=o.mf}
  else if(o.t==='dis'){sp.len=o.len;sp.hz=o.hz;sp.dr=o.dr;sp.rope=o.rope}
  else if(o.t==='pul'){sp.g1=[o.g1[0]/PPM,o.g1[1]/PPM];sp.g2=[o.g2[0]/PPM,o.g2[1]/PPM];sp.ratio=o.ratio}
- if(o.ls)linkStatic(A,Bd);
+ if(o.ls&&!o.cc)linkStatic(A,Bd);
+ sp.cc=!!o.cc;
  const jw=P.W.AddJoint(sp);
  if(o.ls){A.Refilter();Bd.Refilter()}
- if(A.GetType()===B.b2_dynamicBody)A.SetSleepingAllowed(false);
- if(Bd.GetType()===B.b2_dynamicBody)Bd.SetSleepingAllowed(false);
  return jw}
 function groundAng(b){return b!==P.W0&&P.statP.has(B.getPointer(b))?b.GetAngle():0}
 function dropJ(body){}
@@ -110,7 +110,7 @@ function linkStatic(A,Bd){
 function build(role,secs){
  if(P&&P.W)B.destroy(P.W);
  const at=S.map.at,g=String(at.G||'0,10').split(',');
- const W=new B.b2World(new B.b2Vec2(num(g[0]),num(g[1],10)));
+ const W=new B.b2World(new B.b2Vec2(num(g[0]),num(g[1],10)),[-40,-40,num(S.map.w,800)/PPM+40,num(S.map.h,400)/PPM+28]);
  const old=P;
  P={role,W,frz:new Set(),noNail:new Set(),ob:new Set(),grav:num(g[1],10),FX:new Map(),BR:new Map(),objs:[],nails:[],nm:0,fx:[],portals:{},GB:[],dyn:[],dynBy:[],water:[],segs:[],jvis:[],cheese:[],holes:[],keys:new Set(),sel:null,rot:0,nail:null,ghost:false,summon:null,names:{},cool:{},
   state:'run',left:secs,total:secs,el:0,cp:null,mdown:false,fr:0,vw:[0,0,0,0],sg:null,acc:0,last:performance.now(),oc:1000,toast:null,mx:0,my:0,cursorIn:false,hasCheese:false,cn:0,bonus:[],vanish:[],plus:0,plusTotal:0,defil:'defilante' in at,aie:'aie' in at,
@@ -182,32 +182,34 @@ function gpos(i){const g=(S.map.S||[])[i];return g?[num(g.at.X),num(g.at.Y)]:nul
 
 function lpt(b,v){const q=b.GetLocalPoint(v);return[q.get_x(),q.get_y()]}
 function buildJoints(){
- const W=P.W,pt=(at,k)=>{const v=at[k];if(v===undefined)return null;const q=String(v).split(','),x=parseInt(q[0],10),y=parseInt(q[1],10);return isNaN(x)||isNaN(y)?null:[x,y]};
+ const W=P.W,nS=(S.map.S||[]).length,pt=(at,k)=>{const v=at[k];if(v===undefined)return null;const q=String(v).split(',');return[asI(q[0]),asI(q[1])]};
  (pm.J||[]).forEach(j=>{
-  const at=j.at,t=j.tag,gi=s=>{const v=parseInt(at['M'+s],10);return isNaN(v)?0:v};
+  const at=j.at,t=j.tag,gi=s=>asI(at['M'+s]),ok=s=>{const i=gi(s);return i>=0&&i<nS};
+  if(!ok(1)||!ok(2))return;
   const bd=s=>P.GB[gi(s)]||P.W0,anch=s=>pt(at,'P'+s)||gpos(gi(s));
   const A=bd(1),Bd=bd(2),a=anch(1),b=anch(2),V=p=>new B.b2Vec2(p[0]/PPM,p[1]/PPM);
-  const mv=String(at.MV||'').split(','),n0=Number(mv[0]),n1=Number(mv[1]),hasM='MV' in at&&mv.length>1&&!isNaN(n0)&&!isNaN(n1),mf=Math.abs(n0),ms=n1,hasL='LIM1' in at||'LIM2' in at;
+  const mvr=at.MV,mv=mvr?String(mvr).split(','):[],n0=asN(mv[0]),n1=asN(mv[1]),hasM=!!mvr&&!isNaN(n0)&&!isNaN(n1),l1=asN(at.LIM1),l2=asN(at.LIM2),hasL=!isNaN(l1)||!isNaN(l2),lo=isNaN(l1)?0:l1,hi=isNaN(l2)?0:l2;
   let jt=null,lA=a,lB=b,vis=false;
   if(t==='JD'){
    if(!a||!b)return;
    vis=true;
-   if(A!==Bd&&Math.hypot(a[0]-b[0],a[1]-b[1])>=1)jt=addJ({ls:1,t:'dis',A,Bd,a,b,hz:num(at.HZ),dr:num(at.AMP)})}
+   if(A!==Bd)jt=addJ({ls:1,t:'dis',A,Bd,a,b,hz:asN0(at.HZ),dr:asN0(at.AMP)})}
   else if(t==='JR'){
    const c=pt(at,'P1')||gpos(gi(2))||gpos(gi(1));if(!c)return;
    lA=c;lB=pt(at,'P2')||c;vis=true;
-   if(A!==Bd)jt=addJ({ls:1,t:'rev',A,Bd,a:c,lim:hasL,lo:num(at.LIM1),hi:num(at.LIM2),mot:hasM,spd:ms,mt:mf})}
+   if(A!==Bd)jt=addJ({ls:1,t:'rev',A,Bd,a:c,lim:hasL,lo,hi,mot:hasM,spd:n1,mt:n0})}
   else if(t==='JP'){
    const c=a||b;if(!c)return;
    vis=true;
    if(A!==Bd){
-    const q=String(at.AXIS===undefined?'0,0':at.AXIS).split(','),ax=parseFloat(q[0])||0,ay=parseFloat(q[1])||0,l=Math.hypot(ax,ay)||1;
-    jt=addJ({ls:1,t:'pri',A,Bd,a:c,ax:[ax/l,ay/l],ref:num(at.A),lim:hasL,lo:num(at.LIM1),hi:num(at.LIM2),mot:hasM,spd:ms,mf})}}
+    const q=at.AXIS===undefined?null:String(at.AXIS).split(','),ax=q?asI(q[0]):0,ay=q?asI(q[1]):0;
+    jt=addJ({ls:1,t:'pri',A,Bd,a:c,ax:[ax,ay],ref:asN0(at.A),lim:hasL,lo,hi,mot:hasM,spd:n1,mf:n0})}}
   else if(t==='JPL'){
    const g1=pt(at,'P3'),g2=pt(at,'P4');
    if(!a||!b||!g1||!g2)return;
    lA=a;lB=b;j._pul=[g1,g2];vis=true;
-   if(A!==Bd)jt=addJ({ls:1,t:'pul',A,Bd,a,b,g1,g2,ratio:num(at.R,1)||1})}
+   const rr=asN(at.R);
+   if(A!==Bd)jt=addJ({ls:0,cc:1,t:'pul',A,Bd,a,b,g1,g2,ratio:isNaN(rr)?1:rr})}
   if(vis&&'c' in at){
    const q=String(at.c).split(',');
    P.jvis.push({t,A,Bd,la:lA?lpt(A,V(lA)):null,lb:lB?lpt(Bd,V(lB)):null,col:(q[0]||'ffffff').replace('#',''),w:q[1]===undefined||q[1]===''?3:+q[1],al:q[2]===undefined||q[2]===''?1:+q[2],fg:+q[3]?1:0,pul:j._pul,
@@ -265,6 +267,7 @@ function newMouse(sp,kmap){
  m.mc=mcOn;m.cf=false;m.ct=0;
  m.fix=mkFix(b,cirShape(COLR/PPM,0,-3/PPM),{d:2,f:.2,r:.2,cat:mcOn?F2[0]:F1[0],mask:mcOn?F2[1]:F1[1]},{k:'m'});
  setBodyMass(b,20,100);
+ b.SetSleepingAllowed(false);
  P.BR.set(ptr(b),{k:'m'});
  return m}
 function buildMouse(){
