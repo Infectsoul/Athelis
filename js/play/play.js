@@ -169,6 +169,7 @@ function buildGrounds(){
    const clone={tag:'S',at:{...at}},rec={i,body,it:clone,x0:X,y0:Y,a0:rot*Math.PI/180,fg:'N' in at||t===21};
    P.dyn.push(rec);P.dynBy[i]=rec;P.BR.set(ptr(body),{k:'dg',rec});
    pm.S[i]=clone}});
+ (S.map.D||[]).forEach((it,i)=>{const q=MR.decoBox(it,i);if(!q)return;const w=q.x1-q.x0,h=q.y1-q.y0;if(!(w>0&&h>0))return;const body=mkBody(false,(q.x0+q.x1)/2/PPM,(q.y0+q.y1)/2/PPM,0);mkFix(body,boxShape(w/2/PPM,h/2/PPM),{d:0,f:.3,r:q.r,cat:F3[0],mask:F3[1],sensor:false},{k:'g',i:-1,t:0,f:.3,sensor:false});P.statP.add(B.getPointer(body))});
  pm.O=[];
  (pm.D||[]).forEach(it=>{
   if(it.tag==='DS'||it.tag==='DC'||it.tag==='DC2')it.at.X='-9999';
