@@ -84,7 +84,7 @@ function colorsOf(at){return at.C?at.C.split(',').map(c=>c===''?'':hex6(c)):[]}
 const DCOL={15:[0,-85.4,-28.55,86.6481,0.7001],16:[0,-17.55,-24.2,17.85,-19.3024],17:[0,-53.45,-34.95,58.0998,-30.5593],19:[0,-32.85,-23.8,31.3479,0.1501],24:[1,-59,-36.3,57.8508,-6.75],67:[0,-16.75,-27.05,18.65,-22.45],68:[0,-27.6,-38.75,28.2,-36.55],104:[0,-79.75,-40.1,79.9224,-5.8809],105:[0,-17.85,-28.1,17.55,-2.5185],119:[0,-17.95,-25.05,10.7488,-20.45],125:[0,-26.3,-23.6,19.5996,-19],127:[0,-10.25,-35.95,11.8538,-31.35],158:[0,-23.7,152.65,22.9855,157.25],166:[0,-37.5,-32.35,34.5612,-3.6797],167:[0,-16.65,-25.3,18.75,-20.4024]};
 const DCOLID=new Set([15,16,17,19,25,67,68,89,90,104,105,131,158,166,167]);
 function decoFlip(it,i){const r=num((it.at.P||'').split(',')[1])|0;return r===1||(r===2&&(Math.floor(seedOf('D',i))&1)===1)}
-function decoBox(it,i){if(it.tag!=='P')return null;const id=num(it.at.T)|0,d=DCOL[id];if(!d)return null;if(!DCOLID.has(id)&&String(it.at.C||'').trim()==='')return null;let a=d[1],b=d[3];if(decoFlip(it,i)){const t=a;a=-b;b=-t}const x=num(it.at.X),y=num(it.at.Y);return{x0:x+a,y0:y+d[2],x1:x+b,y1:y+d[4],r:d[0]}}
+function decoBox(it,i){if(it.tag!=='P')return null;const id=num(it.at.T)|0,d=DCOL[id];if(!d)return null;let a=d[1],b=d[3];if(decoFlip(it,i)){const t=a;a=-b;b=-t}const x=num(it.at.X),y=num(it.at.Y);return{x0:x+a,y0:y+d[2],x1:x+b,y1:y+d[4],r:d[0]}}
 const decoFg=it=>it.tag==='P'?(it.at.P||'').split(',')[0]==='1':'D' in it.at;
 function placeholder(c,txt,col){c.fillStyle=col;c.globalAlpha=.8;c.fillRect(-9,-9,18,18);c.globalAlpha=1;c.fillStyle='#000';c.font='bold 8px sans-serif';c.textAlign='center';c.fillText(txt,0,3)}
 const LAST=new WeakMap();
