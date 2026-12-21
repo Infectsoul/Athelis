@@ -30,7 +30,7 @@ const OSTEP=.03332;
 const dampEq=v=>{v=v||0;if(!v)return 0;const f=Math.min(1,Math.max(0,1-v*OSTEP));return(1-Math.pow(f,STEP/OSTEP))/STEP};
 const sigOf=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return t.length+':'+h};
 const MODES=[['normal','Normal',120],['survivor','Survivor',90],['racing','Racing',60],['bootcamp','Bootcamp',360],['defilante','Defilante',120]];
-const cfg={role:'mouse',mode:'normal',custom:'2:00',tp:false,cp:false,hideInv:true,hideOff:false,frame:false,ghost:false,free:false,fz:1,fx:0,fy:0,sumT:1,mvs:false,keep:false,fly:false,rats:false,rinv:false,rauto:false,rsplit:0};
+const cfg={role:'mouse',mode:'normal',custom:'2:00',tp:false,cp:false,hideInv:true,hideOff:false,frame:false,ghost:false,free:false,fz:1,fx:0,fy:0,sumT:1,mvs:false,keep:false,fly:false,rats:false,rinv:false,rauto:false,rsplit:0,opt:false};
 const DEFB=new Set([6,15,16,32]),BONUS_SPEED=5,BONUS_JUMP=7,BONUS_R=15,PORTAL_MIN=1.5,AIE_N=85.97,AIE_C=71.66,AIE_E=1.2,AIE_IN=180,AIE_IC=580,AIE_JUMPWIN=80,PORTAL_CD=100,DUCKIN=4,DUCKOUT=2,DUCKAIR=.12,DUCKAIN=2,DUCKAOUT=1;
 let KP=null;
 const sheet=(k,ch)=>{const n=SH[k][0]+(ch?'_Fromage':'');let i=IMG[n];if(!i){i=IMG[n]=new Image();i.src='assets/spritesheet/'+n+'.png'}return i};
@@ -980,15 +980,56 @@ function buildSegIndex(lay){
    const k=gx+','+gy;let l=cells.get(k);
    if(!l){l=[];cells.set(k,l)}
    l.push(q)}});
- P.sg={cells,dyn}}
+ const hasDyn=[0,1].map(f=>dyn.some(q=>q.fg===f)),stat=[0,1].map(f=>{
+  const l=lay.filter(q=>q.fg===f&&q.m1===''&&q.m2==='');
+  if(hasDyn[f]||!l.length)return null;
+  let a=1e9,b=1e9,e=-1e9,h=-1e9;
+  for(const q of l){const r=q.w/2+1;a=Math.min(a,q.a[0]-r,q.b[0]-r);e=Math.max(e,q.a[0]+r,q.b[0]+r);b=Math.min(b,q.a[1]-r,q.b[1]-r);h=Math.max(h,q.a[1]+r,q.b[1]+r)}
+  return{n:l.length,x:a,y:b,w:e-a,h:h-b,runs:segRuns(l),layers:{}}});
+ P.sg={cells,dyn,hasDyn,stat,cache:[null,null]}}
+function segRuns(list){
+ const runs=[];let cur=null;
+ for(const q of list){
+  if(!cur||q.c!==cur.c||q.w!==cur.w||q.al!==cur.al){cur={c:q.c,w:q.w,al:q.al,p:new Path2D()};runs.push(cur)}
+  cur.p.moveTo(q.a[0],q.a[1]);cur.p.lineTo(q.b[0],q.b[1])}
+ return runs}
+function strokeRuns(c,runs){
+ for(const r of runs){c.globalAlpha=r.al;c.strokeStyle='#'+r.c;c.lineWidth=r.w;c.stroke(r.p)}}
+function segLayer(c,fg){
+ const g=P.sg,m=c.getTransform(),L=g.stat[fg];
+ if(!L||L.n<120||m.b!==0||m.c!==0||m.a<=0||m.d<=0)return false;
+ const k=m.a.toFixed(3)+'|'+m.d.toFixed(3);
+ let ly=L.layers[k];
+ if(ly===undefined){
+  const w=Math.ceil(L.w*m.a)+2,h=Math.ceil(L.h*m.d)+2;
+  if(w*h>16e6)ly=L.layers[k]=null;
+  else{
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+   const x=cv.getContext('2d');x.setTransform(m.a,0,0,m.d,-L.x*m.a,-L.y*m.d);x.lineCap='round';
+   strokeRuns(x,L.runs);
+   ly=L.layers[k]=cv}}
+ if(!ly)return false;
+ const X0=Math.round(m.a*L.x+m.e),Y0=Math.round(m.d*L.y+m.f),cw=c.canvas.width,ch=c.canvas.height,sx=Math.max(0,-X0),sy=Math.max(0,-Y0),sw=Math.min(ly.width-sx,cw-X0-sx),sh=Math.min(ly.height-sy,ch-Y0-sy);
+ if(sw<=0||sh<=0)return true;
+ c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
+ c.drawImage(ly,sx,sy,sw,sh,X0+sx,Y0+sy,sw,sh);c.restore();return true}
 function drawSegs(c,fg){
- const g=P.sg,v=P.vw,list=[],st=P.fr*2+fg;
- for(let gx=Math.floor(v[0]/CELL);gx<=Math.floor(v[2]/CELL);gx++)for(let gy=Math.floor(v[1]/CELL);gy<=Math.floor(v[3]/CELL);gy++){
+ const g=P.sg,v=P.vw,list=[],st=P.fr*2+fg,hasDyn=g.hasDyn[fg];
+ if(!hasDyn&&RS.fast&&segLayer(c,fg))return;
+ const x0=Math.floor(v[0]/CELL),x1=Math.floor(v[2]/CELL),y0=Math.floor(v[1]/CELL),y1=Math.floor(v[3]/CELL),key=x0+','+y0+','+x1+','+y1;
+ if(!hasDyn){
+  const ca=g.cache[fg];
+  if(ca&&ca.k===key){c.save();c.lineCap='round';strokeRuns(c,ca.runs);c.restore();return}}
+ for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){
   const l=g.cells.get(gx+','+gy);
   if(!l)continue;
   for(const q of l){if(q.fg===fg&&q.q!==st){q.q=st;list.push(q)}}}
  for(const q of g.dyn)if(q.fg===fg)list.push(q);
  list.sort((a,b)=>a.i-b.i);
+ if(!hasDyn){
+  const runs=segRuns(list);
+  g.cache[fg]={k:key,runs};
+  c.save();c.lineCap='round';strokeRuns(c,runs);c.restore();return}
  c.save();c.lineCap='round';
  let pc=null,pw=0,pa=0,open=false;
  const flush=()=>{if(open){c.stroke();open=false}};
@@ -1034,6 +1075,7 @@ function drawWorld(c,view){
  P.vw=view;
  syncDyn();
  MR.setFast(false);
+ RS.setFast(cfg.opt);
  MR.render(c,pm,{show:true,alpha:1,hideInvis:cfg.hideInv,rbg:P.bg,z:P.cam.s,vis:{bg:1,D:1,S:1,O:0,I:1,J:1},view,
   joints:fg=>{
    if(fg===0){if(!cfg.hideInv)P.dcol.forEach(q=>{c.save();c.fillStyle='rgba(255,255,255,.1)';c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1;c.fillRect(q.x0,q.y0,q.x1-q.x0,q.y1-q.y0);c.strokeRect(q.x0,q.y0,q.x1-q.x0,q.y1-q.y0);c.restore()});drawSegs(c,0);drawJoints(c,0);return}
@@ -1114,7 +1156,7 @@ function previewNail(id){
 const GP={cv:null,k:'',t:0};
 function ghostPrev(c,id,x,y,rot,al){
  const S0=480,now=performance.now(),k=id+'|'+rot;
- if(!GP.cv){GP.cv=document.createElement('canvas');GP.cv.width=GP.cv.height=S0}
+ if(!GP.cv){GP.cv=document.createElement('canvas');GP.cv._nc=1;GP.cv.width=GP.cv.height=S0}
  if(GP.k!==k||now-GP.t>300){
   const g=GP.cv.getContext('2d');
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S0,S0);
@@ -1187,7 +1229,7 @@ function drawKill(c,cy,s){
  if(!sc.free)c.fillRect(R-lw/2,cy-big,lw,big*2);
  c.restore()}
 function draw(){
- const cv=$p('pcv'),c=cv.getContext('2d'),d=devicePixelRatio||1,cw=cv.clientWidth,ch=cv.clientHeight;
+ const cv=$p('pcv'),c=cv.getContext('2d'),d=cfg.opt?Math.min(1,devicePixelRatio||1):devicePixelRatio||1,cw=cv.clientWidth,ch=cv.clientHeight;
  if(cv.width!==Math.round(cw*d)||cv.height!==Math.round(ch*d)){cv.width=Math.round(cw*d);cv.height=Math.round(ch*d)}
  P.fr++;
  c.setTransform(d,0,0,d,0,0);
@@ -1434,7 +1476,7 @@ function ui(){
  d.innerHTML='<canvas id="pcv"></canvas>'+
  '<div id="ptop"><div class="seg" id="prole"><button data-r="mouse" data-ic="mouse-pointer-2"><span>Rato</span></button><button data-r="shaman" data-ic="wand-sparkles"><span>Shaman</span></button></div><i class="pdv"></i>'+
  '<span id="ptime">2:00</span><span id="pplus" title="Plus coletados" hidden><img id="pplusi" alt=""><b id="pplust">0/0</b></span><i class="pdv"></i>'+
- '<div class="ptg"><button id="ptp" data-ic="crosshair" title="Teletransportar (Ctrl + clique · Shift + clique: 2º rato)"></button><button id="pcp" data-ic="flag" title="Checkpoint (E) · Voltar (Del)"></button><button id="pgs" data-ic="timer" title="Rato fantasma do melhor tempo"></button><button id="pfl" data-ic="bird" title="Voar (Espaço = pulo falso)"></button><button id="prt" data-ic="rat" title="Ratos (M + clique: sem queijo · Shift + M + clique: com queijo)"></button><i class="pdv pdi"></i><button id="pvi" title="Ocultar terrenos invisíveis"></button><button id="pfr" data-ic="square-dashed" title="Mostrar moldura do mapa"></button><button id="pho" data-ic="image-off" title="Ocultar o que está fora da tela"></button><button id="pfc" data-ic="camera" title="Câmera livre (Espaço + arrastar)"></button></div>'+
+ '<div class="ptg"><button id="ptp" data-ic="crosshair" title="Teletransportar (Ctrl + clique · Shift + clique: 2º rato)"></button><button id="pcp" data-ic="flag" title="Checkpoint (E) · Voltar (Del)"></button><button id="pgs" data-ic="timer" title="Rato fantasma do melhor tempo"></button><button id="pfl" data-ic="bird" title="Voar (Espaço = pulo falso)"></button><button id="prt" data-ic="rat" title="Ratos (M + clique: sem queijo · Shift + M + clique: com queijo)"></button><i class="pdv pdi"></i><button id="pvi" title="Ocultar terrenos invisíveis"></button><button id="pfr" data-ic="square-dashed" title="Mostrar moldura do mapa"></button><button id="pho" data-ic="image-off" title="Ocultar o que está fora da tela"></button><button id="pfc" data-ic="camera" title="Câmera livre (Espaço + arrastar)"></button><i class="pdv pdi"></i><button id="poptz" data-ic="zap" title="Otimizar"></button></div>'+
  '<span class="sp"></span><div class="ptg"><button id="prst" data-ic="rotate-ccw" title="Reiniciar (R)"></button><button id="pswap" data-ic="sliders-horizontal" title="Configurar Partida"></button><button id="pexit" data-ic="x" title="Sair do teste (Esc)"></button></div></div>'+
  '<div id="pdock" hidden><div id="pzoom" hidden><button id="pzo" data-ic="minus" title="Diminuir zoom"></button><button id="pzv" title="Zoom atual: clique para 100%">100%</button><button id="pzi" data-ic="plus" title="Aumentar zoom"></button><i class="pdv"></i><button id="pzf" data-ic="focus" title="Enquadrar mapa"></button></div><i class="pdv" id="pdd" hidden></i>'+
  '<div id="prats" hidden><span class="prc" title="Ratos sem queijo"><i data-ic="rat"></i><b id="prcn">0</b></span><span class="prc ch" title="Ratos com queijo"><i data-ic="rat"></i><b id="prch">0</b></span><button id="pra" data-ic="refresh-cw" title="Aparecer 1 rato sem queijo ao reiniciar"></button><button id="prx" data-ic="trash-2" title="Excluir todos os ratos"></button><i class="pdv"></i><button id="pri" data-ic="shuffle"></button><button id="prk" data-ic="keyboard"><b id="prkt"></b></button></div></div>'+
@@ -1482,6 +1524,7 @@ function ui(){
  $p('pfr').onclick=e=>{cfg.frame=!cfg.frame;e.currentTarget.blur();syncTop()};
  $p('pho').onclick=e=>{cfg.hideOff=!cfg.hideOff;e.currentTarget.blur();syncTop()};
  $p('pfc').onclick=e=>{cfg.free=!cfg.free;e.currentTarget.blur();if(!cfg.free){camReset();if(P){P.fsp=false;P.fpan=null}}syncTop()};
+ $p('poptz').onclick=e=>{cfg.opt=!cfg.opt;e.currentTarget.blur();RS.setFast(cfg.opt);if(P&&P.sg)P.sg.cache=[null,null];syncTop()};
  $p('pzo').onclick=e=>{e.currentTarget.blur();zoomBy(1/1.25)};
  $p('pzi').onclick=e=>{e.currentTarget.blur();zoomBy(1.25)};
  $p('pzv').onclick=e=>{e.currentTarget.blur();setZoom(1)};
@@ -1490,6 +1533,7 @@ function ui(){
  $p('pswap').onclick=showSel;
  $p('pexit').onclick=close;
  const cv=$p('pcv');
+ RS.wrap(cv.getContext('2d'));
  cv.addEventListener('pointermove',onMove);
  cv.addEventListener('pointerleave',()=>{if(P)P.cursorIn=false});
  cv.addEventListener('pointerdown',onDown);
@@ -1528,6 +1572,8 @@ function syncTop(){
  h.classList.toggle('on',cfg.hideOff);
  h.setAttribute('aria-pressed',cfg.hideOff?'true':'false');
  $p('pfc').classList.toggle('on',cfg.free);
+ $p('poptz').classList.toggle('on',cfg.opt);
+ $p('play').classList.toggle('pop',cfg.opt);
  $p('pzoom').hidden=!cfg.free;
  $p('pfr').classList.toggle('on',cfg.frame);
  $p('pfr').title=cfg.frame?'Ocultar moldura do mapa':'Mostrar moldura do mapa';

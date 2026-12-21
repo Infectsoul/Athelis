@@ -538,6 +538,7 @@ label.fr>.fc>select{flex:1;min-width:0;width:auto}
 .prc.ch{color:#ffca28}
 #pzoom[hidden]{display:none}
 #play.psh #pdock{bottom:72px}
+#play.pop #pdock{backdrop-filter:none}
 #pzoom button{height:26px;min-width:26px;padding:0 6px;border-color:transparent;background:transparent;display:flex;align-items:center;justify-content:center}
 #pzoom button:hover{background:var(--bg4)}
 #pzoom #pzv{min-width:54px;font-variant-numeric:tabular-nums;font-weight:600;font-size:12px}

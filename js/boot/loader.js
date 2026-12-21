@@ -9,7 +9,7 @@ const MANIFEST=[
 ['js/tools/img2lines.js',0],['js/tools/smart.js',0],
 ['js/ui/wm.js',0],['js/core/boolean.js',0],
 ['js/tools/tools2.js',0],['js/tools/colors.js',0],['js/tools/optimize.js',0],
-['js/map/joints.js',0],['js/app/app.js',0],['js/play/play.js',0],
+['js/map/joints.js',0],['js/app/app.js',0],['js/play/raster.js',0],['js/play/play.js',0],
 ['js/shapes/shapelib.js',1],['js/shapes/shapedefs.js',1],
 ['js/emojis/emojis.js',1],['js/emojis/emojis2.js',1],['js/emojis/emojis3.js',1],['js/emojis/emojis4.js',1],['js/emojis/emojis5.js',1],['js/emojis/emojis6.js',1],['js/emojis/emojisT.js',1],
 ['js/shapes/shapes.js',1],['js/ui/palettes.js',0],['js/core/paths.js',0],['js/ui/keys.js',0],['js/ui/numfmt.js',0]
