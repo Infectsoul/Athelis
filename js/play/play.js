@@ -31,7 +31,7 @@ const dampEq=v=>{v=v||0;if(!v)return 0;const f=Math.min(1,Math.max(0,1-v*OSTEP))
 const sigOf=o=>{const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return t.length+':'+h};
 const MODES=[['normal','Normal',120],['survivor','Survivor',90],['racing','Racing',60],['bootcamp','Bootcamp',360],['defilante','Defilante',120]];
 const cfg={role:'mouse',mode:'normal',custom:'2:00',tp:false,cp:false,hideInv:true,hideOff:false,frame:false,ghost:false,free:false,fz:1,fx:0,fy:0,sumT:1,mvs:false,keep:false,fly:false,rats:false,rinv:false,rauto:false,rsplit:0,opt:false};
-const DEFB=new Set([6,15,16,32]),BONUS_SPEED=5,BONUS_JUMP=7,BONUS_R=15,PORTAL_MIN=1.5,AIE_N=85.97,AIE_C=71.66,AIE_E=1.2,AIE_IN=180,AIE_IC=580,AIE_JUMPWIN=80,PORTAL_CD=100,DUCKIN=4,DUCKOUT=2,DUCKAIR=.12,DUCKAIN=2,DUCKAOUT=1;
+const DEFB=new Set([6,15,16,32]),BONUS_SPEED=5,BONUS_JUMP=7,BONUS_R=15,AIE_N=85.97,AIE_C=71.66,AIE_E=1.2,AIE_IN=180,AIE_IC=580,AIE_JUMPWIN=80,DUCKIN=4,DUCKOUT=2,DUCKAIR=.12,DUCKAIN=2,DUCKAOUT=1;
 let KP=null;
 const sheet=(k,ch)=>{const n=SH[k][0]+(ch?'_Fromage':'');let i=IMG[n];if(!i){i=IMG[n]=new Image();i.src='assets/spritesheet/'+n+'.png'}return i};
 let started=false,B=null,loading=null,P=null,raf=0,isOpen=false,tv=null,tv2=null,wm=null,pm=null;
@@ -98,7 +98,6 @@ function installFilter(){
   if(ga===tb.get_groupIndex()&&ga!==0){if(ga<0)return false}
   else if((ta.get_maskBits()&tb.get_categoryBits())===0||(ta.get_categoryBits()&tb.get_maskBits())===0)return false;
   const ba=B.getPointer(fa.GetBody()),bb=B.getPointer(fb.GetBody());
-  if(P.pass.length)for(const q of P.pass)if(ba===q.mp&&bb===q.bp||bb===q.mp&&ba===q.bp)return false;
   if(P.statP.has(ba)&&P.noStat.has(bb)||P.statP.has(bb)&&P.noStat.has(ba))return false;
   if(P.ob.size&&(P.ob.has(ba)||P.ob.has(bb))){const ra=P.BR.get(ba),rb=P.BR.get(bb);if(P.ob.has(ba)&&rb&&rb.k==='m'||P.ob.has(bb)&&ra&&ra.k==='m')return false}
   return true};
@@ -112,9 +111,9 @@ function build(role,secs){
  const at=S.map.at,g=String(at.G||'0,10').split(',');
  const W=new B.b2World(new B.b2Vec2(num(g[0]),num(g[1],10)),[-40,-40,num(S.map.w,800)/PPM+40,num(S.map.h,400)/PPM+28]);
  const old=P;
- P={role,W,frz:new Set(),noNail:new Set(),ob:new Set(),grav:num(g[1],10),FX:new Map(),BR:new Map(),objs:[],nails:[],nm:0,fx:[],portals:{},GB:[],dyn:[],dynBy:[],water:[],segs:[],jvis:[],cheese:[],holes:[],keys:new Set(),sel:null,rot:0,nail:null,ghost:false,summon:null,names:{},cool:{},
+ P={role,W,frz:new Set(),noNail:new Set(),ob:new Set(),grav:num(g[1],10),FX:new Map(),BR:new Map(),objs:[],nails:[],nm:0,fx:[],portals:{},GB:[],dyn:[],dynBy:[],water:[],segs:[],jvis:[],cheese:[],holes:[],keys:new Set(),sel:null,rot:0,nail:null,ghost:false,summon:null,names:{},
   state:'run',left:secs,total:secs,el:0,cp:null,mdown:false,fr:0,vw:[0,0,0,0],sg:null,acc:0,last:performance.now(),oc:1000,toast:null,mx:0,my:0,cursorIn:false,hasCheese:false,cn:0,bonus:[],vanish:[],plus:0,plusTotal:0,defil:'defilante' in at,aie:'aie' in at,
-  tools:(at.shaman_tools||'').split(',').filter(x=>x!=='').map(Number).filter(x=>!isNaN(x)),cam:{x:0,y:0,s:1},bg:S.bgRand,conj:new Map(),cl:null,pass:[],mice:[],rec:null,sig:sigOf(S.map),
+  tools:(at.shaman_tools||'').split(',').filter(x=>x!=='').map(Number).filter(x=>!isNaN(x)),cam:{x:0,y:0,s:1},bg:S.bgRand,conj:new Map(),cl:null,mice:[],rec:null,sig:sigOf(S.map),
   t0:performance.now()};
  if(!P.tools.length)P.tools=TOOLS.slice();
  if('conju' in at){const keep=P.tools.includes(54);P.tools=[0,24,88];if(keep)P.tools.push(54)}
@@ -122,7 +121,7 @@ function build(role,secs){
  if(old)P.view=old.view;
  P.W0=mkBody(false,0,0,0);
  P.statP=new Set();P.noStat=new Set();
- installFilter();
+ installFilter();P.W.SetContactAdd(portalAdd);
  pm=JSON.parse(JSON.stringify(S.map));
  buildGrounds();
  buildJoints();
@@ -148,7 +147,7 @@ function buildGrounds(){
    if(isNaN(l)||rs!==''&&isNaN(r))hy=[1e18,0,1];
    else if(l!==0)hy=[big(l,1e18),isNaN(r)?4:big(r,1e18)]}
   if(!hy&&t===20)hy=[20,4];
-  if(at.name&&P.names[at.name]===undefined)P.names[at.name]=i;
+  if(at.name)P.names[at.name]=i;
   const cv=parseInt(at.c,10)||0,flt=cv===1?F3:cv===2?F4:cv===3?F5:cv?F0:(t===8?F4:F3);
   const circ=t===13;
   const frozen=dynm&&(mass<0||an(1)===Infinity),body=mkBody(dynm&&!frozen,X/PPM,Y/PPM,rot*Math.PI/180,{fixedRot:fixr,ld,ad,gs:at.grav===undefined?undefined:big(num(at.grav,1),1e9)});
@@ -196,11 +195,11 @@ function buildJoints(){
    if(A!==Bd)jt=addJ({ls:1,t:'dis',A,Bd,a,b,hz:asN0(at.HZ),dr:asN0(at.AMP)})}
   else if(t==='JR'){
    const c=pt(at,'P1')||gpos(gi(2))||gpos(gi(1));if(!c)return;
-   lA=c;lB=pt(at,'P2')||c;vis=true;
+   lA=lB=c;vis=true;
    if(A!==Bd)jt=addJ({ls:1,t:'rev',A,Bd,a:c,lim:hasL,lo,hi,mot:hasM,spd:n1,mt:n0})}
   else if(t==='JP'){
    const c=a||b;if(!c)return;
-   vis=true;
+   lA=lB=c;vis=true;
    if(A!==Bd){
     const q=at.AXIS===undefined?null:String(at.AXIS).split(','),ax=q?asI(q[0]):0,ay=q?asI(q[1]):0;
     jt=addJ({ls:1,t:'pri',A,Bd,a:c,ax:[ax,ay],ref:asN0(at.A),lim:hasL,lo,hi,mot:hasM,spd:n1,mf:n0})}}
@@ -210,9 +209,8 @@ function buildJoints(){
    lA=a;lB=b;j._pul=[g1,g2];vis=true;
    const rr=asN(at.R);
    if(A!==Bd)jt=addJ({ls:0,cc:1,t:'pul',A,Bd,a,b,g1,g2,ratio:isNaN(rr)?1:rr})}
-  if(vis&&'c' in at){
-   const q=String(at.c).split(',');
-   P.jvis.push({t,A,Bd,la:lA?lpt(A,V(lA)):null,lb:lB?lpt(Bd,V(lB)):null,col:(q[0]||'ffffff').replace('#',''),w:q[1]===undefined||q[1]===''?3:+q[1],al:q[2]===undefined||q[2]===''?1:+q[2],fg:+q[3]?1:0,pul:j._pul,
+  if(vis&&'c' in at&&(t==='JD'||at.c)){
+   P.jvis.push({t,A,Bd,la:lA?lpt(A,V(lA)):null,lb:lB?lpt(Bd,V(lB)):null,...JT.cOf(at,t),pul:j._pul,
     ax:lA?[lA[0],lA[1]]:null,bx:lB?[lB[0],lB[1]]:null})}})}
 
 function buildScene(){
@@ -234,7 +232,7 @@ function buildScene(){
  pend.forEach(f=>f());
  const lay=[],z0=P.dynBy[0]?'0':'';
  for(const fg of[0,1])S.layers.forEach(l=>{if(l.vis)l.items.forEach(it=>segsOf(it).forEach(s=>{
-  if(s.fg===fg)lay.push({a:s.a.slice(),b:s.b.slice(),c:s.c,w:s.w,al:s.al,fg,m1:lgOn(l)?lgIds(l)[0]:z0,m2:lgOn(l)?lgIds(l)[1]:z0})}))});
+  if(s.fg===fg)lay.push({a:s.a.slice(),b:s.b.slice(),c:s.c,w:s.w,al:s.al,fg,m1:lgOn(lgOf(l,it))?lgIds(lgOf(l,it))[0]:z0,m2:lgOn(lgOf(l,it))?lgIds(lgOf(l,it))[1]:z0})}))});
  P.segs=lay;buildSegIndex(lay);P.mapW=S.map.w;P.mapH=S.map.h;P.bgAt=at;initScr()}
 
 function spawnPos(role){
@@ -439,24 +437,37 @@ function explode(x,y){
 function nailAnchor(r,mode){
  const hw=(r.def.hw-2)/PPM,lx=mode===2?-hw:mode===3?hw:0,w=r.body.GetWorldPoint(vec(lx,0));
  return[w.get_x()*PPM,w.get_y()*PPM]}
-function nailHits(x,y){
- const out=[],p=vec(x/PPM,y/PPM),seen=new Set(),rg=[];
- for(let k=0;k<8;k++){const g=k*Math.PI/4;rg.push([(x+Math.cos(g)*NAIL_R)/PPM,(y+Math.sin(g)*NAIL_R)/PPM])}
+const AMASK=new Map(),AMS=480;
+function artMask(r){
+ const it=r.item;
+ if(!it)return null;
+ const k=[it.at.C,r.idx,it.glace?1:0].join('|');
+ let m=AMASK.get(k);
+ if(m!==undefined)return m;
+ if(!MR.get(MR.objPath(it,r.idx)))return null;
+ const cv=document.createElement('canvas');cv._nc=1;cv.width=cv.height=AMS;
+ const g=cv.getContext('2d',{willReadFrequently:true});
+ MR.drawOne(g,'O',{...it,at:{...it.at,X:String(AMS/2),Y:String(AMS/2),P:'0,0'}},r.idx,1);
+ try{const d=g.getImageData(0,0,AMS,AMS).data;let x0=AMS,y0=AMS,x1=-1,y1=-1;for(let v=0;v<AMS;v++)for(let u=0;u<AMS;u++)if(d[(v*AMS+u)*4+3]>8){if(u<x0)x0=u;if(u>x1)x1=u;if(v<y0)y0=v;if(v>y1)y1=v}if(x1<0)return null;const h=AMS/2;m=[x0-h-2,y0-h-2,x1+1-h+2,y1+1-h+2]}catch(e){m=null}
+ AMASK.set(k,m);
+ return m}
+function nailHits(x,y,red){
+ const out=[],p=vec(x/PPM,y/PPM),seen=new Set();
  const add=(b,e)=>{const k=ptr(b);if(seen.has(k))return;seen.add(k);out.push({b,...e})};
- const hit=bd=>{for(let f=bd.GetFixtureList();ptr(f)!==0;f=f.GetNext()){
-   if(f.IsSensor())continue;
-   if(f.TestPoint(p))return true;
-   for(const q of rg)if(f.TestPoint(vec2(q[0],q[1])))return true}
+ const hit=bd=>{for(let f=bd.GetFixtureList();ptr(f)!==0;f=f.GetNext())if(!f.IsSensor()&&f.TestPoint(p))return true;
   return false};
+ const art=r=>{const m=artMask(r);if(!m)return hit(r.body);
+  const l=r.body.GetLocalPoint(vec(x/PPM,y/PPM)),u=l.get_x()*PPM,v=l.get_y()*PPM;
+  return u>=m[0]&&v>=m[1]&&u<=m[2]&&v<=m[3]};
  P.GB.forEach((bd,i)=>{if(bd&&!P.noNail.has(ptr(bd))&&(bd.GetType()===B.b2_dynamicBody||P.frz.has(ptr(bd)))&&hit(bd))add(bd,{g:i})});
- P.objs.forEach(r=>{if(!r.dead&&hit(r.body))add(r.body,{r})});
+ P.objs.forEach(r=>{if(!r.dead&&art(r))add(r.body,{r})});
  return out}
 function nailRec(id,pt,hits,made){
  const tb=made.find(h=>h.r)||made.find(h=>h.b!==P.W0)||made[0],top=tb.r||{body:tb.b,dead:false},lp=top.body.GetLocalPoint(pt);
  P.nails.push({id:id>100?11:id,a0:top.body.GetAngle(),hid:'mc' in (S.map.at||{})&&P.el<5,top,lx:lp.get_x(),ly:lp.get_y(),gs:hits.filter(h=>h.g!==undefined).map(h=>h.g),rs:hits.filter(h=>h.r).map(h=>h.r)})}
 function placeNail(id,x,y,o){
  o=o||{};
- const red=RED.has(id),hits=nailHits(x,y);
+ const red=RED.has(id),hits=nailHits(x,y,red);
  let prev,start;
  if(red){prev={b:P.W0};start=0}
  else{if(hits.length<2)return false;prev=hits[0];start=1}
@@ -468,7 +479,7 @@ function placeNail(id,x,y,o){
   if(id===22){jo.lim=true;jo.lo=-.1;jo.hi=.1}
   else if(red&&Bd.b!==P.W0){jo.lim=true;jo.lo=0;jo.hi=0}
   const sp=o.mv!==undefined?o.mv:MOT[id];
-  if(sp!==undefined){jo.mot=true;jo.spd=sp;jo.mt=(o.mp!==undefined?o.mp:1e6)/STEP}
+  if(sp!==undefined){jo.mot=true;jo.spd=sp;jo.mt=o.mp!==undefined?o.mp:1e6}
   addJ(jo);made.push(A);prev=A;chain.push({b:A.b,r:A.r,jo})}
  if(!made.length)return start===hits.length?false:true;
  nailRec(id,pt,hits,made);
@@ -529,32 +540,36 @@ function conjStep(dt){
   if(q.t>=CONJ_LIFE){
    for(let f=q.b.GetFixtureList();ptr(f)!==0;f=f.GetNext())P.FX.delete(ptr(f));
    P.W.DestroyBody(q.b);P.conj.delete(k)}}}
-function portalGo(fi){
- const m=P.mouse,now=performance.now(),src=P.GB[fi.i];
- if(m.tp||!src||m.pb===fi.i||now<(P.cool[fi.i]||0))return;
+function portalAdd(ia,ib,pos){
+ let fi=P.FX.get(ia),other=ib;
+ if(!fi||fi.t!==21||!fi.sensor){fi=P.FX.get(ib);other=ia}
+ if(!fi||fi.t!==21||!fi.sensor)return;
+ const bp=ptr(B.wrapPointer(other,B.b2Fixture).GetBody()),m=P.mice.find(q=>!q.dead&&ptr(q.body)===bp);
+ if(m)portalGo(m,fi,pos.x,pos.y)}
+function portalGo(m,fi,px,py){
+ const now=performance.now(),src=P.GB[fi.i];
+ if(m.tp||!src||now<=(m.cool&&m.cool[fi.i]||0))return;
  const sa=S.map.S[fi.i].at,ti=P.names[sa.target];
- if(ti===undefined||ti===fi.i)return;
+ if(ti===undefined)return;
  const tb=P.GB[ti];
  if(!tb)return;
  const ta=S.map.S[ti].at,v=m.body.GetLinearVelocity();
  let vx=v.get_x(),vy=v.get_y();
- if(m.pv&&Math.hypot(m.pv[0],m.pv[1])>Math.hypot(vx,vy)){vx=m.pv[0];vy=m.pv[1]}
  if('addInputGroundSpeed' in sa){const sv=src.GetLinearVelocity();vx+=sv.get_x();vy+=sv.get_y()}
  let sp=Math.hypot(vx,vy);
- if(sp<PORTAL_MIN)return;
  const ib=num(sa.inputSpeedBonus);
  if(ib!==0){sp+=ib;if(sp<4)sp=4}
- const W=clamp(num(sa.L,10),10,10000),Wt=clamp(num(ta.L,10),10,10000),lp=src.GetLocalPoint(m.body.GetPosition());
+ const W=num(sa.L,10)||10,Wt=num(ta.L,10)||10,lp=src.GetLocalPoint(vec(px,py));
  let t=clamp((lp.get_x()*PPM+W/2)/W,0,1);
  if('invertOutputPoint' in ta)t=1-t;
- const ex=tb.GetWorldPoint(vec((t-.5)*Wt/PPM,0)),ang=tb.GetAngle()-Math.PI/2,cx=Math.cos(ang),cy=Math.sin(ang);
+ const ex=tb.GetWorldPoint(vec((t*Wt-Wt/2)/PPM,0)),ang=tb.GetAngle()-Math.PI/2,cx=Math.cos(ang),cy=Math.sin(ang);
  const tib=num(ta.inputSpeedBonus);
  if(tib!==0)sp+=tib;
  let nx=sp*cx,ny=sp*cy;
  const ob=num(ta.outputSpeedBonus);
  if(ob!==0){nx+=ob*cx;ny+=ob*cy}
- aieReset(m);P.cool[ti]=now+PORTAL_CD;P.cool[fi.i]=now+PORTAL_CD;m.pb=ti;m.pbT=now+PORTAL_CD;
- m.tp={x:ex.get_x(),y:ex.get_y(),vx:nx,vy:ny,ti,hw:Wt/2,hh:clamp(num(ta.H,10),10,10000)/2}}
+ (m.cool||(m.cool={}))[ti]=now+100;
+ m.tp={x:ex.get_x(),y:ex.get_y(),vx:nx,vy:ny}}
 
 function portalStep(){
  const a=P.portals[26],b=P.portals[27];
@@ -571,13 +586,13 @@ function portalStep(){
  P.objs.forEach(r=>{if(!r.dead)go(r.body,r)})}
 function scan(){
  const m=P.mouse,mp=ptr(m.body),now=performance.now();
- let ground=false,touch=false,gf=0,bt=-9,dead=false,hn=null,por=null,re=0,colT=false;
+ let ground=false,touch=false,gf=0,bt=-9,dead=false,hn=null,re=0,colT=false;
  for(let e=m.body.GetContactList();ptr(e)!==0;e=e.get_next()){
   const c=e.get_contact();
   if(!c.IsTouching())continue;
   const fa=c.GetFixtureA(),fb=c.GetFixtureB(),mineA=ptr(fa.GetBody())===mp,fo=mineA?fb:fa,fi=P.FX.get(ptr(fo));
   if(!fi||fi.k==='m')continue;
-  if(fi.sensor||fo.IsSensor()){if(fi.sensor&&fi.t===21&&!por)por=fi;continue}
+  if(fi.sensor||fo.IsSensor()){continue}
   c.GetWorldManifold(wm);
   const n=wm.get_normal();let ny=n.get_y();
   if(mineA)ny=-ny;
@@ -591,8 +606,6 @@ function scan(){
  if(colT){m.ct=P.el+.5;if(!m.cf){m.cf=true;setMC(m,!('C' in S.map.at))}}
  else if(m.cf&&P.el>=m.ct){m.cf=false;setMC(m,'C' in S.map.at)}
  if(hn&&!m.zone){if(!(m.hn&&m.hn.g&&!hn[2]))m.hn={l:hn[0],r:Math.abs(hn[1]),cur:hn[0],g:hn[2]||0};m.hnT=true}else m.hnT=false;
- if(!por&&now>m.pbT)m.pb=-1;
- if(por)portalGo(por);
  if(dead)die()}
 
 function setCheckpoint(){
@@ -666,7 +679,7 @@ function aieImpulse(m,av0,ov,dt){
 function aieReset(m){
  m.ag=true;m.pk=m.body.GetPosition().get_y()*PPM}
 function clearZone(m){
- m.bu=0;m.ld=0;m.ad=0;m.pb=-1;
+ m.bu=0;m.ld=0;m.ad=0;
  m.body.SetLinearDamping(0);m.body.SetAngularDamping(0)}
 function cancelSummon(){
  const m=P.mice[0];
@@ -761,7 +774,7 @@ function waterFx(dt){
  all.forEach(r=>{
   const b=r.body,p=b.GetPosition(),x=p.get_x()*PPM,y=p.get_y()*PPM,isM=P.mice.includes(r);
   let w=null;
-  for(const q of ws)if(x>q.x-q.w/2&&x<q.x+q.w/2&&y>q.y-q.h/2&&y<q.y+q.h/2){w=q;break}
+  for(const q of ws)if(x>q.x-q.w/2&&x<q.x+q.w/2&&y>q.y-q.h/2+4&&y<q.y+q.h/2+3){w=q;break}
   if(w){
    const web=w.t===15,at=w.at,aa=num(at.archAcc,.1),am=num(at.archMax,web?.3:.5),ac=num(at.archCheeseMax,web?.3:.25);
    const la=num(at.linDampAcc,web?.5:0),lm=num(at.linDampMax,web?28:0),ga=num(at.angDampAcc,web?.2:0),gm=num(at.angDampMax,web?20:0);
@@ -844,11 +857,15 @@ function tick(dt){
   bodyList().forEach(b=>{const q=b.GetLinearVelocity();ov.set(ptr(b),[q.get_x(),q.get_y()])})}
  waterFx(dt);
  eachM(m=>{jumpSample(m)});
- P.mice.forEach(mm=>{const q=mm.body.GetLinearVelocity();mm.pv=[q.get_x(),q.get_y()]});
  P.W.Step(dt,10,10);
  P.par=!P.par;
  if(!P.par)zoneDamp();
  ams.forEach(a=>aieImpulse(a.m,a.av,ov,dt));
+ eachM(m=>{
+  if(!m.tp)return;
+  const tp=m.tp;
+  m.body.SetTransform(vec(tp.x,tp.y),0);m.body.SetLinearVelocity(vec(tp.vx,tp.vy));
+  aieReset(m);m.tp=null;m.cj=true;m.jg=true;m.air=false;m.sv=-1;m.f10=0;m.still=4;m.hreq=0});
  conjStep(dt);
  P.objs.forEach(r=>{
   if(r.dead)return;
@@ -860,16 +877,6 @@ function tick(dt){
  eachM(()=>{scan()});
  portalStep();
  const nowp=performance.now();
- eachM(m=>{
-  if(!m.tp)return;
-  const tp=m.tp,tb=P.GB[tp.ti];
-  if(tb)P.pass.push({mp:ptr(m.body),bp:ptr(tb),tb,m,hw:tp.hw,hh:tp.hh,until:nowp+4000});
-  m.body.SetTransform(vec(tp.x,tp.y),0);m.body.SetLinearVelocity(vec(tp.vx,tp.vy));
-  m.tp=null;m.cj=true;m.jg=true;m.air=false;m.sv=-1;m.f10=0;m.still=4;m.hreq=0});
- if(P.pass.length)P.pass=P.pass.filter(q=>{
-  if(nowp>q.until)return false;
-  const lp=q.tb.GetLocalPoint(q.m.body.GetPosition());
-  return Math.abs(lp.get_x())*PPM<=q.hw+RADIUS+4&&Math.abs(lp.get_y())*PPM<=q.hh+RADIUS+4});
  camUpdate();
  const dodue='dodue' in (P.bgAt||{});
  const stop=eachM((m,mi)=>{
@@ -1051,7 +1058,8 @@ function drawJoints(c,fg){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const p of pts){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}
   if(x1<v[0]-j.w||x0>v[2]+j.w||y1<v[1]-j.w||y0>v[3]+j.w)continue;
-  c.globalAlpha=j.al;c.strokeStyle='#'+j.col;c.lineWidth=j.w;c.beginPath();
+  c.globalAlpha=j.al;c.strokeStyle='#'+j.col;c.lineWidth=j.w||1;c.lineJoin=j.t==='JD'?'miter':'round';c.beginPath();
+  if(j.t!=='JD'&&x1-x0<1&&y1-y0<1)continue;
   for(let i=0;i<pts.length;i++)i?c.lineTo(pts[i][0],pts[i][1]):c.moveTo(pts[i][0],pts[i][1]);
   c.stroke()}
  c.restore()}
@@ -1190,7 +1198,7 @@ function overlayUI(c){
  drawNight(c,x,y);
  drawSummon(c);
  if(P.role!=='shaman'||!P.sel||P.state!=='run')return;
- const sm=P.summon,px=sm?sm.nx:P.mx,py=sm?sm.ny:P.my,pr=sm?sm.rot:P.rot,pg=sm?sm.ghost:P.ghost;
+ const sm=P.summon,px=sm?sm.cx:P.mx,py=sm?sm.cy:P.my,pr=sm?sm.rot:P.rot,pg=sm?sm.ghost:P.ghost;
  c.save();
  c.strokeStyle='#ffffffaa';c.lineWidth=1.5;c.setLineDash([6,5]);
  if(P.sel.id===88){c.beginPath();c.arc(x,y,CONJR,0,7);c.stroke()}
@@ -1205,7 +1213,7 @@ function overlayUI(c){
   else if(pg!==INV.has(id))ghostPrev(c,sk,px,py+oy,pr,inR?.9:.4);
   else sprite(c,objPathOf(sk,P.oc),px,py+oy,a,1,inR?.6:.25);
   const pn=previewNail(id);
-  if(pn)sprite(c,'assets/object/$Objet_'+pn.id+'.svg',px+pn.lx*Math.cos(a),py+pn.lx*Math.sin(a),0,1,inR?1:.4)}
+  if(pn)sprite(c,'assets/object/$Objet_'+pn.id+'.svg',bal?px-50*Math.sin(a):px+pn.lx*Math.cos(a),bal?py-50+50*Math.cos(a):py+pn.lx*Math.sin(a),bal?a:0,1,inR?1:.4)}
  c.restore()}
 
 function killPat(){
@@ -1379,8 +1387,8 @@ function place(wx,wy){
  if(P.sel.id===88){P.cl=null;{const q=conjCell(wx,wy);if(!conjIn(q[0],q[1])){toast('Fora do alcance (100px)');return}}conjLine(wx,wy);return}
  if(!canPlace(P.sel.id,wx,wy)){toast('Fora do alcance (120px)');return}
  const pn=previewNail(P.sel.id);
- const bal=pn&&P.nail.id===66;
- P.summon={t:0,id:P.sel.id,sk:P.sel.sk||P.sel.id,x:wx,y:bal?wy-50:wy,nx:wx,ny:wy,rot:P.rot,ghost:P.ghost,nail:pn?{id:P.nail.id,m:P.nail.m}:null};
+ const bal=pn&&P.nail.id===66,ra=P.rot*Math.PI/180;
+ P.summon={t:0,id:P.sel.id,sk:P.sel.sk||P.sel.id,x:wx,y:bal?wy-50:wy,cx:wx,cy:wy,nx:bal?wx-50*Math.sin(ra):wx,ny:bal?wy-50+50*Math.cos(ra):wy,rot:P.rot,ghost:P.ghost,nail:pn?{id:P.nail.id,m:P.nail.m}:null};
  if(!cfg.mvs){m.dl=false;m.dr=false;m.dh=false;if(m.dk){m.dk=false;m.duckAct=false;m.rel=false;m.duckF=0;m.hf=0}m.jreq=false}
  m.at=0;m.fk='';
  if(P.sel.id===0||cfg.sumT<=0)finishSummon()}

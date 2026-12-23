@@ -44,7 +44,7 @@ function fitCurve(D,closed,err){
   for(let i=0;i<cs.length-1;i++){if(cs[i+1]-cs[i]<1)continue;cubs=cubs.concat(T2.fitGreedy(P.slice(cs[i],cs[i+1]+1),err))}}
  if(!cubs.length)return null;let ch=T2.chainOf(cubs);if(closed)ch=ch.slice(0,ch.length-1);ch=ch.map(p=>[R2(p[0]),R2(p[1])]);return ch.length>=4?ch:null}
 function bboxDiag(pts){let x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});return Math.hypot(x1-x0,y1-y0)}
-const styleKey=it=>[it.c,it.w,it.al,it.fg].join('|');
+const styleKey=it=>[it.c,it.w,it.al,it.fg,it.gid,it.gid2].join('|');
 function chains(segs,q){const kf=p=>Math.round(p[0]/q)+','+Math.round(p[1]/q),seen=new Set(),list=[];
  segs.forEach(s=>{const a=kf(s.it.a),b=kf(s.it.b);if(a===b)return;const k=a<b?a+'|'+b:b+'|'+a;if(seen.has(k))return;seen.add(k);list.push({s,a,b,used:false})});
  const adj=new Map();list.forEach((e,i)=>{[e.a,e.b].forEach(k=>(adj.get(k)||adj.set(k,[]).get(k)).push(i))});
@@ -56,10 +56,10 @@ function chains(segs,q){const kf=p=>Math.round(p[0]/q)+','+Math.round(p[1]/q),se
  list.forEach((e,i)=>{if(e.used)return;[e.a,e.b].forEach(k=>{if(e.used)return;if(adj.get(k).length!==2)out.push(walk(i,k))})});
  list.forEach((e,i)=>{if(e.used)return;const r=walk(i,e.a);out.push(r)});
  return out}
-function newShape(src,t,pts,closed,n){const o={...readOpts(),mode:'o',closed:!!closed,ocOn:false,fcOn:false};if(n)o.n=n;return{k:'h',id:0,t,pts,o,c:src.c,w:src.w,al:src.al,fg:src.fg}}
+function newShape(src,t,pts,closed,n){const o={...readOpts(),mode:'o',closed:!!closed,ocOn:false,fcOn:false};if(n)o.n=n;return{k:'h',id:0,gid:src.gid,gid2:src.gid2,t,pts,o,c:src.c,w:src.w,al:src.al,fg:src.fg}}
 function newSeg(src,a,b){const it=clone(src.it);it.id=0;it.a=[R2(a[0]),R2(a[1])];it.b=[R2(b[0]),R2(b[1])];return it}
 const lineB=(q,l)=>`<JD P1="${xn(q.a[0])},${xn(q.a[1])}" P2="${xn(q.b[0])},${xn(q.b[1])}" c="${q.c},${q.w},${q.al},${q.fg}"${lgAttr(l)} />`.length;
-function measure(it,l){if(!l.vis)return{n:0,b:0};let sg;try{sg=it.k==='s'?[it]:G.shapeSegs(it)}catch(e){return{n:0,b:0}}let b=0;for(const q of sg)b+=lineB(q,l);return{n:sg.length,b}}
+function measure(it,l){if(!l.vis)return{n:0,b:0};let sg;try{sg=it.k==='s'?[it]:G.shapeSegs(it)}catch(e){return{n:0,b:0}}let b=0;for(const q of sg)b+=lineB(q,lgOf(l,it));return{n:sg.length,b}}
 function merged(it,set){const c={...it,...set};if(set.t==='Q'||set.pts){delete c.cc;delete c.u;delete c.v}return c}
 function totals(){const{o,n}=xmlLines(),single=o.map(l=>l[1]).join('');return{n,b:!/[^\x00-\x7f]/.test(single)?single.length:new Blob([single]).size}}
 function plan(){

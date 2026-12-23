@@ -475,19 +475,22 @@ const prow=(lb,fx,vx,fy,vy)=>`<div class="pr"><b>${lb}</b>${ni(fx,vx,'x')}${ni(f
 const sf=it=>`<div class="g4"><label>cor<input type="color" data-f="c" value="#${it.c}"></label><label>larg.<input type="number" step="1" min="1" data-f="w" value="${it.w}"></label><label>alfa${ni('al',it.al)}</label><label>plano<select data-f="fg"><option value="0" ${it.fg?'':'selected'}>fundo</option><option value="1" ${it.fg?'selected':''}>frente</option></select></label></div>`;
 function itemHTML(it){const open=S.exp.has('I'+it.id),line=it.k==='s',sel=line?S.sel.pts.has(it.a)&&S.sel.pts.has(it.b):S.sel.items.has(it),t=line?'s':it.t;
  const nm=line?`Linha <small>${R2(it.a[0])},${R2(it.a[1])} → ${R2(it.b[0])},${R2(it.b[1])}</small>`:`${NAME[it.t]}${it.t==='T'?': '+esc((it.tx.text||'').split('\n')[0].slice(0,14)):''} <small>${segsOf(it).length} linhas</small>`;
- let h=`<div class="it ${sel?'sel':''}" data-id="${it.id}"><div class="ih" data-act="isel"><button class="btn2 chev" data-act="ix" title="Detalhes">${ic(open?'chevron-down':'chevron-right',13)}</button><span class="ii">${ic(ITIC[t],13)}</span><span class="nm">${nm}</span><span class="acts">${line?'':`<button class="btn2" data-act="iexp" title="Converter em linhas livres">${ic('unlink',13)}</button>`}<button class="btn2 dn" data-act="idel" title="Excluir">${ic('trash-2',13)}</button></span></div>`;
+ const tb=lgOn(it)?` <span class="lgb" title="Índice de terreno próprio">T${esc(lgIds(it)[0])}</span>`:'';
+ let h=`<div class="it ${sel?'sel':''}" data-id="${it.id}"><div class="ih" data-act="isel"><button class="btn2 chev" data-act="ix" title="Detalhes">${ic(open?'chevron-down':'chevron-right',13)}</button><span class="ii">${ic(ITIC[t],13)}</span><span class="nm">${nm}${tb}</span><span class="acts">${line?'':`<button class="btn2" data-act="iexp" title="Converter em linhas livres">${ic('unlink',13)}</button>`}<button class="btn2 dn" data-act="idel" title="Excluir">${ic('trash-2',13)}</button></span></div>`;
  if(open){h+='<div class="det"><div class="dsec"><div class="dt">Geometria</div>';
   if(line)h+=prow('A','a.0',it.a[0],'a.1',it.a[1])+prow('B','b.0',it.b[0],'b.1',it.b[1]);
   else if(it.pts)it.pts.forEach((p,i)=>{h+=prow('P'+i,`pts.${i}.0`,R2(p[0]),`pts.${i}.1`,R2(p[1]))});
   else if(it.cc)h+=prow('C','cc.0',R2(it.cc[0]),'cc.1',R2(it.cc[1]))+prow('U','u.0',R2(it.u[0]),'u.1',R2(it.u[1]))+prow('V','v.0',R2(it.v[0]),'v.1',R2(it.v[1]));
   else if(it.m)h+=prow('Pos','m.4',R2(it.m[4]),'m.5',R2(it.m[5]))+`<div class="pr m4">${ni('m.0',R2(it.m[0]),'a')}${ni('m.1',R2(it.m[1]),'b')}${ni('m.2',R2(it.m[2]),'c')}${ni('m.3',R2(it.m[3]),'d')}</div>`;
+  h+=`</div><div class="dsec"><div class="dt">Terreno</div><input type="number" min="0" step="1" data-ilg="${it.id}" value="${esc(lgOn(it)?it.gid:'')}" placeholder="ID" title="Índice de terreno deste elemento (vazio = usa o da camada)">`;
   h+='</div><div class="dsec"><div class="dt">Estilo</div>'+sf(it)+'</div></div>'}
  return h+'</div>'}
 const lgOn=l=>l.gid!==undefined&&String(l.gid).trim()!=='';
 const lgIds=l=>{const a=String(l.gid).trim(),b=l.gid2!==undefined&&String(l.gid2).trim()!==''?String(l.gid2).trim():a;return[a,b]};
+const lgOf=(l,it)=>lgOn(it)?it:l;
 const lgAttr=l=>{if(!lgOn(l))return'';const[a,b]=lgIds(l);return` M1="${a}" M2="${b}"`};
 function lgSet(l,v){v=String(v==null?'':v).trim();if(v===''||isNaN(+v)){delete l.gid;delete l.gid2}else{l.gid=String(Math.max(0,Math.round(+v)));delete l.gid2}}
-function lgFix(fn){S.layers.forEach(l=>{if(!lgOn(l))return;const a=fn(+l.gid);if(a===undefined){delete l.gid;delete l.gid2;return}l.gid=String(a);if(l.gid2!==undefined&&String(l.gid2).trim()!==''){const b=fn(+l.gid2);if(b===undefined)delete l.gid2;else l.gid2=String(b)}})}
+function lgFix(fn){S.layers.flatMap(l=>[l,...l.items]).forEach(l=>{if(!lgOn(l))return;const a=fn(+l.gid);if(a===undefined){delete l.gid;delete l.gid2;return}l.gid=String(a);if(l.gid2!==undefined&&String(l.gid2).trim()!==''){const b=fn(+l.gid2);if(b===undefined)delete l.gid2;else l.gid2=String(b)}})}
 const lgOnRemoveS=d=>lgFix(v=>v===d?undefined:v>d?v-1:v),lgOnMoveS=(a,b)=>lgFix(v=>v===a?b:(a<b&&v>a&&v<=b)?v-1:(a>b&&v>=b&&v<a)?v+1:v);
 function lgPick(lid){S.pickT=S.pickT===lid?null:lid;document.body.classList.toggle('pickT',!!S.pickT);$('layers')._h=null;layersUI();if(S.pickT)toast('Clique no terreno no mapa (Esc cancela)')}
 function lgCancel(){if(S.pickT){S.pickT=null;document.body.classList.remove('pickT');$('layers')._h=null;layersUI()}}
@@ -531,11 +534,11 @@ $('layers').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
  else if(o){const it=o.it;if(a==='ix'){const k='I'+it.id;S.exp.has(k)?S.exp.delete(k):S.exp.add(k);relayer(S.layers.indexOf(o.l))}
   else if(a==='isel'){itemPick(o,e)}
   else if(a==='idel'){o.l.items=o.l.items.filter(x=>x!==it);selClear();commit()}
-  else if(a==='iexp'){const i=o.l.items.indexOf(it),ns=segsOf(it).map(s=>({k:'s',id:S.uid++,a:s.a.slice(),b:s.b.slice(),c:s.c,w:s.w,al:s.al,fg:s.fg}));o.l.items.splice(i,1,...ns);selClear();commit()}}});
+  else if(a==='iexp'){const i=o.l.items.indexOf(it),ns=segsOf(it).map(s=>({k:'s',...(lgOn(it)?{gid:it.gid,gid2:it.gid2}:{}),id:S.uid++,a:s.a.slice(),b:s.b.slice(),c:s.c,w:s.w,al:s.al,fg:s.fg}));o.l.items.splice(i,1,...ns);selClear();commit()}}});
 $('layers').addEventListener('dblclick',e=>{const h=e.target.closest('.lh');if(!h||e.target.closest('button'))return;const l=S.layers.find(x=>x.id===+h.closest('li').dataset.l),n=prompt('Nome da camada',l.name);if(n){l.name=n;commit()}});
 const conv=t=>t.type==='color'?t.value.slice(1):(t.type==='number'||t.tagName==='SELECT')?+t.value:t.value;
 $('layers').addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(!f)return;const o=IDX.get(+t.closest('[data-id]').dataset.id);if(!o)return;setPath(o.it,f,f==='w'?iw(t.value):conv(t));liveEdit();touch(o.it);dirty=1;xmlSoon()});
-$('layers').addEventListener('change',e=>{if(e.target.dataset.f){snap();syncProps();layersUI()}else if(e.target.dataset.lg){const l=S.layers.find(x=>x.id===+e.target.dataset.lg);if(l){lgSet(l,e.target.value);commit()}}});
+$('layers').addEventListener('change',e=>{if(e.target.dataset.ilg){const o=IDX.get(+e.target.dataset.ilg);if(o){lgSet(o.it,e.target.value);commit()}}else if(e.target.dataset.f){snap();syncProps();layersUI()}else if(e.target.dataset.lg){const l=S.layers.find(x=>x.id===+e.target.dataset.lg);if(l){lgSet(l,e.target.value);commit()}}});
 $('lren').onclick=()=>{const l=L(),n=prompt('Nome da camada',l.name);if(n){l.name=n;commit()}};
 $('lauto').classList.toggle('on',S.lauto);$('lauto').onclick=()=>{S.lauto=!S.lauto;try{localStorage.athelis_lauto=S.lauto?'1':'0'}catch(e){}$('lauto').classList.toggle('on',S.lauto);toast(S.lauto?'Detalhe automático ligado':'Detalhe automático desligado')};
 $('lexp').onclick=()=>{S.layers.forEach(l=>S.exp.add('L'+l.id));layersUI()};$('lcol').onclick=()=>{S.exp.clear();layersUI()};
@@ -620,7 +623,7 @@ function clusterUnits(U,o){if(o.mode==='smart')return smartAnalyze(U,o);const n=
  const g=new Map();U.forEach((u,i)=>{const r=D.find(i);(g.get(r)||g.set(r,[]).get(r)).push(u)});
  const out=[...g.values()].map(us=>({us,...bbOf(us),lc:cm.hex(us[0].segs[0].c)}));out.sort((a,b)=>(Math.round(a.y0/20)-Math.round(b.y0/20))||(a.x0-b.x0));return out}
 const segCopy=(q,id)=>({k:'s',id,a:q.a.slice(),b:q.b.slice(),c:q.c,w:q.w,al:q.al,fg:q.fg});
-function explodeLayers(ls,kinds){ls.forEach(l=>{if(l&&!l.lock)l.items=l.items.flatMap(it=>it.k==='s'||(kinds&&!kinds.includes(it.t))?[it]:segsOf(it).map(q=>segCopy(q,S.uid++)))})}
+function explodeLayers(ls,kinds){ls.forEach(l=>{if(l&&!l.lock)l.items=l.items.flatMap(it=>it.k==='s'||(kinds&&!kinds.includes(it.t))?[it]:segsOf(it).map(q=>Object.assign(segCopy(q,S.uid++),lgOn(it)?{gid:it.gid,gid2:it.gid2}:{})))})}
 function splitElements(){const o=spOpts(),cur=L(),scope=$('sp_src').value==='all'?S.layers.filter(l=>l.vis&&!l.lock):[cur];if(!cur||!scope.length||(scope.length===1&&(cur.lock||!cur.vis))){hint('Camada oculta ou travada');return}
  if($('sp_expl').checked)explodeLayers(scope);else if(o.mode==='smart')explodeLayers(scope,['I','T']);
  const cl=clusterUnits(collectUnits(scope),o),ok=cl.filter(c=>c.n>=o.min);
@@ -995,7 +998,7 @@ const xn=v=>$('xdec').checked?v:Math.round(v),xv=(k,v)=>(!$('xdec').checked&&/^[
 function xmlLines(){const M=S.map,o=[[0,'<C>']];const pa={};if(M.w!==800)pa.L=M.w;if(M.h!==400)pa.H=M.h;CFG_ORDER.slice(2).forEach(k=>{if(k in M.at)pa[k]=M.at[k]});Object.keys(M.at).forEach(k=>{if(!(k in pa)&&k!=='L'&&k!=='H'&&k!=='D'&&k!=='d')pa[k]=M.at[k]});
  [['D','0'],['d','1']].forEach(([k,fg])=>{const v=(M.I||[]).filter(it=>(it.at.F==='1'?'1':'0')===fg&&it.at.U).reverse().map(it=>`${it.at.U},${Math.round(+it.at.X)||0},${Math.round(+it.at.Y)||0}`).join(';');if(v)pa[k]=v});const at=Object.entries(pa).map(([k,v])=>`${k}="${xv(k,v)}"`).join(' ');o.push([1,at?`<P ${at} />`:'<P />'],[1,'<Z>']);
  const grp=(n,items)=>{o.push([2,`<${n}>`]);items.forEach(it=>{const a={...it.at};if(it.tag==='P'){const sl=MR.slotsOf(MR.decoPath(it));if(sl&&sl.length){const cur=MR.colorsOf(a);a.C=sl.map((d,i)=>cur[i]||d||'000000').join(',')}}o.push([3,`<${it.tag} ${Object.entries(a).map(([k,v])=>`${k}="${xv(k,v)}"`).join(' ')} />`])});o.push([2,`</${n}>`])};
- grp('S',M.S);grp('D',M.D);grp('O',M.O);o.push([2,'<L>']);let n=0;for(const fg of[0,1])S.layers.forEach(l=>{if(l.vis)l.items.forEach(it=>segsOf(it).forEach(s=>{if(s.fg===fg){n++;o.push([3,`<JD P1="${xn(s.a[0])},${xn(s.a[1])}" P2="${xn(s.b[0])},${xn(s.b[1])}" c="${s.c},${s.w},${s.al},${s.fg}"${lgAttr(l)} />`])}}))});
+ grp('S',M.S);grp('D',M.D);grp('O',M.O);o.push([2,'<L>']);let n=0;for(const fg of[0,1])S.layers.forEach(l=>{if(l.vis)l.items.forEach(it=>segsOf(it).forEach(s=>{if(s.fg===fg){n++;o.push([3,`<JD P1="${xn(s.a[0])},${xn(s.a[1])}" P2="${xn(s.b[0])},${xn(s.b[1])}" c="${s.c},${s.w},${s.al},${s.fg}"${lgAttr(lgOf(l,it))} />`])}}))});
  const jl=M.J||[];jl.forEach(j=>o.push([3,JT.xml(j,$('xdec').checked)]));
 o.push([2,'</L>'],[1,'</Z>'],[0,'</C>']);return{o,n,nj:jl.length}}
 const hl=s=>esc(s).replace(/(&lt;\/?)(\w+)|(\w+)="([^"]*)"|(\/?&gt;)/g,(m,a,b,c,d,e)=>a?`<span class="p">${a}</span><span class="t">${b}</span>`:c?`<span class="a">${c}</span><span class="p">=</span><span class="v">"${d}"</span>`:`<span class="p">${e}</span>`);
@@ -1018,9 +1021,14 @@ function loadXML(t){const d=parseXML(t.trim());if(!d){alert('XML inválido');ret
  if(C){map=newMap();const P=[...C.children].find(e=>e.tagName==='P');if(P){const at=attrsOf(P);map.w=+at.L||800;map.h=+at.H||400;delete at.L;delete at.H;map.at=at;rollBg()}
   const Z=[...C.children].find(e=>e.tagName==='Z');if(Z){const rd=n=>{const g=[...Z.children].find(e=>e.tagName===n);return g?[...g.children].map(c=>({tag:c.tagName,at:attrsOf(c)})):[]};map.S=rd('S').filter(i=>i.tag==='S');map.D=rd('D');map.O=rd('O').filter(i=>i.tag==='O')}
   map.I=[];[['D',0],['d',1]].forEach(([k,fg])=>{if(map.at[k]===undefined)return; const L=[];String(map.at[k]).split(';').forEach(q=>{const p=q.split(','),u=(p[0]||'').trim();if(!u)return;L.push({tag:'I',at:{U:u,X:String(Math.round(+p[1])||0),Y:String(Math.round(+p[2])||0),F:fg?'1':'0'}})});map.I.push(...L.reverse());delete map.at[k]})}
- const lays=new Map(),getL=(m1,m2)=>{const none=m1===''&&m2==='',a=none?'':(m1===''?'0':m1),b=none?'':(m2===''?'0':m2),key=a+'|'+b;let l=lays.get(key);if(!l){l=newLayer(a===''?'Importado':'Importado · terreno '+(a===b?a:a+'/'+b));if(a!==''){l.gid=a;if(b!==a)l.gid2=b}lays.set(key,l)}return l};
- const jl=[];d.querySelectorAll('JD,JP,JPL,JR').forEach(j=>{if(!JT.isDraw(j)){jl.push(JT.fromXML(j));return}const p1=(j.getAttribute('P1')||'0,0').split(',').map(Number),p2=(j.getAttribute('P2')||'0,0').split(',').map(Number),c=(j.getAttribute('c')||'ffffff,3,1,0').split(',');getL((j.getAttribute('M1')||'').trim(),(j.getAttribute('M2')||'').trim()).items.push({k:'s',id:S.uid++,a:p1,b:p2,c:(c[0]||'ffffff').replace('#',''),w:+c[1]||3,al:c[2]===undefined||c[2]===''?1:+c[2],fg:+c[3]?1:0})});
- const lsI=[...lays.values()],tm=map||S.map;tm.J=jl;resetAll(tm,lsI.length?[...lsI,newLayer('Camada 1')]:null);snap();ui();fit()}
+ const runs=[],ptx=v=>String(v||'').split(',').map(Number),ground=m=>{const g=((map||S.map).S||[])[m];return g?[+g.at.X||0,+g.at.Y||0]:null};
+ const addSeg=(m,a,b,c)=>{let r=runs[runs.length-1];if(!r||r.m!==m)runs.push(r={m,items:[]});r.items.push({k:'s',id:S.uid++,a:a.slice(),b:b.slice(),c:(c[0]||'ffffff').replace('#',''),w:+c[1]||3,al:c[2]===undefined||c[2]===''?1:+c[2],fg:+c[3]?1:0})};
+ const jl=[];d.querySelectorAll('JD,JP,JPL,JR').forEach(j=>{const has=n=>j.hasAttribute(n),m=parseInt(j.getAttribute('M1'),10)||0,c=(j.getAttribute('c')||'ffffff,3,1,0').split(',');
+  if(j.tagName==='JPL'&&j.getAttribute('c')&&has('P3')&&has('P4')&&JT.sameM(j)){const p1=has('P1')?ptx(j.getAttribute('P1')):ground(m),p2=has('P2')?ptx(j.getAttribute('P2')):ground(m);if(p1&&p2){const q=[p1,ptx(j.getAttribute('P3')),ptx(j.getAttribute('P4')),p2];for(let i=0;i<3;i++)addSeg(m,q[i],q[i+1],c);return}}
+  if(!JT.isDraw(j)){jl.push(JT.fromXML(j));return}addSeg(m,ptx(j.getAttribute('P1')),ptx(j.getAttribute('P2')),c)});
+ const layName=m=>m?'Importado · terreno '+m:'Importado',one=runs.length>8;
+ const lays=one?[Object.assign(newLayer('Importado'),{items:runs.flatMap(r=>r.items.map(it=>r.m?Object.assign(it,{gid:String(r.m)}):it))})]:runs.map(r=>{const l=newLayer(layName(r.m));if(r.m)l.gid=String(r.m);l.items=r.items;return l});
+ const lsI=lays,tm=map||S.map;tm.J=jl;resetAll(tm,lsI.length?[...lsI,newLayer('Camada 1')]:null);snap();ui();fit()}
 function newMapAll(){if(!confirm('Criar novo mapa? Isso apaga o mapa e todos os desenhos.'))return;resetAll(newMap(),null);snap();ui();fit()}$('xnew').onclick=newMapAll;
 function dl(n,t,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:type||'text/plain'}));a.download=n;a.click()}
 function pick(cb){const f=$('fpick');f.value='';f.onchange=()=>{const r=new FileReader();r.onload=()=>cb(r.result);f.files[0]&&r.readAsText(f.files[0])};f.click()}

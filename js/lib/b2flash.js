@@ -9863,6 +9863,9 @@ class World{
   this.w=new b2World(a,new b2Vec2(g.x,g.y),true);
   this.joints=[];this.w.__w=this
  }
+ SetContactAdd(fn){
+  this.w.SetContactListener({Add:p=>fn(wf(p.shape1).id,wf(p.shape2).id,p.position),Persist(){},Remove(){},Result(){}})
+ }
  SetContactFilter(f){
   const cf=new b2ContactFilter();
   cf.ShouldCollide=(s1,s2)=>f.ShouldCollide(wf(s1).id,wf(s2).id);
