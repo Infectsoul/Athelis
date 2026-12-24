@@ -36,22 +36,22 @@ function syncSelButtons(){const l=document.getElementById('llasso'),q=document.g
 function field(label,html,title){return `<label class="topt-f" title="${title||''}"><span>${label}</span>${html}</label>`}
 function renderBar(){if(!bar)return;const t=S.tool,mode=S.mode;let h='';
  if(mode!=='draw'){bar.hidden=true;return}
- if(t==='F'){h=field(ic('wand-sparkles',14)+'Suavidade',`<input type="range" id="to_sm" min="0" max="100" value="${O.smooth}"><b id="to_smv">${O.smooth}</b>`,'Quanto maior, mais o traço é alisado e simplificado (menos segmentos Bézier, curvas mais limpas). Quanto menor, mais fiel ao movimento da mão.')
-  +field(ic('sparkles',14)+'Alto nível',`<input type="checkbox" class="switch" id="to_hq" ${O.hq?'checked':''}>`,'Lápis de alto nível: remove o tremor da mão sem perder os detalhes, ajusta o MENOR número de curvas Bézier possível (comprimento máximo por segmento, juntas suaves), refina cantos, e transforma círculos/elipses e retas desenhados à mão em formas exatas e limpas.')
-  +field(ic('square',14)+'Cantos',`<input type="checkbox" class="switch" id="to_co" ${O.corners?'checked':''}>`,'Detecta cantos vivos (quinas) e os mantém pontudos dentro da MESMA curva (um só item, que aceita preenchimento), em vez de arredondar tudo.')
-  +field(ic('circle',14)+'Fechar laço',`<input type="checkbox" class="switch" id="to_cl" ${O.close?'checked':''}>`,'Se o traço termina perto de onde começou, vira uma curva fechada (que aceita preenchimento).')}
- else if(t==='K'){h=field(ic('sliders-horizontal',14)+'Tolerância ΔE',`<input type="number" id="to_tol" min="0" max="100" step="1" value="${O.tol}">`,'Linhas com cor parecida com a da linha clicada (diferença ΔE em CIELAB até esse valor) também são pintadas. 0 = só cores idênticas.')
-  +field(ic('layers',14)+'Escopo',`<select id="to_sc"><option value="conn">Linhas conectadas</option><option value="layer">Toda a camada</option><option value="all">Todas as camadas</option><option value="one">Só a linha clicada</option></select>`,'Quais linhas de cor parecida são pintadas. Em formas, objetos, texto e imagem o balde acerta o contorno OU o preenchimento, conforme o ponto clicado.')
-  +field(ic('crosshair',14)+'Alvo',`<select id="to_tg"><option value="auto">Automático (o que clicar)</option><option value="o">Só contorno</option><option value="f">Só preenchimento</option><option value="b">Contorno + preenchimento</option></select>`,'O que o balde pinta em formas com contorno + preenchimento e nos escopos Toda a camada / Todas as camadas. Automático: perto da borda pinta o CONTORNO, no miolo pinta o PREENCHIMENTO. Segure Alt = contorno · Shift = preenchimento.')
-  +field(ic('palette',14)+'Manter tonalidades',`<input type="checkbox" class="switch" id="to_kp" ${O.keep?'checked':''}>`,'Pinta as linhas parecidas PRESERVANDO as variações de tom: cada linha recebe a nova cor com a mesma diferença (claro/escuro/matiz) que tinha em relação à linha clicada. Use com tolerância alta.')
-  +field('%',`<input type="number" id="to_ka" min="0" max="200" step="5" value="${O.keepAmt}" ${O.keep?'':'disabled'}>`,'Intensidade das variações de tom mantidas (100 = igual ao original, 0 = tudo da mesma cor).')
+ if(t==='F'){h=field(ic('wand-sparkles',14)+'Suavidade',`<input type="range" id="to_sm" min="0" max="100" value="${O.smooth}"><b id="to_smv">${O.smooth}</b>`,'Maior = traço mais liso.')
+  +field(ic('sparkles',14)+'Alto nível',`<input type="checkbox" class="switch" id="to_hq" ${O.hq?'checked':''}>`,'Remove o tremor com poucas curvas.')
+  +field(ic('square',14)+'Cantos',`<input type="checkbox" class="switch" id="to_co" ${O.corners?'checked':''}>`,'Mantém as quinas pontudas.')
+  +field(ic('circle',14)+'Fechar laço',`<input type="checkbox" class="switch" id="to_cl" ${O.close?'checked':''}>`,'Fecha se terminar perto do início.')}
+ else if(t==='K'){h=field(ic('sliders-horizontal',14)+'Tolerância ΔE',`<input type="number" id="to_tol" min="0" max="100" step="1" value="${O.tol}">`,'Pinta também cores parecidas (ΔE).')
+  +field(ic('layers',14)+'Escopo',`<select id="to_sc"><option value="conn">Linhas conectadas</option><option value="layer">Toda a camada</option><option value="all">Todas as camadas</option><option value="one">Só a linha clicada</option></select>`,'Onde pintar cores parecidas.')
+  +field(ic('crosshair',14)+'Alvo',`<select id="to_tg"><option value="auto">Automático (o que clicar)</option><option value="o">Só contorno</option><option value="f">Só preenchimento</option><option value="b">Contorno + preenchimento</option></select>`,'O que o balde pinta.')
+  +field(ic('palette',14)+'Manter tonalidades',`<input type="checkbox" class="switch" id="to_kp" ${O.keep?'checked':''}>`,'Mantém as variações de tom.')
+  +field('%',`<input type="number" id="to_ka" min="0" max="200" step="5" value="${O.keepAmt}" ${O.keep?'':'disabled'}>`,'100 = original, 0 = uma cor.')
   +`<span class="topt-h">${ic('pipette',14)} Ctrl = conta-gotas · Alt = contorno · Shift = preenchimento</span>`}
  else if(t==='J'){h=PATHS.barHTML(field)}
  else if(t==='V'&&S.selTool==='qsel'){h=field(ic('circle-dot',14)+'Tamanho',`<input type="range" id="to_qs" min="4" max="160" value="${O.qsize}"><b id="to_qsv">${O.qsize}</b>`,'Raio do pincel de seleção (px do desenho).')
-  +field(ic('palette',14)+'Só cor parecida',`<input type="checkbox" class="switch" id="to_qm" ${O.qsim?'checked':''}>`,'Seleciona só as linhas com cor parecida à da primeira linha tocada.')
+  +field(ic('palette',14)+'Só cor parecida',`<input type="checkbox" class="switch" id="to_qm" ${O.qsim?'checked':''}>`,'Só cores parecidas com a primeira.')
   +field('ΔE',`<input type="number" id="to_qt" min="0" max="100" value="${O.qtol}">`,'Tolerância de cor da seleção rápida.')
-  +field(ic('layers-top',14)+'Só linhas do topo',`<input type="checkbox" class="switch" id="to_qtop" ${O.qtop?'checked':''}>`,'Seleciona só o que está VISÍVEL sob o pincel (a linha que fica por cima). Passe por cima de um personagem sem pegar o cenário que está atrás dele.')
-  +field(ic('dot-point',14)+'Só se tocar um ponto',`<input type="checkbox" class="switch" id="to_qpt" ${O.qpts?'checked':''}>`,'Seleciona a linha apenas se o pincel passar por um dos PONTOS dela (pontas de linhas, pontos de polilinhas/curvas), e não pelo corpo da linha.')
+  +field(ic('layers-top',14)+'Só linhas do topo',`<input type="checkbox" class="switch" id="to_qtop" ${O.qtop?'checked':''}>`,'Só o que está visível.')
+  +field(ic('dot-point',14)+'Só se tocar um ponto',`<input type="checkbox" class="switch" id="to_qpt" ${O.qpts?'checked':''}>`,'Só ao tocar nos pontos.')
   +`<span class="topt-h">Shift soma · Alt subtrai</span>`}
  else if(t==='V'&&S.selTool==='lasso'){h=`<span class="topt-h">${ic('lasso',14)} Desenhe ao redor das linhas · Shift soma · Alt subtrai</span>`}
  bar.innerHTML=h;bar.hidden=!h;
@@ -257,8 +257,8 @@ function previewOf(p){const k=(p.it.id||0)+'|'+(p.it.a?p.it.a.join(','):'')+'|'+
  hov={pv:{lines,polys},p};return hov.pv}
 
 const FD_SKIP=new Set(['n','rr','closed']);
-function fdropSet(on){S.fdrop=!!on;const b=document.getElementById('o_drop');if(b)b.classList.toggle('on',S.fdrop);setCursor();if(S.fdrop)toast('Conta-gotas: clique numa forma para copiar (Shift mantém ativo · Esc cancela)');dirty=1}
-function fdropPick(raw,keep){const p=partAt(raw);if(!p||p.it.k!=='h'||!p.it.o||p.it.t==='I'||p.it.t==='T'){toast('Clique numa forma (polilinha, curva, círculo, elipse, retângulo…)');return}
+function fdropSet(on){S.fdrop=!!on;const b=document.getElementById('o_drop');if(b)b.classList.toggle('on',S.fdrop);setCursor();if(S.fdrop)toast('Clique numa forma · Esc cancela');dirty=1}
+function fdropPick(raw,keep){const p=partAt(raw);if(!p||p.it.k!=='h'||!p.it.o||p.it.t==='I'||p.it.t==='T'){toast('Clique numa forma');return}
  const src=p.it,fire=(id,ev)=>document.getElementById(id).dispatchEvent(new Event(ev||'input'));
  OF.forEach(([k,id,t])=>{if(FD_SKIP.has(k))return;const v=src.o[k]===undefined?DEFO[k]:src.o[k],e=document.getElementById(id);if(t==='b')e.checked=!!v;else if(t==='c')e.value='#'+v;else if(t==='j')e.value=v?JSON.stringify(v):'';else e.value=v;fire(id)});
  if(typeof gradUI==='function')gradUI();
@@ -310,7 +310,7 @@ function draw(c,z){if(S.mode!=='draw')return;const d=S.drag,t=S.tool;
 function init(){
  const st=document.getElementById('stage');bar=document.createElement('div');bar.id='topt';bar.hidden=true;st.appendChild(bar);
  const lasso=document.getElementById('llasso'),q=document.getElementById('lqsel');
- const toggle=k=>{if(S.mode!=='draw'){toast('Disponível no modo de desenho');return}S.selTool=S.selTool===k?null:k;if(S.selTool){S.smart=false;S.shov=null;document.getElementById('lsmart').classList.remove('on');if(S.tool!=='V')setTool('V');toast(k==='lasso'?'Laço: desenhe ao redor das linhas (Shift soma, Alt subtrai)':'Pincel de seleção: pinte sobre as linhas. Shift soma, Alt subtrai. Tamanho na barra do topo.')}syncSelButtons();renderBar();dirty=1};
+ const toggle=k=>{if(S.mode!=='draw'){toast('Disponível no modo de desenho');return}S.selTool=S.selTool===k?null:k;if(S.selTool){S.smart=false;S.shov=null;document.getElementById('lsmart').classList.remove('on');if(S.tool!=='V')setTool('V');toast(k==='lasso'?'Laço: Shift soma, Alt subtrai':'Pinte para selecionar. Shift soma, Alt subtrai.')}syncSelButtons();renderBar();dirty=1};
  lasso.onclick=()=>toggle('lasso');q.onclick=()=>toggle('qsel');
  document.getElementById('lsmart').addEventListener('click',()=>{if(S.smart&&S.selTool){S.selTool=null;syncSelButtons();renderBar()}});
  addEventListener('keydown',e=>{if(e.key==='Control'||e.key==='Meta'){ctrlDown=true;if(S.tool==='K'){setCursor();dirty=1}}if(e.key==='Alt'||e.key==='Shift'){if(e.key==='Alt')altDown=true;else shiftDown=true;hovKey='';if(S.tool==='K')dirty=1}});

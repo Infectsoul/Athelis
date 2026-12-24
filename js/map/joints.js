@@ -4,7 +4,7 @@ let S=null,MR=null,gname=()=>'';
 const TYPES=['JD','JP','JPL','JR'];
 const COL={JD:'#4dd0e1',JP:'#81c784',JPL:'#ffb74d',JR:'#ba68c8'};
 const ICN={JD:'ruler',JP:'move-horizontal',JPL:'hierarchy',JR:'rotate-cw'};
-const TIP={JD:'Joint de distância (JD): mantém dois pontos a uma mesma distância',JP:'Joint prismática (JP): trava a rotação e pode limitar o movimento em um eixo',JPL:'Joint de polias (JPL): liga dois terrenos por uma polia',JR:'Joint de revolução (JR): permite girar um terreno em torno de um ponto'};
+const TIP={JD:'JD: mantém a distância entre dois pontos',JP:'JP: move em um eixo, sem girar',JPL:'JPL: liga dois terrenos por polia',JR:'JR: gira o terreno num ponto'};
 const KEYS=['M1','M2','P1','P2','P3','P4','AXIS','LIM1','LIM2','MV','A','R','HZ','AMP','c'];
 const AXES=[['','Nenhum'],['0,-1','Baixo'],['0,1','Cima'],['-1,0','Direita'],['1,0','Esquerda'],['-1,-1','Diagonal inferior direita'],['1,-1','Diagonal inferior esquerda'],['-1,1','Diagonal superior direita'],['1,1','Diagonal superior esquerda']];
 let MODE=0;
@@ -18,7 +18,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g
 const gnd=k=>{const g=(S.map.S||[])[k|0];return g?[num(g.at.X),num(g.at.Y)]:null};
 const zOf=(at,s)=>{const v=at['M'+s];return v===undefined||v===''?0:(parseInt(v,10)||0)};
 function anchor(j,s){return pt(j.at['P'+s])||gnd(zOf(j.at,s))}
-function groundAt(raw){if(S.mvis&&S.mvis.S===0)return -1;const l=S.map.S||[];for(let i=l.length-1;i>=0;i--)if(MR.hit('S',l[i],i,raw[0],raw[1]))return i;return -1}
+function groundAt(raw){if(S.mvis&&S.mvis.S===0)return -1;const t=MR.pickAt(S.map,['S'],raw[0],raw[1]);return t?t.i:-1}
 function ends(j){const a=anchor(j,1),b=anchor(j,2);if(!a&&!b)return null;return[a||b,b||a]}
 function pulley(j,A,B){return[pt(j.at.P3)||[A[0],A[1]-60],pt(j.at.P4)||[B[0],B[1]-60]]}
 function rcenter(j){return pt(j.at.P1)||gnd(zOf(j.at,2))||gnd(zOf(j.at,1))}
@@ -50,7 +50,7 @@ const sub=j=>{const a=anchor(j,1);return a?Math.round(a[0])+', '+Math.round(a[1]
 const icon=t=>ICN[t]||'link';
 const motorSp=j=>{if(!('MV' in j.at))return 0;const q=String(j.at.MV).split(',');return q[1]===undefined||q[1]===''?0:num(q[1])};
 const moving=j=>(j.tag==='JR'||(j.tag==='JP'&&!!j.at.AXIS))&&motorSp(j)!==0;
-function live(){if(!S||(S.mvis&&S.mvis.J===0))return false;return(S.map.J||[]).some(moving)}
+function live(){if(!S||(S.mvis&&S.mvis.J===0))return false;return(S.map.J||[]).length<=80&&S.map.J.some(moving)}
 const flow=(j,z)=>{const sp=motorSp(j);if(!sp||!moving(j))return 0;const v=(sp<0?-1:1)*Math.min(300,Math.abs(sp)*12+8),d=-(performance.now()/1000*v)/z;return j.tag==='JR'?-d:d};
 function setM(j,s,g){if(g>0)j.at['M'+s]=String(g);else delete j.at['M'+s]}
 const cOf=(at,t)=>{const q=String(at.c||'').split(',');if(t&&t!=='JD'){const n=v=>{const x=Number(v);return isNaN(x)?0:x};return{col:((n('0x'+q[0])&0xffffff)>>>0).toString(16).padStart(6,'0'),w:q[1]===undefined?1:Math.max(0,Math.min(255,Math.trunc(n(q[1])))),al:q[2]===undefined?1:Math.max(0,Math.min(1,n(q[2]))),fg:q[3]==='1'?1:0}}return{col:(q[0]||'ffffff').replace('#',''),w:q[1]===undefined||q[1]===''?3:+q[1],al:q[2]===undefined||q[2]===''?1:+q[2],fg:+q[3]?1:0}};
@@ -70,7 +70,7 @@ function one(cx,z,j,on,fa){const at=j.at,e=ends(j);if(!e)return;const A=e[0],B=e
   cx.save();cx.setLineDash([3/z,3/z]);q.forEach(p=>{cx.beginPath();cx.arc(p[0],p[1],r*2,0,7);cx.stroke()});cx.restore();dot(A,false);dot(B,false);dot(q[0],true);dot(q[1],true);
   if(on){cx.font=(11/z)+'px system-ui,sans-serif';cx.fillText('P3',q[0][0]+8/z,q[0][1]-6/z);cx.fillText('P4',q[1][0]+8/z,q[1][1]-6/z)}}
  else if(j.tag==='JR'){const c=rcenter(j),g=gnd(zOf(at,1))||c;if(!c)return;const rad=Math.hypot(g[0]-c[0],g[1]-c[1]),R=Math.max(rad,10/z);
-  cx.save();cx.setLineDash([5/z,4/z]);cx.lineDashOffset=flow(j,z);cx.globalAlpha=.9;cx.lineWidth=2/z;cx.fillStyle=col+Math.round(255*.15*(fa===undefined?1:fa)*(on?.6:1)).toString(16).padStart(2,'0');cx.beginPath();cx.arc(c[0],c[1],R,0,7);cx.fill();cx.stroke();cx.restore();
+  cx.save();cx.setLineDash([5/z,4/z]);cx.lineDashOffset=flow(j,z);cx.globalAlpha=.65;cx.lineWidth=2/z;cx.fillStyle=col+Math.round(255*(on?.07:.09)).toString(16).padStart(2,'0');cx.beginPath();cx.arc(c[0],c[1],R,0,7);cx.fill();cx.stroke();cx.restore();
   if(rad>0){cx.save();cx.globalAlpha=.7;cx.setLineDash([6/z,4/z]);cx.beginPath();cx.moveTo(c[0],c[1]);cx.lineTo(g[0],g[1]);cx.stroke();cx.restore();cx.beginPath();cx.arc(g[0],g[1],3/z,0,7);cx.fill()}
   if(('LIM1' in at||'LIM2' in at)&&rad>0){const th=Math.atan2(g[1]-c[1],g[0]-c[0]),l1=Math.abs(num(at.LIM1)),l2=Math.abs(num(at.LIM2));cx.save();cx.lineWidth=4/z;cx.globalAlpha=.85;cx.beginPath();cx.arc(c[0],c[1],R,th-l2,th+l1,false);cx.stroke();cx.restore()}
   dot(c,false)}
@@ -80,8 +80,24 @@ function one(cx,z,j,on,fa){const at=j.at,e=ends(j);if(!e)return;const A=e[0],B=e
   dot(A,false);dot(B,false)}
  if(on){cx.font='600 '+(11/z)+'px system-ui,sans-serif';cx.shadowColor='#000';cx.shadowBlur=3;cx.fillText(j.tag,A[0]+8/z,A[1]-8/z)}}
 function draw(cx,z,sel){const L=S.map.J||[];if(!L.length||(S.mvis&&S.mvis.J===0))return;cx.save();cx.lineCap='round';cx.lineJoin='round';
- const jr=[];L.forEach((j,i)=>{if(j.tag!=='JR')return;const c=rcenter(j);if(!c)return;const g=gnd(zOf(j.at,1))||c;jr[i]={c,R:Math.max(Math.hypot(g[0]-c[0],g[1]-c[1]),10/z)}});
- L.forEach((j,i)=>{let fa=1;const q=jr[i];if(q){let n=0;jr.forEach((o,k)=>{if(k!==i&&Math.hypot(o.c[0]-q.c[0],o.c[1]-q.c[1])<Math.max(o.R,q.R))n++});fa=Math.max(.12,1/(1+.7*n))}one(cx,z,j,!!sel&&sel.kind==='J'&&sel.i===i,fa)});cx.restore()}
+ const G=new Map(),path=(key,st)=>{let g=G.get(key);if(!g)G.set(key,g={p:new Path2D(),...st});return g.p},r=4/z,anim=L.length<=80;
+ const seg=(p,a,b)=>{p.moveTo(a[0],a[1]);p.lineTo(b[0],b[1])},circ=(p,c,R)=>{p.moveTo(c[0]+R,c[1]);p.arc(c[0],c[1],R,0,7)};
+ let top=null;
+ L.forEach((j,i)=>{if(sel&&sel.kind==='J'&&sel.i===i){top=j;return}const e=ends(j);if(!e)return;const[A,B]=e,t=j.tag,col=COL[t]||'#fff',off=anim?flow(j,z):0;
+  const line=path(t+'l',{o:1,s:col,d:[6,4],a:.75}),dots=path(t+'d',{o:3,f:col,s:'#fff',w:1});
+  if(t==='JR'){const c=rcenter(j),g=gnd(zOf(j.at,1))||c;if(!c)return;const rad=Math.hypot(g[0]-c[0],g[1]-c[1]),R=Math.max(rad,10/z);
+   circ(path('jf',{o:0,f:col,a:.09}),c,R);circ(path('jr'+off,{o:2,s:col,d:[5,4],a:.6,off,w:1.5}),c,R);
+   if(rad>0)seg(line,c,g);
+   if(('LIM1' in j.at||'LIM2' in j.at)&&rad>0){const th=Math.atan2(g[1]-c[1],g[0]-c[0]),l1=Math.abs(num(j.at.LIM1)),l2=Math.abs(num(j.at.LIM2)),p=path('jm',{o:2,s:col,a:.75,w:3.5});p.moveTo(c[0]+R*Math.cos(th-l2),c[1]+R*Math.sin(th-l2));p.arc(c[0],c[1],R,th-l2,th+l1)}
+   circ(dots,c,r);return}
+  if(t==='JPL'){const q=pulley(j,A,B);seg(line,A,q[0]);seg(line,q[0],q[1]);seg(line,q[1],B);q.forEach(p=>{circ(line,p,r*2);dots.moveTo(p[0],p[1]);dots.rect(p[0]-r,p[1]-r,2*r,2*r)})}
+  else{seg(line,A,B);const ax=t==='JP'&&j.at.AXIS?pt(j.at.AXIS):null;
+   if(ax&&(ax[0]||ax[1])){const l=Math.hypot(ax[0],ax[1]),ra=-num(j.at.A),bx=-ax[0]/l,by=-ax[1]/l,ux=bx*Math.cos(ra)-by*Math.sin(ra),uy=bx*Math.sin(ra)+by*Math.cos(ra),h='LIM1' in j.at||'LIM2' in j.at,a0=h?num(j.at.LIM1,-1.3333)*30:-40,a1=h?num(j.at.LIM2,1.3333)*30:40,tip=[A[0]+ux*a1,A[1]+uy*a1],s=7/z;
+    seg(path('pa'+off,{o:2,s:col,a:.55,w:3,off,d:off?[7,5]:null}),[A[0]+ux*a0,A[1]+uy*a0],tip);
+    const p=path('ph',{o:3,f:col,a:.9});p.moveTo(tip[0],tip[1]);p.lineTo(tip[0]-ux*s-uy*s*.5,tip[1]-uy*s+ux*s*.5);p.lineTo(tip[0]-ux*s+uy*s*.5,tip[1]-uy*s-ux*s*.5);p.closePath()}}
+  circ(dots,A,r);circ(dots,B,r)});
+ [...G.values()].sort((a,b)=>a.o-b.o).forEach(g=>{cx.globalAlpha=g.a||1;cx.setLineDash(g.d?g.d.map(v=>v/z):[]);cx.lineDashOffset=g.off||0;if(g.f){cx.fillStyle=g.f;cx.fill(g.p)}if(g.s){cx.strokeStyle=g.s;cx.lineWidth=(g.w||1.5)/z;cx.stroke(g.p)}});
+ cx.globalAlpha=1;cx.setLineDash([]);if(top)one(cx,z,top,true);cx.restore()}
 function ghost(cx,z,P,cur){cx.save();const g=groundAt(cur);
  if(g>=0){const b=MR.bounds('S',S.map.S[g],g);if(b){cx.translate(b.x,b.y);cx.rotate((b.ang||0)*Math.PI/180);cx.strokeStyle='#00e5ff';cx.lineWidth=2/z;cx.setLineDash([5/z,3/z]);if(b.circ){cx.beginPath();cx.arc(0,0,b.w,0,7);cx.stroke()}else cx.strokeRect(b.ox,b.oy,b.w,b.h)}}
  cx.restore();cx.save();const col=COL[P.v]||'#fff';cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=2/z;

@@ -14,7 +14,7 @@ const MANIFEST=[
 ['js/emojis/emojis.js',1],['js/emojis/emojis2.js',1],['js/emojis/emojis3.js',1],['js/emojis/emojis4.js',1],['js/emojis/emojis5.js',1],['js/emojis/emojis6.js',1],['js/emojis/emojisT.js',1],
 ['js/shapes/shapes.js',1],['js/ui/palettes.js',0],['js/core/paths.js',0],['js/ui/keys.js',0],['js/ui/numfmt.js',0]
 ];
-const CV='r7',q=new URLSearchParams(location.search);
+const CV='r9',q=new URLSearchParams(location.search);
 async function texts(){
  const out={},A=window.Athelis;
  if(q.has('nocache'))await A.clear('scripts');
@@ -30,14 +30,16 @@ function inject(p,text){return new Promise(res=>{
  if(text!==undefined){s.textContent=text+'\n//# sourceURL='+p;document.body.appendChild(s);res()}
  else{s.src=p;s.onload=s.onerror=()=>res();document.body.appendChild(s)}})}
 async function boot(){
- await window.__reset;
+ await control();
+ icon();
  const T=await texts();
  for(const[p]of MANIFEST)await inject(p,T[p]);
- registerSW()}
-function registerSW(){
- if(!('serviceWorker' in navigator))return;
- navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
-  const seen=performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.indexOf('/assets/')>=0);
-  seen.forEach(u=>fetch(u).catch(()=>{}))}).catch(()=>{})}
+}
+async function control(){
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ const sw=navigator.serviceWorker;if(!sw)return;
+ try{await sw.register('sw.js');const r=await sw.ready;
+  if(!sw.controller)await new Promise(res=>{sw.addEventListener('controllerchange',res,{once:true});r.active.postMessage('claim');setTimeout(res,3000)})}catch(e){}}
+async function icon(){try{const r=await fetch('assets/favicon.ico');if(r.ok)document.querySelector('link[rel=icon]').href=URL.createObjectURL(await r.blob())}catch(e){}}
 boot();
 })();

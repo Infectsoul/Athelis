@@ -42,12 +42,12 @@ function adjust(rgb,P){let[r,g,b]=rgb;
 
 const MODES=[
  {id:'none',n:'Sem paleta',ic:'ban',d:'Só os ajustes acima, sem trocar por cores da paleta.'},
- {id:'fiel',n:'Fiel à paleta',ic:'pipette',d:'Usa a paleta: troca cada cor pela cor mais próxima dela (distância perceptual em Lab). Com “Manter luz original” o claro/escuro de cada cor continua.',keep:100},
- {id:'luz',n:'Mapa de luz',ic:'sun',d:'Partes escuras recebem as cores escuras da paleta e as claras recebem as claras. Mantém o sombreado, com transições suaves.',keep:0},
- {id:'cel',n:'Cel shading',ic:'layers',d:'Mapa de luz em degraus (2 a 8 faixas): visual de desenho animado, sem transições suaves.',keep:0},
- {id:'matiz',n:'Matiz da paleta',ic:'palette',d:'Troca só o matiz pelo matiz mais próximo da paleta; saturação e luz originais permanecem.'},
- {id:'matizmap',n:'Mapa de matiz',ic:'rainbow',d:'Espalha a roda de cores pela paleta: cada matiz do desenho vira uma cor da paleta (em ordem de matiz), mantendo a luz e a vivacidade de cada cor. Resultado estilizado, com cores sempre combinando entre si; cinzas ficam como estão.',keep:100},
- {id:'ciclo',n:'Ciclos',ic:'infinity',d:'A luz percorre a paleta várias vezes, indo e voltando: surgem faixas de cor repetidas, estilo solarização / pôster psicodélico, seguindo cada sombra do desenho.',keep:0}];
+ {id:'fiel',n:'Fiel à paleta',ic:'pipette',d:'Troca cada cor pela mais próxima.',keep:100},
+ {id:'luz',n:'Mapa de luz',ic:'sun',d:'Mantém o sombreado com a paleta.',keep:0},
+ {id:'cel',n:'Cel shading',ic:'layers',d:'Luz em faixas, estilo cartoon.',keep:0},
+ {id:'matiz',n:'Matiz da paleta',ic:'palette',d:'Troca só o matiz.'},
+ {id:'matizmap',n:'Mapa de matiz',ic:'rainbow',d:'Distribui os matizes pela paleta.',keep:100},
+ {id:'ciclo',n:'Ciclos',ic:'infinity',d:'Faixas de cor repetidas.',keep:0}];
 function makeMapper(mode,pal,o,adjList){
  if(mode==='none'||!pal.length)return null;
  const pl=pal.map(h=>{const rgb=h2rgb(h);return{rgb,lab:rgb2lab(...rgb),hsl:rgb2hsl(...rgb)}}),srt=pl.slice().sort((a,b)=>a.lab[0]-b.lab[0]),keep=o.keep/100;
@@ -163,39 +163,39 @@ function discard(){revert();resetParams();toast('Ajustes descartados')}
 const $=id=>document.getElementById(id);
 const SL=[
  ['b','hue','Matiz','palette',-180,180,'Gira todas as cores no círculo cromático (graus).'],['b','sat','Saturação','droplet',-100,100,'Intensidade das cores. -100 = tudo cinza.'],
- ['b','vib','Vibração','sparkles',-100,100,'Como a saturação, mas protege as cores que já são vivas e realça as apagadas.'],['b','bri','Brilho','sun',-100,100,'Clareia ou escurece (na luminosidade perceptual, em Lab).'],
- ['b','con','Contraste','contrast',-100,100,'Afasta claros e escuros do meio-tom.'],['b','exp','Exposição','zap',-100,100,'Como abrir ou fechar o diafragma (em luz linear).'],['b','gam','Meios-tons','gauge',-100,100,'Clareia/escurece só os tons médios, sem mexer em pretos e brancos.'],
- ['c','tmp','Temperatura','sliders-horizontal',-100,100,'Negativo = mais frio (azul) · positivo = mais quente (laranja).'],['c','tnt','Tonalidade','sliders-vertical',-100,100,'Negativo = mais verde · positivo = mais magenta.'],
+ ['b','vib','Vibração','sparkles',-100,100,'Realça só as cores apagadas.'],['b','bri','Brilho','sun',-100,100,'Clareia ou escurece.'],
+ ['b','con','Contraste','contrast',-100,100,'Afasta claros e escuros do meio-tom.'],['b','exp','Exposição','zap',-100,100,'Como abrir ou fechar o diafragma (em luz linear).'],['b','gam','Meios-tons','gauge',-100,100,'Ajusta só os tons médios.'],
+ ['c','tmp','Temperatura','sliders-horizontal',-100,100,'Negativo = frio · positivo = quente.'],['c','tnt','Tonalidade','sliders-vertical',-100,100,'Negativo = mais verde · positivo = mais magenta.'],
  ['c','sha','Sombras','moon',-100,100,'Clareia ou escurece só as partes escuras.'],['c','hil','Realces','sun',-100,100,'Clareia ou escurece só as partes claras.'],
  ['c','bp','Ponto preto','square',0,50,'Tudo abaixo desta luminosidade vira preto (níveis).'],['c','wp','Ponto branco','square',50,100,'Tudo acima desta luminosidade vira branco (níveis).'],
  ['e','gray','Tons de cinza','eye',0,100,'Remove a cor mantendo a luz.'],['e','sepia','Sépia','image',0,100,'Tinge de marrom antigo mantendo a luz.'],['e','inv','Inverter','rotate-ccw',0,100,'Negativo das cores.'],
- ['e','post','Posterizar','layers',0,16,'Número de níveis por canal (0 = desligado). Cores chapadas, poucos tons.'],['e','mixA','Misturar com cor','paintbrush',0,100,'Tinge tudo com a cor escolhida ao lado.'],['e','uni','Unificar tons','focus',0,40,'Junta cores muito próximas (ΔE em Lab) numa só: menos estilos e menos KB.']];
+ ['e','post','Posterizar','layers',0,16,'Níveis por canal. 0 = não.'],['e','mixA','Misturar com cor','paintbrush',0,100,'Tinge tudo com a cor escolhida ao lado.'],['e','uni','Unificar tons','focus',0,40,'Une cores próximas. Menos KB.']];
 const row=([g,k,l,i,mn,mx,t])=>`<div class="crow" data-k="${k}" title="${t}"><span class="cl">${ic(i,14)}${l}</span><button type="button" class="cs" data-d="-1" title="Diminuir (Shift ×10)" tabindex="-1">${ic('minus',12)}</button><input type="range" min="${mn}" max="${mx}" step="1" value="${st.P[k]}"><button type="button" class="cs" data-d="1" title="Aumentar (Shift ×10)" tabindex="-1">${ic('plus',12)}</button><input type="number" data-nostep="1" class="cn" min="${mn}" max="${mx}" step="1" value="${st.P[k]}"><button class="cz" title="Zerar" tabindex="-1">${ic('rotate-ccw',11)}</button></div>`;
 const oRow=(k,l,i,mn,mx,t,show)=>`<div class="crow" data-o="${k}" data-m="${show}" title="${t}"><span class="cl">${ic(i,14)}${l}</span><button type="button" class="cs" data-d="-1" title="Diminuir (Shift ×10)" tabindex="-1">${ic('minus',12)}</button><input type="range" min="${mn}" max="${mx}" step="1" value="${st.o[k]}"><button type="button" class="cs" data-d="1" title="Aumentar (Shift ×10)" tabindex="-1">${ic('plus',12)}</button><input type="number" data-nostep="1" class="cn" min="${mn}" max="${mx}" step="1" value="${st.o[k]}"><button class="cz" title="Padrão" tabindex="-1">${ic('rotate-ccw',11)}</button></div>`;
 function mount(){const sec=$('w-color');if(!sec||root)return;
  const grp=g=>SL.filter(x=>x[0]===g).map(row).join('');
  sec.insertAdjacentHTML('afterbegin',`<div class="cbox">
- <div class="cscope"><div class="seg3" id="c_sc"><button data-sc="sel" title="Só os elementos selecionados no canvas">${ic('mouse-pointer-2',14)}<span>Seleção</span><em></em></button><button data-sc="layers" title="Todos os elementos da(s) camada(s) selecionada(s) na lista de camadas (Ctrl/Shift para várias)">${ic('layers-2',14)}<span>Camada(s)</span><em></em></button><button data-sc="all" title="Todos os elementos de todas as camadas (menos as travadas)">${ic('layers',14)}<span>Todas</span><em></em></button></div>
- <label class="fr" title="Mostra o resultado no canvas enquanto você ajusta. Nada entra no histórico até clicar em Aplicar; Reverter volta tudo."><span class="fl">${ic('eye',14)}Pré-visualizar ao vivo</span><input type="checkbox" class="switch" id="c_live" checked></label>
- <button type="button" class="chide" id="c_hide" title="Oculta pontos de controle, contornos de seleção e alças das linhas para você ver só o resultado das cores. Clique de novo para voltar a editar."></button></div>
+ <div class="cscope"><div class="seg3" id="c_sc"><button data-sc="sel" title="Só os elementos selecionados no canvas">${ic('mouse-pointer-2',14)}<span>Seleção</span><em></em></button><button data-sc="layers" title="Camadas selecionadas na lista">${ic('layers-2',14)}<span>Camada(s)</span><em></em></button><button data-sc="all" title="Todas as camadas destravadas">${ic('layers',14)}<span>Todas</span><em></em></button></div>
+ <label class="fr" title="Prévia ao vivo, sem histórico."><span class="fl">${ic('eye',14)}Pré-visualizar ao vivo</span><input type="checkbox" class="switch" id="c_live" checked></label>
+ <button type="button" class="chide" id="c_hide" title="Oculta controles para ver as cores."></button></div>
  <details class="sec" open><summary><span>${ic('sliders-horizontal',14)}</span>Básico</summary><div class="sbody">${grp('b')}</div></details>
  <details class="sec"><summary><span>${ic('thermometer',14)}</span>Cor e tons</summary><div class="sbody">${grp('c')}</div></details>
  <details class="sec"><summary><span>${ic('wand-sparkles',14)}</span>Efeitos</summary><div class="sbody">${grp('e')}<label class="fr" title="Cor usada em “Misturar com cor”."><span class="fl">${ic('palette',14)}Cor da mistura</span><input type="color" id="c_mix" value="#${st.P.mixC}"></label></div></details>
  <details class="sec" open><summary><span>${ic('palette',14)}</span>Paleta e modo</summary><div class="sbody">
   <div class="cmodes" id="c_modes">${MODES.map(m=>`<button data-md="${m.id}" title="${m.d}">${ic(m.ic,15)}<span>${m.n}</span></button>`).join('')}</div>
   <p class="cdesc" id="c_desc"></p>
-  ${oRow('keep','Luz original','sun',0,100,'100% = o claro/escuro de cada cor original é mantido (só a cor muda). 0% = a luz também vem da paleta.','fiel,luz,cel,matizmap,ciclo')}
-  ${oRow('int','Intensidade','sliders-horizontal',0,100,'Quanto do resultado da paleta é aplicado (0 = só os ajustes, 100 = totalmente com a paleta).','fiel,luz,cel,matiz,matizmap,ciclo')}
-  ${oRow('cyc','Ciclos','infinity',1,12,'Quantas vezes a luz percorre a paleta (indo e voltando).','ciclo')}
+  ${oRow('keep','Luz original','sun',0,100,'100% mantém a luz original.','fiel,luz,cel,matizmap,ciclo')}
+  ${oRow('int','Intensidade','sliders-horizontal',0,100,'Intensidade da paleta.','fiel,luz,cel,matiz,matizmap,ciclo')}
+  ${oRow('cyc','Ciclos','infinity',1,12,'Voltas pela paleta.','ciclo')}
   ${oRow('bands','Faixas','layers',2,8,'Número de degraus de luz do cel shading.','cel')}
-  ${oRow('dist','Distribuição','gauge',-50,50,'Desloca onde a luz muda de faixa/cor: negativo = mais área escura, positivo = mais área clara.','luz,cel,ciclo')}
-  <label class="fr" data-m="luz,cel,ciclo" title="Ligado: a luz das cores do escopo é esticada para usar a paleta inteira, do mais escuro ao mais claro. Desligado: usa a luz absoluta."><span class="fl">${ic('scan',14)}Normalizar luz</span><input type="checkbox" class="switch" id="c_norm" ${st.o.norm?'checked':''}></label>
+  ${oRow('dist','Distribuição','gauge',-50,50,'Negativo = escuro, positivo = claro.','luz,cel,ciclo')}
+  <label class="fr" data-m="luz,cel,ciclo" title="Usa a paleta inteira."><span class="fl">${ic('scan',14)}Normalizar luz</span><input type="checkbox" class="switch" id="c_norm" ${st.o.norm?'checked':''}></label>
   <div class="cramp" id="c_ramp" hidden></div>
   <div class="chead"><b>Cores da paleta</b><span id="c_cnt"></span><span class="sp"></span><button id="c_sort" title="Ordenar do mais escuro ao mais claro">${ic('arrow-up-down',13)}</button><button id="c_rev" title="Inverter a ordem">${ic('refresh-cw',13)}</button><button id="c_copy" title="Copiar as cores (hex separados por vírgula)">${ic('copy',13)}</button><button id="c_clr" class="dng" title="Limpar a paleta">${ic('trash-2',13)}</button></div>
   <div class="cpal" id="c_pal"></div>
-  <div class="chexrow"><input type="text" id="c_hex" spellcheck="false" placeholder="6d6875,b5838d,e5989b,ffb4a2,ffcdb2" title="Cole cores em hex separadas por vírgula, espaço ou ponto e vírgula (com ou sem #, 3 ou 6 dígitos)"><button id="c_use" class="pri" title="Usar estas cores como paleta">${ic('check',14)}</button></div>
-  <div class="chexrow crnd"><button type="button" id="c_rnd" title="Gera uma paleta harmônica e elegante (esquema de matizes + rampa de luz + acento). Clique de novo para outra.">${ic('dices',15)}Gerar paleta</button><select id="c_harm" title="Esquema de harmonia">${HARM.map(h=>`<option value="${h[0]}"${h[0]===st.o.harm?' selected':''}>${h[1]}</option>`).join('')}</select><input type="number" id="c_rn" class="mini" min="3" max="8" value="${st.o.rn}" title="Quantidade de cores da paleta gerada"></div>
-  <div class="chexrow"><button id="c_ext" title="Extrai da seleção/escopo as cores mais representativas e usa como paleta">${ic('wand-sparkles',14)}Extrair do escopo</button><input type="number" id="c_extn" class="mini" min="2" max="16" value="${st.o.ext}" title="Quantidade de cores a extrair"></div>
+  <div class="chexrow"><input type="text" id="c_hex" spellcheck="false" placeholder="6d6875,b5838d,e5989b,ffb4a2,ffcdb2" title="Cole cores hex."><button id="c_use" class="pri" title="Usar estas cores como paleta">${ic('check',14)}</button></div>
+  <div class="chexrow crnd"><button type="button" id="c_rnd" title="Gera uma paleta harmônica.">${ic('dices',15)}Gerar paleta</button><select id="c_harm" title="Esquema de harmonia">${HARM.map(h=>`<option value="${h[0]}"${h[0]===st.o.harm?' selected':''}>${h[1]}</option>`).join('')}</select><input type="number" id="c_rn" class="mini" min="3" max="8" value="${st.o.rn}" title="Quantidade de cores da paleta gerada"></div>
+  <div class="chexrow"><button id="c_ext" title="Cria paleta com as cores principais.">${ic('wand-sparkles',14)}Extrair do escopo</button><input type="number" id="c_extn" class="mini" min="2" max="16" value="${st.o.ext}" title="Quantidade de cores a extrair"></div>
   <div class="chead"><b>Paletas prontas</b></div>
   <div class="cpre" id="c_pre">${PRESETS.map((p,i)=>`<button data-pi="${i}" title="${p.n}: ${p.c.join(', ')}"><span class="pn">${p.n}</span><span class="ps">${p.c.map(c=>`<i style="background:#${c}"></i>`).join('')}</span></button>`).join('')}</div>
  </div></details></div>`);
@@ -226,7 +226,7 @@ function countBadges(){if(!root||!ready)return;const keep=st.scope;
  S.layers.forEach(l=>{if(l.lock)return;cnt.all+=l.items.length;if(S.lsel.has(l.id))cnt.layers+=l.items.length;l.items.forEach(it=>{if(it.k==='h'?S.sel.items.has(it):(S.sel.pts.has(it.a)&&S.sel.pts.has(it.b)))cnt.sel++})});
  root.querySelectorAll('#c_sc button').forEach(b=>{const e=b.querySelector('em');if(e)e.textContent=cnt[b.dataset.sc]})}
 function paintStat(){const s=$('c_stat');if(!s||!ready)return;const n=scopeItems().length;
- if(!n){s.innerHTML=st.scope==='sel'?`${ic('mouse-pointer-2',13)} Selecione elementos no canvas (ou escolha outro escopo)`:`${ic('layers',13)} Nada neste escopo`;return}
+ if(!n){s.innerHTML=st.scope==='sel'?`${ic('mouse-pointer-2',13)} Selecione algo ou mude o escopo`:`${ic('layers',13)} Nada neste escopo`;return}
  const ch=pending()?backup.length:0;
  s.innerHTML=`${ic('layers',13)} <b>${n}</b> elemento${n>1?'s':''} no escopo`+(active?` · ${st.live?`<b>${ch}</b> cor${ch===1?'':'es'} alterada${ch===1?'':'s'} (prévia)`:'prévia desligada'}`:'')}
 function setP(k,v){const r=SL.find(x=>x[1]===k);v=clamp(Math.round(+v||0),r[4],r[5]);if(k==='bp')v=Math.min(v,st.P.wp-1);if(k==='wp')v=Math.max(v,st.P.bp+1);st.P[k]=v}

@@ -61,7 +61,7 @@ function compute(op,sel,tol){
   buckets.forEach(arr=>{if(arr.length===1){const r=arr[0];if(!same(r.groups,r.x.ring))plan.push({anchor:r.x.it,l:r.x.l,items:emit(r.x.it,r.groups,tol)});return}
    const ops=[];arr.forEach(r=>r.groups.forEach(g=>ops.push(rg(g))));const groups=G(ops,some);merged+=arr.length-1;
    plan.push({anchor:arr[0].x.it,l:arr[0].x.l,items:emit(arr[0].x.it,groups,tol)});arr.slice(1).forEach(r=>del.add(r.x.it))});
-  if(!plan.length&&!del.size)return{err:'Nada para nivelar: não há sobreposição nem formas iguais para juntar'};return{plan,del}}
+  if(!plan.length&&!del.size)return{err:'Nada para nivelar'};return{plan,del}}
  if(op==='frac'){
   let any=false;
   sel.forEach((x,i)=>{let pieces=[rg({outer:x.ring,holes:[]})];
@@ -75,7 +75,7 @@ function apply(res,keep,top){
  if(res.del.size)S.layers.forEach(l=>{for(let i=l.items.length-1;i>=0;i--)if(res.del.has(l.items[i]))l.items.splice(i,1)})}
 const NAMES={union:'União',diff:'Diferença',inter:'Interseção',excl:'Exclusão',divide:'Dividir',trim:'Cortar',frac:'Fraturar',flat:'Nivelar',mask:'Máscara'};
 function run(op){if(S.mode!=='draw')return;const sel=gather(),info=selInfo();
- if(sel.length<2){toast('Selecione 2 ou mais formas fechadas (polilinha, curva, círculo, elipse, retângulo)');return}
+ if(sel.length<2){toast('Selecione 2+ formas fechadas');return}
  const tol=Math.max(0,+$('pa_tol').value||0);K.tol=tol;K.keep=$('pa_keep').checked;
  let res;const t0=performance.now();try{res=compute(op,sel,tol)}catch(e){console.error(e);toast('Erro na operação: '+e.message);return}
  if(res.err){toast(res.err);return}
@@ -176,9 +176,9 @@ function draw(c,z){const d=S.drag;if(!d||d.t2!=='knife')return;let P=d.pts;if(d.
  if(K.ext&&d.mode==='line'){const a=P[0],b=P[1],l=dist(a,b);if(l>1){const ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l,L=4000;c.globalAlpha=.35;c.lineWidth=1/z;c.setLineDash([2/z,6/z]);c.beginPath();c.moveTo(a[0]-ux*L,a[1]-uy*L);c.lineTo(b[0]+ux*L,b[1]+uy*L);c.stroke()}}
  c.fillStyle='#fff';c.globalAlpha=1;[P[0],P[P.length-1]].forEach(p=>{c.beginPath();c.arc(p[0],p[1],3/z,0,7);c.fill()});c.restore()}
 const TARGETS=[['auto','Automático (selecionados, ou tudo)'],['sel','Só selecionados'],['layer','Camada atual'],['all','Todas as camadas']];
-function barHTML(field){return field(ic('git-commit-horizontal',14)+'Modo',`<select id="kb_mode"><option value="line">Reta</option><option value="curve">Curva (à mão livre)</option></select>`,'Reta: arraste entre dois pontos (Shift = 45°). Curva: traço livre, suavizado.')
- +field(ic('ruler',14)+'Folga',`<input type="number" id="kb_gap" min="0" max="60" step="0.5" value="${K.gap}">`,'Espaço entre as peças após o corte (px). 0 = corte limpo.')
- +field(ic('move-horizontal',14)+'Prolongar pontas',`<input type="checkbox" class="switch" id="kb_ext" ${K.ext?'checked':''}>`,'Ligado: pontas dentro da forma continuam até atravessá-la. Desligado: corta só onde o traço passa, inclusive por dentro.')
+function barHTML(field){return field(ic('git-commit-horizontal',14)+'Modo',`<select id="kb_mode"><option value="line">Reta</option><option value="curve">Curva (à mão livre)</option></select>`,'Reta (Shift = 45°) ou à mão livre.')
+ +field(ic('ruler',14)+'Folga',`<input type="number" id="kb_gap" min="0" max="60" step="0.5" value="${K.gap}">`,'Folga do corte (px).')
+ +field(ic('move-horizontal',14)+'Prolongar pontas',`<input type="checkbox" class="switch" id="kb_ext" ${K.ext?'checked':''}>`,'Estende o corte até atravessar a forma.')
  +field(ic('crosshair',14)+'Alvo',`<select id="kb_tg">${TARGETS.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`,'Quais itens a faca corta.')
  +`<span class="topt-h">${ic('scissors',14)} Arraste sobre as formas para cortar</span>`}
 function barBind(){const g=$,set=()=>{if(g('kb_mode'))g('kb_mode').value=K.mode;if(g('kb_tg'))g('kb_tg').value=K.target};set();

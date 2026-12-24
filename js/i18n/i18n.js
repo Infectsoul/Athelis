@@ -46,7 +46,7 @@ function doText(n){
  const o=tr(r.pt);if(o!==v)n.data=o;r.out=o;
 }
 function doAttr(el,a){
- const v=el.getAttribute(a);if(v==null||skip(el))return;
+ const v=el.getAttribute(a);if(v==null||(a==='placeholder'&&el.nodeName==='TEXTAREA'?el.closest('[data-noi18n]'):skip(el)))return;
  let m=AN.get(el);if(!m){m={};AN.set(el,m)}
  let r=m[a];if(!r||v!==r.out){r={pt:v,out:v};m[a]=r}
  const o=tr(r.pt);if(o!==v)el.setAttribute(a,o);r.out=o;
@@ -57,6 +57,7 @@ function scan(root){
  if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;
  if(root.nodeType===1){if(skip(root))return;ATTRS.forEach(a=>{if(root.hasAttribute(a))doAttr(root,a)})}
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&SKIPTAG.has(n.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ if(root.querySelectorAll)root.querySelectorAll('textarea[placeholder]').forEach(t=>doAttr(t,'placeholder'));
  let n;while(n=w.nextNode()){if(n.nodeType===3)doText(n);else if(n.hasAttributes())ATTRS.forEach(a=>{if(n.hasAttribute(a))doAttr(n,a)})}
 }
 const mo=new MutationObserver(ms=>{
