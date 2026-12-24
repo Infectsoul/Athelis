@@ -14,7 +14,7 @@ const MANIFEST=[
 ['js/emojis/emojis.js',1],['js/emojis/emojis2.js',1],['js/emojis/emojis3.js',1],['js/emojis/emojis4.js',1],['js/emojis/emojis5.js',1],['js/emojis/emojis6.js',1],['js/emojis/emojisT.js',1],
 ['js/shapes/shapes.js',1],['js/ui/palettes.js',0],['js/core/paths.js',0],['js/ui/keys.js',0],['js/ui/numfmt.js',0]
 ];
-const CV='r9',q=new URLSearchParams(location.search);
+const CV='r10',q=new URLSearchParams(location.search);
 async function texts(){
  const out={},A=window.Athelis;
  if(q.has('nocache'))await A.clear('scripts');

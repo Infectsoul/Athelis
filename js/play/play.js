@@ -448,7 +448,7 @@ function artMask(r){
  const cv=document.createElement('canvas');cv._nc=1;cv.width=cv.height=AMS;
  const g=cv.getContext('2d',{willReadFrequently:true});
  MR.drawOne(g,'O',{...it,at:{...it.at,X:String(AMS/2),Y:String(AMS/2),P:'0,0'}},r.idx,1);
- try{const d=g.getImageData(0,0,AMS,AMS).data;let x0=AMS,y0=AMS,x1=-1,y1=-1;for(let v=0;v<AMS;v++)for(let u=0;u<AMS;u++)if(d[(v*AMS+u)*4+3]>8){if(u<x0)x0=u;if(u>x1)x1=u;if(v<y0)y0=v;if(v>y1)y1=v}if(x1<0)return null;const h=AMS/2;m=[x0-h-2,y0-h-2,x1+1-h+2,y1+1-h+2]}catch(e){m=null}
+ try{const d=g.getImageData(0,0,AMS,AMS).data;let x0=AMS,y0=AMS,x1=-1,y1=-1;for(let v=0;v<AMS;v++)for(let u=0;u<AMS;u++)if(d[(v*AMS+u)*4+3]>8){if(u<x0)x0=u;if(u>x1)x1=u;if(v<y0)y0=v;if(v>y1)y1=v}if(x1<0)return null;const h=AMS/2;m=[x0-h,y0-h,x1+1-h,y1+1-h]}catch(e){m=null}
  AMASK.set(k,m);
  return m}
 function nailHits(x,y,red){
