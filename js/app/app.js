@@ -354,6 +354,31 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
  else if(k.startsWith('arrow')){const s=e.shiftKey?10:1,dx=k==='arrowleft'?-s:k==='arrowright'?s:0,dy=k==='arrowup'?-s:k==='arrowdown'?s:0;e.preventDefault();
   if(S.mode==='map'){const jm=S.msel&&S.msel.kind==='J'&&S.map.J[S.msel.i];if(jm)JT.move(jm,dx,dy);msItems().forEach(({o})=>{o.at.X=Math.round(+o.at.X+dx);o.at.Y=Math.round(+o.at.Y+dy)});if(S.msel){snap();mapUI(1);mprops()}}else if(selCount())applyNow(A.tr(dx,dy))}});
 addEventListener('keyup',e=>{if(e.code==='Space')space=0});
+let CLIP=null,clipPt=null,clipN=0;
+cv.addEventListener('pointermove',e=>{clipPt=[e.clientX,e.clientY]});cv.addEventListener('pointerleave',()=>{clipPt=null});
+const clipBusy=e=>{const t=e.target,md=$('modal');return!!(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))||!!(md&&!md.hidden)||(typeof PLAY!=='undefined'&&PLAY.isOpen)};
+function clipTake(){
+ if(S.mode==='map'){const l=msList();if(!l.length)return null;return{mode:'map',list:l.slice().sort((a,b)=>a.i-b.i).map(m=>({kind:m.kind,i:m.i,o:clone(mapList(m.kind)[m.i])}))}}
+ const list=[];S.layers.forEach(l=>l.items.forEach(it=>{if(itIn(it))list.push({l:l.id,o:clone(it)})}));return list.length?{mode:'draw',list}:null}
+function clipDelta(pts){const go=(snapOn()?gridSize():10)*++clipN;if(!clipPt||!pts.length)return[go,go];
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;pts.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
+ const r=cv.getBoundingClientRect(),v=S.view,dx=(clipPt[0]-r.left-v.x)/v.z-(x0+x1)/2,dy=(clipPt[1]-r.top-v.y)/v.z-(y0+y1)/2;
+ return snapOn()?[snapV(dx),snapV(dy)]:[Math.round(dx),Math.round(dy)]}
+function clipPutMap(){const c=CLIP.list,[dx,dy]=clipDelta(c.filter(x=>x.kind!=='J').map(x=>[+x.o.at.X||0,+x.o.at.Y||0])),nw=[],zs=new Map();
+ c.filter(x=>x.kind!=='J').forEach(x=>{const l=mapList(x.kind),o=clone(x.o);o.at.X=Math.round((+o.at.X||0)+dx);o.at.Y=Math.round((+o.at.Y||0)+dy);l.push(o);nw.push({kind:x.kind,i:l.length-1});if(x.kind==='S')zs.set(x.i,l.length-1)});
+ c.filter(x=>x.kind==='J').forEach(x=>{const l=mapList('J'),o=clone(x.o);JT.move(o,dx,dy);['M1','M2'].forEach(k=>{const z=parseInt(o.at[k],10)||0;if(zs.has(z))o.at[k]=String(zs.get(z))});l.push(o);nw.push({kind:'J',i:l.length-1})});
+ S.msel=nw[nw.length-1];S.mm=nw.length>1?nw:[];showMT('item');commit()}
+function clipPutDraw(){const one=new Set(CLIP.list.map(x=>x.l)).size<2,put=[];
+ CLIP.list.forEach(x=>{const l=(!one&&S.layers.find(y=>y.id===x.l))||L();if(l&&!l.lock&&l.vis)put.push({l,o:x.o})});
+ if(!put.length){toast('Camada bloqueada ou oculta');return false}
+ const pts=[];put.forEach(x=>{if(x.o.k==='h')pts.push(...exactPts(x.o));else pts.push(x.o.a,x.o.b)});
+ const[dx,dy]=clipDelta(pts);selClear();
+ put.forEach(x=>{const c=clone(x.o);c.id=S.uid++;x.l.items.push(c);if(c.k==='h')S.sel.items.add(c);else{S.sel.pts.add(c.a);S.sel.pts.add(c.b)}});
+ applyM(A.tr(dx,dy));commit();return true}
+addEventListener('copy',e=>{if(clipBusy(e)||String(getSelection()))return;const c=clipTake();if(!c)return;e.preventDefault();c.tag='athelis-clip:'+Date.now();CLIP=c;clipN=0;e.clipboardData.setData('text/plain',c.tag);toast('Copiado')});
+addEventListener('paste',e=>{if(e.defaultPrevented||!CLIP||clipBusy(e)||!e.clipboardData||e.clipboardData.getData('text/plain')!==CLIP.tag)return;e.preventDefault();
+ if(CLIP.mode!==S.mode){toast(CLIP.mode==='map'?'Copiado no modo Mapa':'Copiado no modo Desenhar');return}
+ if(S.drag)return;closePop();if(S.mode==='map')clipPutMap();else if(!clipPutDraw())return;dirty=1;toast('Colado')});
 function setTool(t){if(S.place)cancelPlace();S.tool=t;S.pts=[];S.pr=[];S.mag=null;if(t!=='V'&&t!=='H'&&t!=='J'&&S.sel.items.size===1&&!S.sel.pts.size&&TT[t]!==[...S.sel.items][0].t){selClear();ui()}document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));hint(HINT[t]);T2.setCursor();syncOptsVis();T2.toolChanged(t);dirty=1}
 $('tools').innerHTML=TOOLS.map((t,i)=>([1,7,8,11,13].includes(i)?'<i class="hs"></i>':'')+`<button data-t="${t[0]}" title="${t[2]}">${ic(t[1],20)}<b>${t[0]}</b></button>`).join('');$('tools').onclick=e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)};
 let popT=null;const frameC=()=>{const f=frame();return f?[f.cx,f.cy]:null};

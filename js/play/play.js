@@ -842,6 +842,16 @@ function vanishStep(){
   if(d){P.dyn=P.dyn.filter(r=>r!==d);P.dynBy[i]=null}
   P.nails=P.nails.filter(n=>!n.gs.includes(i));
   return false})}
+function popStep(dt){
+ P.popT=(P.popT||0)+dt;
+ if(P.popT<=.5)return;
+ P.popT=0;
+ const ms=P.mice.filter(m=>!m.dead&&!m.won).map(m=>{const p=m.body.GetPosition();return[p.get_x()*PPM,p.get_y()*PPM]});
+ if(ms.length<3)return;
+ P.objs.forEach(r=>{
+  if(r.dead||r.ghost||r.phase||r.vg||r.id!==28&&r.id!==59)return;
+  const p=r.body.GetPosition(),x=p.get_x()*PPM,y=p.get_y()*PPM,n=ms.filter(q=>q[0]>x-15&&q[0]<x+15&&q[1]>y-60&&q[1]<y-5).length;
+  if(n>2&&n/10>Math.random()){removeObj(r);P.fx.push({k:'pop',x,y,t:0,life:.3})}})}
 function tick(dt){
  const m0=P.mice[0];
  P.left-=dt;P.el+=dt;
@@ -864,7 +874,7 @@ function tick(dt){
  eachM(m=>{
   if(!m.tp)return;
   const tp=m.tp;
-  m.body.SetTransform(vec(tp.x,tp.y),0);m.body.SetLinearVelocity(vec(tp.vx,tp.vy));
+  m.body.SetTransform(vec(tp.x,tp.y+3/PPM),0);m.body.SetLinearVelocity(vec(tp.vx,tp.vy));
   aieReset(m);m.tp=null;m.cj=true;m.jg=true;m.air=false;m.sv=-1;m.f10=0;m.still=4;m.hreq=0});
  conjStep(dt);
  P.objs.forEach(r=>{
@@ -907,6 +917,7 @@ function tick(dt){
    if(mains().every(q=>q.won)){P.state='win';P.winT=P.el;showMsg('win')}}});
  cullRats();
  if(stop)return;
+ popStep(dt);
  recSample();
  if(P.state==='win')saveBest();
  const now=performance.now();
@@ -1105,6 +1116,7 @@ function drawWorld(c,view){
    P.fx.forEach(f=>{
     const k=f.t/f.life;
     if(f.k==='arrow')sprite(c,'assets/object/$Objet_0.svg',f.x,f.y+Math.sin(f.t*8)*6,f.rot,1,1-k);
+    else if(f.k==='pop'){c.save();c.globalAlpha=1-k;c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();for(let i=0;i<8;i++){const g=i*Math.PI/4;c.moveTo(f.x+Math.cos(g)*(9+k*12),f.y+Math.sin(g)*(9+k*12));c.lineTo(f.x+Math.cos(g)*(15+k*16),f.y+Math.sin(g)*(15+k*16))}c.stroke();c.restore()}
     else if(f.k==='pick'){c.save();c.globalAlpha=1-k;c.strokeStyle='#ffe27a';c.lineWidth=2;c.beginPath();c.arc(f.x,f.y,6+k*16,0,7);c.stroke();c.restore()}
     else sprite(c,'assets/object/$Objet_24.svg',f.x,f.y,0,1+k*4,1-k)});
    if(P.conj.size){c.save();c.fillStyle=CONJ_COL;c.beginPath();P.conj.forEach(q=>{const x=q.cx*CONJ,y=q.cy*CONJ;if(x<view[0]-CONJ||x>view[2]||y<view[1]-CONJ||y>view[3])return;c.rect(x-.5,y-.5,CONJ+1,CONJ+1)});c.fill();c.restore()}
