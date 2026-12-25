@@ -355,7 +355,7 @@ function spawnObj(id,x,y,deg,o){
  if(id===88)return null;
  if(id===0||id===24){
   P.fx.push({k:id===0?'arrow':'spirit',x,y,rot:deg*Math.PI/180,t:0,life:id===0?1.8:.5});
-  if(id===24)explode(x,y);
+  if(id===24)popBlast(x,y);
   return null}
  const d=objDef(id,o.item,o.mapIdx);
  if(!d)return null;
@@ -842,6 +842,17 @@ function vanishStep(){
   if(d){P.dyn=P.dyn.filter(r=>r!==d);P.dynBy[i]=null}
   P.nails=P.nails.filter(n=>!n.gs.includes(i));
   return false})}
+function popBlast(x,y){
+ const bx=x|0,by=y|0,R=200,F=10,push=(b,int)=>{
+  const p=b.GetPosition();let dx=p.get_x()*PPM-bx,dy=p.get_y()*PPM-by;
+  if(int){dx|=0;dy|=0}
+  const d=Math.hypot(dx,dy)||.01;
+  if(int?d>=R:d>R)return;
+  const k=(1-d/R)*F,v=int?k|0:k;
+  b.b.WakeUp();
+  b.SetLinearVelocity(vec(dx/d*v,dy/d*v))};
+ P.mice.forEach(m=>{if(!m.dead&&!m.won)push(m.body,true)});
+ P.objs.forEach(r=>{if(!r.dead)push(r.body,false)})}
 function popStep(dt){
  P.popT=(P.popT||0)+dt;
  if(P.popT<=.5)return;
@@ -851,7 +862,7 @@ function popStep(dt){
  P.objs.forEach(r=>{
   if(r.dead||r.ghost||r.phase||r.vg||r.id!==28&&r.id!==59)return;
   const p=r.body.GetPosition(),x=p.get_x()*PPM,y=p.get_y()*PPM,n=ms.filter(q=>q[0]>x-15&&q[0]<x+15&&q[1]>y-60&&q[1]<y-5).length;
-  if(n>2&&n/10>Math.random()){removeObj(r);P.fx.push({k:'pop',x,y,t:0,life:.3})}})}
+  if(n>2&&n/10>Math.random()){removeObj(r);popBlast(x,y);P.fx.push({k:'spirit',x,y,rot:0,t:0,life:.5})}})}
 function tick(dt){
  const m0=P.mice[0];
  P.left-=dt;P.el+=dt;
@@ -1116,7 +1127,6 @@ function drawWorld(c,view){
    P.fx.forEach(f=>{
     const k=f.t/f.life;
     if(f.k==='arrow')sprite(c,'assets/object/$Objet_0.svg',f.x,f.y+Math.sin(f.t*8)*6,f.rot,1,1-k);
-    else if(f.k==='pop'){c.save();c.globalAlpha=1-k;c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();for(let i=0;i<8;i++){const g=i*Math.PI/4;c.moveTo(f.x+Math.cos(g)*(9+k*12),f.y+Math.sin(g)*(9+k*12));c.lineTo(f.x+Math.cos(g)*(15+k*16),f.y+Math.sin(g)*(15+k*16))}c.stroke();c.restore()}
     else if(f.k==='pick'){c.save();c.globalAlpha=1-k;c.strokeStyle='#ffe27a';c.lineWidth=2;c.beginPath();c.arc(f.x,f.y,6+k*16,0,7);c.stroke();c.restore()}
     else sprite(c,'assets/object/$Objet_24.svg',f.x,f.y,0,1+k*4,1-k)});
    if(P.conj.size){c.save();c.fillStyle=CONJ_COL;c.beginPath();P.conj.forEach(q=>{const x=q.cx*CONJ,y=q.cy*CONJ;if(x<view[0]-CONJ||x>view[2]||y<view[1]-CONJ||y>view[3])return;c.rect(x-.5,y-.5,CONJ+1,CONJ+1)});c.fill();c.restore()}
